@@ -45,6 +45,7 @@ class ManagementOrganizationApiKeysUpdateOutputMachineAccessInstanceProject:
 class ManagementOrganizationApiKeysUpdateOutputMachineAccessInstance:
     object: str
     id: str
+    status: str
     slug: str
     name: str
     organization_id: str
@@ -58,6 +59,7 @@ class ManagementOrganizationApiKeysUpdateOutputMachineAccessOrganization:
     object: str
     id: str
     type: str
+    status: str
     slug: str
     name: str
     image_url: str
@@ -203,6 +205,7 @@ class mapManagementOrganizationApiKeysUpdateOutputMachineAccessInstance:
         return ManagementOrganizationApiKeysUpdateOutputMachineAccessInstance(
         object=data.get('object'),
         id=data.get('id'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         organization_id=data.get('organization_id'),
@@ -228,6 +231,7 @@ class mapManagementOrganizationApiKeysUpdateOutputMachineAccessOrganization:
         object=data.get('object'),
         id=data.get('id'),
         type=data.get('type'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         image_url=data.get('image_url'),

@@ -45,6 +45,7 @@ class ManagementOrganizationApiKeysListOutputItemsMachineAccessInstanceProject:
 class ManagementOrganizationApiKeysListOutputItemsMachineAccessInstance:
     object: str
     id: str
+    status: str
     slug: str
     name: str
     organization_id: str
@@ -58,6 +59,7 @@ class ManagementOrganizationApiKeysListOutputItemsMachineAccessOrganization:
     object: str
     id: str
     type: str
+    status: str
     slug: str
     name: str
     image_url: str
@@ -113,8 +115,11 @@ class ManagementOrganizationApiKeysListOutputItems:
 class ManagementOrganizationApiKeysListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class ManagementOrganizationApiKeysListOutput:
+    object: str
     items: List[ManagementOrganizationApiKeysListOutputItems]
     pagination: ManagementOrganizationApiKeysListOutputPagination
 
@@ -211,6 +216,7 @@ class mapManagementOrganizationApiKeysListOutputItemsMachineAccessInstance:
         return ManagementOrganizationApiKeysListOutputItemsMachineAccessInstance(
         object=data.get('object'),
         id=data.get('id'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         organization_id=data.get('organization_id'),
@@ -236,6 +242,7 @@ class mapManagementOrganizationApiKeysListOutputItemsMachineAccessOrganization:
         object=data.get('object'),
         id=data.get('id'),
         type=data.get('type'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         image_url=data.get('image_url'),
@@ -338,7 +345,9 @@ class mapManagementOrganizationApiKeysListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> ManagementOrganizationApiKeysListOutputPagination:
         return ManagementOrganizationApiKeysListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -353,6 +362,7 @@ class mapManagementOrganizationApiKeysListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementOrganizationApiKeysListOutput:
         return ManagementOrganizationApiKeysListOutput(
+        object=data.get('object'),
         items=[mapManagementOrganizationApiKeysListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapManagementOrganizationApiKeysListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

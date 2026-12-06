@@ -4,6 +4,13 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigDeployment:
     object: str
     id: str
@@ -25,6 +32,7 @@ class ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -93,6 +101,7 @@ class ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfig:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile
     auth_method: ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigAuthMethod
     access: ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigAccess
     created_at: datetime
@@ -118,6 +127,25 @@ class ProviderDeploymentsAuthConfigsImportsGetOutput:
     credentials_id: Optional[str] = None
     expires_at: Optional[datetime] = None
 
+
+class mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile:
+        return ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigDeployment:
     @staticmethod
@@ -152,6 +180,7 @@ class mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -334,6 +363,7 @@ class mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfig:
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapProviderDeploymentsAuthConfigsImportsGetOutputAuthConfigAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,

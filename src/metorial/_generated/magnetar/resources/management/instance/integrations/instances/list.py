@@ -4,6 +4,22 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember:
+    id: str
+@dataclass
+class ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer:
+    id: str
+    profile_id: str
+    portal_id: Optional[str] = None
+@dataclass
+class ManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy:
+    type: str
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+    email: Optional[str] = None
+    organization_member: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember] = None
+    consumer: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer] = None
+@dataclass
 class ManagementInstanceIntegrationsInstancesListOutputItemsAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -95,6 +111,13 @@ class ManagementInstanceIntegrationsInstancesListOutputItemsProvidersAuthConfig:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
 @dataclass
+class ManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class ManagementInstanceIntegrationsInstancesListOutputItemsProviders:
     object: str
     id: str
@@ -112,6 +135,7 @@ class ManagementInstanceIntegrationsInstancesListOutputItemsProviders:
     tool_filter: Optional[Dict[str, Any]] = None
     config: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsProvidersConfig] = None
     auth_config: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsProvidersAuthConfig] = None
+    profile: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile] = None
     callback_instance_id: Optional[str] = None
     archived_at: Optional[datetime] = None
 @dataclass
@@ -121,25 +145,84 @@ class ManagementInstanceIntegrationsInstancesListOutputItems:
     status: str
     name: str
     integration_id: str
+    purpose: str
     access: ManagementInstanceIntegrationsInstancesListOutputItemsAccess
     providers: List[ManagementInstanceIntegrationsInstancesListOutputItemsProviders]
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    origin: Optional[str] = None
+    created_by: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy] = None
     identity_actor_id: Optional[str] = None
     identity_id: Optional[str] = None
     implementation: Optional[ManagementInstanceIntegrationsInstancesListOutputItemsImplementation] = None
     archived_at: Optional[datetime] = None
+    last_used_at: Optional[datetime] = None
 @dataclass
 class ManagementInstanceIntegrationsInstancesListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class ManagementInstanceIntegrationsInstancesListOutput:
+    object: str
     items: List[ManagementInstanceIntegrationsInstancesListOutputItems]
     pagination: ManagementInstanceIntegrationsInstancesListOutputPagination
 
+
+class mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember:
+        return ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember(
+        id=data.get('id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer:
+        return ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer(
+        id=data.get('id'),
+        profile_id=data.get('profile_id'),
+        portal_id=data.get('portal_id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy:
+        return ManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy(
+        type=data.get('type'),
+        name=data.get('name'),
+        image_url=data.get('image_url'),
+        email=data.get('email'),
+        organization_member=mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedByOrganizationMember.from_dict(data.get('organization_member')) if data.get('organization_member') else None,
+        consumer=mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedByConsumer.from_dict(data.get('consumer')) if data.get('consumer') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapManagementInstanceIntegrationsInstancesListOutputItemsAccessOwnerOrganizationMember:
     @staticmethod
@@ -364,6 +447,25 @@ class mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersAuthConf
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile:
+        return ManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceIntegrationsInstancesListOutputItemsProviders:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputItemsProviders:
@@ -382,6 +484,7 @@ class mapManagementInstanceIntegrationsInstancesListOutputItemsProviders:
         integration_provider=mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersIntegrationProvider.from_dict(data.get('integration_provider')) if data.get('integration_provider') else None,
         config=mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersConfig.from_dict(data.get('config')) if data.get('config') else None,
         auth_config=mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersAuthConfig.from_dict(data.get('auth_config')) if data.get('auth_config') else None,
+        profile=mapManagementInstanceIntegrationsInstancesListOutputItemsProvidersProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         callback_instance_id=data.get('callback_instance_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
@@ -407,6 +510,9 @@ class mapManagementInstanceIntegrationsInstancesListOutputItems:
         description=data.get('description'),
         metadata=data.get('metadata'),
         integration_id=data.get('integration_id'),
+        purpose=data.get('purpose'),
+        origin=data.get('origin'),
+        created_by=mapManagementInstanceIntegrationsInstancesListOutputItemsCreatedBy.from_dict(data.get('created_by')) if data.get('created_by') else None,
         identity_actor_id=data.get('identity_actor_id'),
         identity_id=data.get('identity_id'),
         access=mapManagementInstanceIntegrationsInstancesListOutputItemsAccess.from_dict(data.get('access')) if data.get('access') else None,
@@ -414,7 +520,8 @@ class mapManagementInstanceIntegrationsInstancesListOutputItems:
         providers=[mapManagementInstanceIntegrationsInstancesListOutputItemsProviders.from_dict(item) for item in data.get('providers', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
-        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None
+        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None,
+        last_used_at=datetime.fromisoformat(data.get('last_used_at').replace('Z', '+00:00')) if data.get('last_used_at') else None
         )
 
     @staticmethod
@@ -430,7 +537,9 @@ class mapManagementInstanceIntegrationsInstancesListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutputPagination:
         return ManagementInstanceIntegrationsInstancesListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -445,6 +554,7 @@ class mapManagementInstanceIntegrationsInstancesListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceIntegrationsInstancesListOutput:
         return ManagementInstanceIntegrationsInstancesListOutput(
+        object=data.get('object'),
         items=[mapManagementInstanceIntegrationsInstancesListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapManagementInstanceIntegrationsInstancesListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

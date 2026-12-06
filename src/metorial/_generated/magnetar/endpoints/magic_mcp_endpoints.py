@@ -1,9 +1,9 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceMagicMcpEndpointsListOutput, DashboardInstanceMagicMcpEndpointsListOutput, mapDashboardInstanceMagicMcpEndpointsListQuery, DashboardInstanceMagicMcpEndpointsListQuery, mapDashboardInstanceMagicMcpEndpointsGetOutput, DashboardInstanceMagicMcpEndpointsGetOutput, mapDashboardInstanceMagicMcpEndpointsCreateOutput, DashboardInstanceMagicMcpEndpointsCreateOutput, mapDashboardInstanceMagicMcpEndpointsCreateBody, DashboardInstanceMagicMcpEndpointsCreateBody, mapDashboardInstanceMagicMcpEndpointsDeleteOutput, DashboardInstanceMagicMcpEndpointsDeleteOutput, mapDashboardInstanceMagicMcpEndpointsUpdateOutput, DashboardInstanceMagicMcpEndpointsUpdateOutput, mapDashboardInstanceMagicMcpEndpointsUpdateBody, DashboardInstanceMagicMcpEndpointsUpdateBody, mapDashboardInstanceMagicMcpEndpointsAddServersOutput, DashboardInstanceMagicMcpEndpointsAddServersOutput, mapDashboardInstanceMagicMcpEndpointsAddServersBody, DashboardInstanceMagicMcpEndpointsAddServersBody, mapDashboardInstanceMagicMcpEndpointsRemoveServersOutput, DashboardInstanceMagicMcpEndpointsRemoveServersOutput, mapDashboardInstanceMagicMcpEndpointsRemoveServersBody, DashboardInstanceMagicMcpEndpointsRemoveServersBody
+from ..resources import mapDashboardInstanceMagicMcpEndpointsListOutput, DashboardInstanceMagicMcpEndpointsListOutput, mapDashboardInstanceMagicMcpEndpointsListQuery, DashboardInstanceMagicMcpEndpointsListQuery, mapDashboardInstanceMagicMcpEndpointsGetOutput, DashboardInstanceMagicMcpEndpointsGetOutput, mapDashboardInstanceMagicMcpEndpointsCreateOutput, DashboardInstanceMagicMcpEndpointsCreateOutput, mapDashboardInstanceMagicMcpEndpointsCreateBody, DashboardInstanceMagicMcpEndpointsCreateBody, mapDashboardInstanceMagicMcpEndpointsDeleteOutput, DashboardInstanceMagicMcpEndpointsDeleteOutput, mapDashboardInstanceMagicMcpEndpointsUpdateOutput, DashboardInstanceMagicMcpEndpointsUpdateOutput, mapDashboardInstanceMagicMcpEndpointsUpdateBody, DashboardInstanceMagicMcpEndpointsUpdateBody, mapDashboardInstanceMagicMcpEndpointsAddMembersOutput, DashboardInstanceMagicMcpEndpointsAddMembersOutput, mapDashboardInstanceMagicMcpEndpointsAddMembersBody, DashboardInstanceMagicMcpEndpointsAddMembersBody, mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutput, DashboardInstanceMagicMcpEndpointsRemoveMembersOutput, mapDashboardInstanceMagicMcpEndpointsRemoveMembersBody, DashboardInstanceMagicMcpEndpointsRemoveMembersBody, mapDashboardInstanceMagicMcpEndpointsAddServersOutput, DashboardInstanceMagicMcpEndpointsAddServersOutput, mapDashboardInstanceMagicMcpEndpointsAddServersBody, DashboardInstanceMagicMcpEndpointsAddServersBody, mapDashboardInstanceMagicMcpEndpointsRemoveServersOutput, DashboardInstanceMagicMcpEndpointsRemoveServersOutput, mapDashboardInstanceMagicMcpEndpointsRemoveServersBody, DashboardInstanceMagicMcpEndpointsRemoveServersBody
 
 class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
-    """Magic MCP endpoints combine multiple Magic MCP servers behind one routed connection target."""
+    """A magic MCP endpoint is one connection URL that routes to several members, each a magic MCP server the endpoint exposes tools from."""
 
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
@@ -64,7 +64,7 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstanceMagicMcpEndpointsGetOutput.from_dict)
 
-    def create(self, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, consumer_profile_id: Optional[str] = None, skill_plugin_id: Optional[str] = None, enable_skill_editing: Optional[bool] = None, enable_skill_resources: Optional[bool] = None, skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None, magic_mcp_servers: Optional[List[Dict[str, Any]]] = None) -> DashboardInstanceMagicMcpEndpointsCreateOutput:
+    def create(self, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, consumer_profile_id: Optional[str] = None, skill_plugin_id: Optional[str] = None, enable_skill_editing: Optional[bool] = None, enable_skill_resources: Optional[bool] = None, skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None, members: Optional[List[Dict[str, Any]]] = None, magic_mcp_servers: Optional[List[Dict[str, Any]]] = None) -> DashboardInstanceMagicMcpEndpointsCreateOutput:
         """
     Create magic MCP endpoint
     Creates a magic MCP endpoint.
@@ -77,6 +77,7 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
     :param enable_skill_editing: Optional[bool] (optional)
     :param enable_skill_resources: Optional[bool] (optional)
     :param skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] (optional)
+    :param members: Optional[List[Dict[str, Any]]] (optional)
     :param magic_mcp_servers: Optional[List[Dict[str, Any]]] (optional)
     :return: DashboardInstanceMagicMcpEndpointsCreateOutput
     """
@@ -98,6 +99,8 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
             body_dict["enable_skill_resources"] = enable_skill_resources
         if skill_selection is not None:
             body_dict["skill_selection"] = skill_selection
+        if members is not None:
+            body_dict["members"] = members
         if magic_mcp_servers is not None:
             body_dict["magic_mcp_servers"] = magic_mcp_servers
 
@@ -109,7 +112,7 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
 
     def delete(self, magic_mcp_endpoint_id: str) -> DashboardInstanceMagicMcpEndpointsDeleteOutput:
         """
-    Delete magic MCP endpoint
+    Archive magic MCP endpoint
     Archives a magic MCP endpoint.
 
     :param magic_mcp_endpoint_id: str
@@ -120,10 +123,10 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
         )
         return self._delete(request).transform(mapDashboardInstanceMagicMcpEndpointsDeleteOutput.from_dict)
 
-    def update(self, magic_mcp_endpoint_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, enable_skill_editing: Optional[bool] = None, enable_skill_resources: Optional[bool] = None, skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None) -> DashboardInstanceMagicMcpEndpointsUpdateOutput:
+    def update(self, magic_mcp_endpoint_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, enable_skill_editing: Optional[bool] = None, enable_skill_resources: Optional[bool] = None, skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None, members: Optional[List[Dict[str, Any]]] = None) -> DashboardInstanceMagicMcpEndpointsUpdateOutput:
         """
     Update magic MCP endpoint
-    Updates a magic MCP endpoint.
+    Updates a magic MCP endpoint. Omitted fields keep their current value.
 
     :param magic_mcp_endpoint_id: str
     :param name: Optional[str] (optional)
@@ -132,6 +135,7 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
     :param enable_skill_editing: Optional[bool] (optional)
     :param enable_skill_resources: Optional[bool] (optional)
     :param skill_selection: Optional[Union[Dict[str, Any], Dict[str, Any]]] (optional)
+    :param members: Optional[List[Dict[str, Any]]] (optional)
     :return: DashboardInstanceMagicMcpEndpointsUpdateOutput
     """
         # Build body parameters from keyword arguments
@@ -148,12 +152,52 @@ class MetorialMagicMcpEndpointsEndpoint(BaseMetorialEndpoint):
             body_dict["enable_skill_resources"] = enable_skill_resources
         if skill_selection is not None:
             body_dict["skill_selection"] = skill_selection
+        if members is not None:
+            body_dict["members"] = members
 
         request = MetorialRequest(
             path=['magic-mcp-endpoints', magic_mcp_endpoint_id],
             body=body_dict
         )
         return self._patch(request).transform(mapDashboardInstanceMagicMcpEndpointsUpdateOutput.from_dict)
+
+    def add_members(self, magic_mcp_endpoint_id: str, *, members: List[Dict[str, Any]]) -> DashboardInstanceMagicMcpEndpointsAddMembersOutput:
+        """
+    Add magic MCP endpoint members
+    Adds members to a magic MCP endpoint. Members already on the endpoint keep their place and take the new tool filters.
+
+    :param magic_mcp_endpoint_id: str
+    :param members: List[Dict[str, Any]]
+    :return: DashboardInstanceMagicMcpEndpointsAddMembersOutput
+    """
+        # Build body parameters from keyword arguments
+        body_dict = {}
+        body_dict["members"] = members
+
+        request = MetorialRequest(
+            path=['magic-mcp-endpoints', magic_mcp_endpoint_id, 'add-members'],
+            body=body_dict
+        )
+        return self._post(request).transform(mapDashboardInstanceMagicMcpEndpointsAddMembersOutput.from_dict)
+
+    def remove_members(self, magic_mcp_endpoint_id: str, *, member_ids: List[str]) -> DashboardInstanceMagicMcpEndpointsRemoveMembersOutput:
+        """
+    Remove magic MCP endpoint members
+    Removes members from a magic MCP endpoint. IDs that are not members of the endpoint are ignored.
+
+    :param magic_mcp_endpoint_id: str
+    :param member_ids: List[str]
+    :return: DashboardInstanceMagicMcpEndpointsRemoveMembersOutput
+    """
+        # Build body parameters from keyword arguments
+        body_dict = {}
+        body_dict["member_ids"] = member_ids
+
+        request = MetorialRequest(
+            path=['magic-mcp-endpoints', magic_mcp_endpoint_id, 'remove-members'],
+            body=body_dict
+        )
+        return self._post(request).transform(mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutput.from_dict)
 
     def add_servers(self, magic_mcp_endpoint_id: str, *, magic_mcp_servers: Optional[List[Dict[str, Any]]] = None) -> DashboardInstanceMagicMcpEndpointsAddServersOutput:
         """

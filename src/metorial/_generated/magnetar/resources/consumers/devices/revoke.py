@@ -15,6 +15,19 @@ class ConsumersDevicesRevokeOutputClients:
     excluded_magic_mcp_server_ids: List[str]
     excluded_skill_ids: List[str]
 @dataclass
+class ConsumersDevicesRevokeOutputDetections:
+    object: str
+    id: str
+    tool_key: str
+    tool_name: str
+    state: str
+    confidence: str
+    signal_kinds: List[str]
+    stale: bool
+    first_seen_at: datetime
+    last_seen_at: datetime
+    version: Optional[str] = None
+@dataclass
 class ConsumersDevicesRevokeOutput:
     object: str
     id: str
@@ -25,6 +38,7 @@ class ConsumersDevicesRevokeOutput:
     arch: str
     app_version: str
     clients: List[ConsumersDevicesRevokeOutputClients]
+    detections: List[ConsumersDevicesRevokeOutputDetections]
     last_seen_at: datetime
     created_at: datetime
     updated_at: datetime
@@ -54,6 +68,31 @@ class mapConsumersDevicesRevokeOutputClients:
             return value
         return dataclasses.asdict(value)
 
+class mapConsumersDevicesRevokeOutputDetections:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumersDevicesRevokeOutputDetections:
+        return ConsumersDevicesRevokeOutputDetections(
+        object=data.get('object'),
+        id=data.get('id'),
+        tool_key=data.get('tool_key'),
+        tool_name=data.get('tool_name'),
+        state=data.get('state'),
+        confidence=data.get('confidence'),
+        signal_kinds=data.get('signal_kinds', []),
+        version=data.get('version'),
+        stale=data.get('stale'),
+        first_seen_at=datetime.fromisoformat(data.get('first_seen_at').replace('Z', '+00:00')) if data.get('first_seen_at') else None,
+        last_seen_at=datetime.fromisoformat(data.get('last_seen_at').replace('Z', '+00:00')) if data.get('last_seen_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumersDevicesRevokeOutputDetections, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapConsumersDevicesRevokeOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ConsumersDevicesRevokeOutput:
@@ -67,6 +106,7 @@ class mapConsumersDevicesRevokeOutput:
         arch=data.get('arch'),
         app_version=data.get('app_version'),
         clients=[mapConsumersDevicesRevokeOutputClients.from_dict(item) for item in data.get('clients', []) if item],
+        detections=[mapConsumersDevicesRevokeOutputDetections.from_dict(item) for item in data.get('detections', []) if item],
         last_seen_at=datetime.fromisoformat(data.get('last_seen_at').replace('Z', '+00:00')) if data.get('last_seen_at') else None,
         revoked_at=datetime.fromisoformat(data.get('revoked_at').replace('Z', '+00:00')) if data.get('revoked_at') else None,
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,

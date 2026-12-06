@@ -4,6 +4,13 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class ProviderDeploymentsAuthConfigsUpdateOutputProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class ProviderDeploymentsAuthConfigsUpdateOutputDeployment:
     object: str
     id: str
@@ -25,6 +32,7 @@ class ProviderDeploymentsAuthConfigsUpdateOutputCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -93,6 +101,7 @@ class ProviderDeploymentsAuthConfigsUpdateOutput:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: ProviderDeploymentsAuthConfigsUpdateOutputProfile
     auth_method: ProviderDeploymentsAuthConfigsUpdateOutputAuthMethod
     access: ProviderDeploymentsAuthConfigsUpdateOutputAccess
     created_at: datetime
@@ -103,6 +112,25 @@ class ProviderDeploymentsAuthConfigsUpdateOutput:
     deployment: Optional[ProviderDeploymentsAuthConfigsUpdateOutputDeployment] = None
     credentials: Optional[ProviderDeploymentsAuthConfigsUpdateOutputCredentials] = None
 
+
+class mapProviderDeploymentsAuthConfigsUpdateOutputProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsAuthConfigsUpdateOutputProfile:
+        return ProviderDeploymentsAuthConfigsUpdateOutputProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsAuthConfigsUpdateOutputProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapProviderDeploymentsAuthConfigsUpdateOutputDeployment:
     @staticmethod
@@ -137,6 +165,7 @@ class mapProviderDeploymentsAuthConfigsUpdateOutputCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -319,6 +348,7 @@ class mapProviderDeploymentsAuthConfigsUpdateOutput:
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapProviderDeploymentsAuthConfigsUpdateOutputProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapProviderDeploymentsAuthConfigsUpdateOutputDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapProviderDeploymentsAuthConfigsUpdateOutputCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapProviderDeploymentsAuthConfigsUpdateOutputAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,

@@ -18,6 +18,7 @@ class InstancesListOutputItemsProject:
 class InstancesListOutputItems:
     object: str
     id: str
+    status: str
     slug: str
     name: str
     organization_id: str
@@ -61,6 +62,7 @@ class mapInstancesListOutputItems:
         return InstancesListOutputItems(
         object=data.get('object'),
         id=data.get('id'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         organization_id=data.get('organization_id'),

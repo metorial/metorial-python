@@ -6,4 +6,5 @@ from .event_destination_listeners import *
 from .event_destinations import *
 from .events import *
 from .outposts import *
+from .telemetry_export import *
 from .webhook_events import *

@@ -83,10 +83,18 @@ class ProviderDeploymentsSetupSessionsDeleteOutputCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+@dataclass
+class ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
 @dataclass
 class ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigDeployment:
     object: str
@@ -109,6 +117,7 @@ class ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -177,6 +186,7 @@ class ProviderDeploymentsSetupSessionsDeleteOutputAuthConfig:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile
     auth_method: ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigAuthMethod
     access: ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigAccess
     created_at: datetime
@@ -486,6 +496,7 @@ class mapProviderDeploymentsSetupSessionsDeleteOutputCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -497,6 +508,25 @@ class mapProviderDeploymentsSetupSessionsDeleteOutputCredentials:
 
     @staticmethod
     def to_dict(value: Union[ProviderDeploymentsSetupSessionsDeleteOutputCredentials, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile:
+        return ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -536,6 +566,7 @@ class mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -718,6 +749,7 @@ class mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfig:
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapProviderDeploymentsSetupSessionsDeleteOutputAuthConfigAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,

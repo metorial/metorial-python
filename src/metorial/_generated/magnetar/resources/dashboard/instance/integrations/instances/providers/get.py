@@ -69,6 +69,13 @@ class DashboardInstanceIntegrationsInstancesProvidersGetOutputAuthConfig:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
 @dataclass
+class DashboardInstanceIntegrationsInstancesProvidersGetOutputProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class DashboardInstanceIntegrationsInstancesProvidersGetOutput:
     object: str
     id: str
@@ -86,6 +93,7 @@ class DashboardInstanceIntegrationsInstancesProvidersGetOutput:
     tool_filter: Optional[Dict[str, Any]] = None
     config: Optional[DashboardInstanceIntegrationsInstancesProvidersGetOutputConfig] = None
     auth_config: Optional[DashboardInstanceIntegrationsInstancesProvidersGetOutputAuthConfig] = None
+    profile: Optional[DashboardInstanceIntegrationsInstancesProvidersGetOutputProfile] = None
     callback_instance_id: Optional[str] = None
     archived_at: Optional[datetime] = None
 
@@ -227,6 +235,25 @@ class mapDashboardInstanceIntegrationsInstancesProvidersGetOutputAuthConfig:
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceIntegrationsInstancesProvidersGetOutputProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceIntegrationsInstancesProvidersGetOutputProfile:
+        return DashboardInstanceIntegrationsInstancesProvidersGetOutputProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceIntegrationsInstancesProvidersGetOutputProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceIntegrationsInstancesProvidersGetOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceIntegrationsInstancesProvidersGetOutput:
@@ -245,6 +272,7 @@ class mapDashboardInstanceIntegrationsInstancesProvidersGetOutput:
         integration_provider=mapDashboardInstanceIntegrationsInstancesProvidersGetOutputIntegrationProvider.from_dict(data.get('integration_provider')) if data.get('integration_provider') else None,
         config=mapDashboardInstanceIntegrationsInstancesProvidersGetOutputConfig.from_dict(data.get('config')) if data.get('config') else None,
         auth_config=mapDashboardInstanceIntegrationsInstancesProvidersGetOutputAuthConfig.from_dict(data.get('auth_config')) if data.get('auth_config') else None,
+        profile=mapDashboardInstanceIntegrationsInstancesProvidersGetOutputProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         callback_instance_id=data.get('callback_instance_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,

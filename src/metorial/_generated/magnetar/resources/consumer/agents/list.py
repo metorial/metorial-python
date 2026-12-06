@@ -18,6 +18,20 @@ class ConsumerAgentsListOutputItemsAgent:
     metadata: Optional[Dict[str, Any]] = None
     archived_at: Optional[datetime] = None
 @dataclass
+class ConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class ConsumerAgentsListOutputItemsMagicMcpEndpointsMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: ConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class ConsumerAgentsListOutputItemsMagicMcpEndpointsAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -46,6 +60,7 @@ class ConsumerAgentsListOutputItemsMagicMcpEndpoints:
     status: str
     slug: str
     url: str
+    members: List[ConsumerAgentsListOutputItemsMagicMcpEndpointsMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -65,8 +80,11 @@ class ConsumerAgentsListOutputItems:
 class ConsumerAgentsListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class ConsumerAgentsListOutput:
+    object: str
     items: List[ConsumerAgentsListOutputItems]
     pagination: ConsumerAgentsListOutputPagination
 
@@ -91,6 +109,44 @@ class mapConsumerAgentsListOutputItemsAgent:
 
     @staticmethod
     def to_dict(value: Union[ConsumerAgentsListOutputItemsAgent, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer:
+        return ConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerAgentsListOutputItemsMagicMcpEndpointsMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerAgentsListOutputItemsMagicMcpEndpointsMembers:
+        return ConsumerAgentsListOutputItemsMagicMcpEndpointsMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapConsumerAgentsListOutputItemsMagicMcpEndpointsMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerAgentsListOutputItemsMagicMcpEndpointsMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -176,6 +232,7 @@ class mapConsumerAgentsListOutputItemsMagicMcpEndpoints:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapConsumerAgentsListOutputItemsMagicMcpEndpointsMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),
@@ -218,7 +275,9 @@ class mapConsumerAgentsListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> ConsumerAgentsListOutputPagination:
         return ConsumerAgentsListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -233,6 +292,7 @@ class mapConsumerAgentsListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ConsumerAgentsListOutput:
         return ConsumerAgentsListOutput(
+        object=data.get('object'),
         items=[mapConsumerAgentsListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapConsumerAgentsListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

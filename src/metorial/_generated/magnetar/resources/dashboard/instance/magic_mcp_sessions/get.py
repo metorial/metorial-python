@@ -71,6 +71,7 @@ class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthCrede
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -156,6 +157,20 @@ class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpServer:
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -184,6 +199,7 @@ class DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpoint:
     status: str
     slug: str
     url: str
+    members: List[DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -359,6 +375,7 @@ class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthCr
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -552,6 +569,44 @@ class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpServer:
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+        return DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+        return DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
@@ -631,6 +686,7 @@ class mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpoint:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapDashboardInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),

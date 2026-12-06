@@ -4,6 +4,20 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class DashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class DashboardInstanceMagicMcpEndpointsUpdateOutputMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: DashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class DashboardInstanceMagicMcpEndpointsUpdateOutputAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -32,6 +46,7 @@ class DashboardInstanceMagicMcpEndpointsUpdateOutput:
     status: str
     slug: str
     url: str
+    members: List[DashboardInstanceMagicMcpEndpointsUpdateOutputMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -43,6 +58,44 @@ class DashboardInstanceMagicMcpEndpointsUpdateOutput:
     name: Optional[str] = None
     description: Optional[str] = None
 
+
+class mapDashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer:
+        return DashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceMagicMcpEndpointsUpdateOutputMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpEndpointsUpdateOutputMembers:
+        return DashboardInstanceMagicMcpEndpointsUpdateOutputMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapDashboardInstanceMagicMcpEndpointsUpdateOutputMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpEndpointsUpdateOutputMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapDashboardInstanceMagicMcpEndpointsUpdateOutputAccessOwnerOrganizationMember:
     @staticmethod
@@ -123,6 +176,7 @@ class mapDashboardInstanceMagicMcpEndpointsUpdateOutput:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapDashboardInstanceMagicMcpEndpointsUpdateOutputMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),
@@ -145,6 +199,11 @@ class mapDashboardInstanceMagicMcpEndpointsUpdateOutput:
         return dataclasses.asdict(value)
 
 @dataclass
+class DashboardInstanceMagicMcpEndpointsUpdateBodyMembers:
+    type: str
+    magic_mcp_server_id: str
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class DashboardInstanceMagicMcpEndpointsUpdateBody:
     name: Optional[str] = None
     description: Optional[str] = None
@@ -152,7 +211,25 @@ class DashboardInstanceMagicMcpEndpointsUpdateBody:
     enable_skill_editing: Optional[bool] = None
     enable_skill_resources: Optional[bool] = None
     skill_selection: Optional[Dict[str, Any]] = None
+    members: Optional[List[DashboardInstanceMagicMcpEndpointsUpdateBodyMembers]] = None
 
+
+class mapDashboardInstanceMagicMcpEndpointsUpdateBodyMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpEndpointsUpdateBodyMembers:
+        return DashboardInstanceMagicMcpEndpointsUpdateBodyMembers(
+        type=data.get('type'),
+        magic_mcp_server_id=data.get('magic_mcp_server_id'),
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpEndpointsUpdateBodyMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapDashboardInstanceMagicMcpEndpointsUpdateBody:
     @staticmethod
@@ -163,7 +240,8 @@ class mapDashboardInstanceMagicMcpEndpointsUpdateBody:
         metadata=data.get('metadata'),
         enable_skill_editing=data.get('enable_skill_editing'),
         enable_skill_resources=data.get('enable_skill_resources'),
-        skill_selection=data.get('skill_selection')
+        skill_selection=data.get('skill_selection'),
+        members=[mapDashboardInstanceMagicMcpEndpointsUpdateBodyMembers.from_dict(item) for item in data.get('members', []) if item]
         )
 
     @staticmethod

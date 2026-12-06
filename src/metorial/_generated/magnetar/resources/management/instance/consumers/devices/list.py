@@ -15,6 +15,19 @@ class ManagementInstanceConsumersDevicesListOutputItemsClients:
     excluded_magic_mcp_server_ids: List[str]
     excluded_skill_ids: List[str]
 @dataclass
+class ManagementInstanceConsumersDevicesListOutputItemsDetections:
+    object: str
+    id: str
+    tool_key: str
+    tool_name: str
+    state: str
+    confidence: str
+    signal_kinds: List[str]
+    stale: bool
+    first_seen_at: datetime
+    last_seen_at: datetime
+    version: Optional[str] = None
+@dataclass
 class ManagementInstanceConsumersDevicesListOutputItems:
     object: str
     id: str
@@ -25,6 +38,7 @@ class ManagementInstanceConsumersDevicesListOutputItems:
     arch: str
     app_version: str
     clients: List[ManagementInstanceConsumersDevicesListOutputItemsClients]
+    detections: List[ManagementInstanceConsumersDevicesListOutputItemsDetections]
     last_seen_at: datetime
     created_at: datetime
     updated_at: datetime
@@ -33,8 +47,11 @@ class ManagementInstanceConsumersDevicesListOutputItems:
 class ManagementInstanceConsumersDevicesListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class ManagementInstanceConsumersDevicesListOutput:
+    object: str
     items: List[ManagementInstanceConsumersDevicesListOutputItems]
     pagination: ManagementInstanceConsumersDevicesListOutputPagination
 
@@ -62,6 +79,31 @@ class mapManagementInstanceConsumersDevicesListOutputItemsClients:
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceConsumersDevicesListOutputItemsDetections:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceConsumersDevicesListOutputItemsDetections:
+        return ManagementInstanceConsumersDevicesListOutputItemsDetections(
+        object=data.get('object'),
+        id=data.get('id'),
+        tool_key=data.get('tool_key'),
+        tool_name=data.get('tool_name'),
+        state=data.get('state'),
+        confidence=data.get('confidence'),
+        signal_kinds=data.get('signal_kinds', []),
+        version=data.get('version'),
+        stale=data.get('stale'),
+        first_seen_at=datetime.fromisoformat(data.get('first_seen_at').replace('Z', '+00:00')) if data.get('first_seen_at') else None,
+        last_seen_at=datetime.fromisoformat(data.get('last_seen_at').replace('Z', '+00:00')) if data.get('last_seen_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceConsumersDevicesListOutputItemsDetections, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceConsumersDevicesListOutputItems:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceConsumersDevicesListOutputItems:
@@ -75,6 +117,7 @@ class mapManagementInstanceConsumersDevicesListOutputItems:
         arch=data.get('arch'),
         app_version=data.get('app_version'),
         clients=[mapManagementInstanceConsumersDevicesListOutputItemsClients.from_dict(item) for item in data.get('clients', []) if item],
+        detections=[mapManagementInstanceConsumersDevicesListOutputItemsDetections.from_dict(item) for item in data.get('detections', []) if item],
         last_seen_at=datetime.fromisoformat(data.get('last_seen_at').replace('Z', '+00:00')) if data.get('last_seen_at') else None,
         revoked_at=datetime.fromisoformat(data.get('revoked_at').replace('Z', '+00:00')) if data.get('revoked_at') else None,
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
@@ -94,7 +137,9 @@ class mapManagementInstanceConsumersDevicesListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceConsumersDevicesListOutputPagination:
         return ManagementInstanceConsumersDevicesListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -109,6 +154,7 @@ class mapManagementInstanceConsumersDevicesListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceConsumersDevicesListOutput:
         return ManagementInstanceConsumersDevicesListOutput(
+        object=data.get('object'),
         items=[mapManagementInstanceConsumersDevicesListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapManagementInstanceConsumersDevicesListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

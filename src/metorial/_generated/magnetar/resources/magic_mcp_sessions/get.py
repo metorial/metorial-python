@@ -71,6 +71,7 @@ class MagicMcpSessionsGetOutputMagicMcpServerProvidersAuthCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -156,6 +157,20 @@ class MagicMcpSessionsGetOutputMagicMcpServer:
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class MagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class MagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: MagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class MagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -184,6 +199,7 @@ class MagicMcpSessionsGetOutputMagicMcpEndpoint:
     status: str
     slug: str
     url: str
+    members: List[MagicMcpSessionsGetOutputMagicMcpEndpointMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -359,6 +375,7 @@ class mapMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -552,6 +569,44 @@ class mapMagicMcpSessionsGetOutputMagicMcpServer:
             return value
         return dataclasses.asdict(value)
 
+class mapMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer:
+        return MagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpSessionsGetOutputMagicMcpEndpointMembers:
+        return MagicMcpSessionsGetOutputMagicMcpEndpointMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpSessionsGetOutputMagicMcpEndpointMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapMagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> MagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
@@ -631,6 +686,7 @@ class mapMagicMcpSessionsGetOutputMagicMcpEndpoint:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapMagicMcpSessionsGetOutputMagicMcpEndpointMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),

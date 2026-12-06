@@ -18,6 +18,20 @@ class ConsumerAgentsGetOutputAgent:
     metadata: Optional[Dict[str, Any]] = None
     archived_at: Optional[datetime] = None
 @dataclass
+class ConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class ConsumerAgentsGetOutputMagicMcpEndpointsMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: ConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class ConsumerAgentsGetOutputMagicMcpEndpointsAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -46,6 +60,7 @@ class ConsumerAgentsGetOutputMagicMcpEndpoints:
     status: str
     slug: str
     url: str
+    members: List[ConsumerAgentsGetOutputMagicMcpEndpointsMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -83,6 +98,44 @@ class mapConsumerAgentsGetOutputAgent:
 
     @staticmethod
     def to_dict(value: Union[ConsumerAgentsGetOutputAgent, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer:
+        return ConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerAgentsGetOutputMagicMcpEndpointsMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerAgentsGetOutputMagicMcpEndpointsMembers:
+        return ConsumerAgentsGetOutputMagicMcpEndpointsMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapConsumerAgentsGetOutputMagicMcpEndpointsMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerAgentsGetOutputMagicMcpEndpointsMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -168,6 +221,7 @@ class mapConsumerAgentsGetOutputMagicMcpEndpoints:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapConsumerAgentsGetOutputMagicMcpEndpointsMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),

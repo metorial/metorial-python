@@ -8,7 +8,7 @@ class MetorialConsumerDevicesEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def check_in(self, *, installation_id: str, name: str, os: str, arch: str, app_version: str, clients: List[Dict[str, Any]], magic_mcp_token_ids: Optional[List[str]] = None) -> ConsumerDevicesCheckInOutput:
+    def check_in(self, *, installation_id: str, name: str, os: str, arch: str, app_version: str, clients: List[Dict[str, Any]], magic_mcp_token_ids: Optional[List[str]] = None, skills: Optional[List[Dict[str, Any]]] = None) -> ConsumerDevicesCheckInOutput:
         """
     Check in device
     Enrolls the signed-in Metorial Desktop device, or refreshes what it reports, and returns what each AI tool on it should receive.
@@ -20,6 +20,7 @@ class MetorialConsumerDevicesEndpoint(BaseMetorialEndpoint):
     :param app_version: str
     :param clients: List[Dict[str, Any]]
     :param magic_mcp_token_ids: Optional[List[str]] (optional)
+    :param skills: Optional[List[Dict[str, Any]]] (optional)
     :return: ConsumerDevicesCheckInOutput
     """
         # Build body parameters from keyword arguments
@@ -32,6 +33,8 @@ class MetorialConsumerDevicesEndpoint(BaseMetorialEndpoint):
         body_dict["clients"] = clients
         if magic_mcp_token_ids is not None:
             body_dict["magic_mcp_token_ids"] = magic_mcp_token_ids
+        if skills is not None:
+            body_dict["skills"] = skills
 
         request = MetorialRequest(
             path=['consumer', 'devices', 'check-in'],

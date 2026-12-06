@@ -69,6 +69,13 @@ class IntegrationsInstancesProvidersListOutputItemsAuthConfig:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
 @dataclass
+class IntegrationsInstancesProvidersListOutputItemsProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class IntegrationsInstancesProvidersListOutputItems:
     object: str
     id: str
@@ -86,14 +93,18 @@ class IntegrationsInstancesProvidersListOutputItems:
     tool_filter: Optional[Dict[str, Any]] = None
     config: Optional[IntegrationsInstancesProvidersListOutputItemsConfig] = None
     auth_config: Optional[IntegrationsInstancesProvidersListOutputItemsAuthConfig] = None
+    profile: Optional[IntegrationsInstancesProvidersListOutputItemsProfile] = None
     callback_instance_id: Optional[str] = None
     archived_at: Optional[datetime] = None
 @dataclass
 class IntegrationsInstancesProvidersListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class IntegrationsInstancesProvidersListOutput:
+    object: str
     items: List[IntegrationsInstancesProvidersListOutputItems]
     pagination: IntegrationsInstancesProvidersListOutputPagination
 
@@ -235,6 +246,25 @@ class mapIntegrationsInstancesProvidersListOutputItemsAuthConfig:
             return value
         return dataclasses.asdict(value)
 
+class mapIntegrationsInstancesProvidersListOutputItemsProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesProvidersListOutputItemsProfile:
+        return IntegrationsInstancesProvidersListOutputItemsProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsInstancesProvidersListOutputItemsProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapIntegrationsInstancesProvidersListOutputItems:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesProvidersListOutputItems:
@@ -253,6 +283,7 @@ class mapIntegrationsInstancesProvidersListOutputItems:
         integration_provider=mapIntegrationsInstancesProvidersListOutputItemsIntegrationProvider.from_dict(data.get('integration_provider')) if data.get('integration_provider') else None,
         config=mapIntegrationsInstancesProvidersListOutputItemsConfig.from_dict(data.get('config')) if data.get('config') else None,
         auth_config=mapIntegrationsInstancesProvidersListOutputItemsAuthConfig.from_dict(data.get('auth_config')) if data.get('auth_config') else None,
+        profile=mapIntegrationsInstancesProvidersListOutputItemsProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         callback_instance_id=data.get('callback_instance_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
@@ -272,7 +303,9 @@ class mapIntegrationsInstancesProvidersListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesProvidersListOutputPagination:
         return IntegrationsInstancesProvidersListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -287,6 +320,7 @@ class mapIntegrationsInstancesProvidersListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesProvidersListOutput:
         return IntegrationsInstancesProvidersListOutput(
+        object=data.get('object'),
         items=[mapIntegrationsInstancesProvidersListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapIntegrationsInstancesProvidersListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

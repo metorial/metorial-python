@@ -4,6 +4,13 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsDeployment:
     object: str
     id: str
@@ -25,6 +32,7 @@ class DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -93,6 +101,7 @@ class DashboardInstanceProviderDeploymentsAuthConfigsListOutputItems:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile
     auth_method: DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsAuthMethod
     access: DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsAccess
     created_at: datetime
@@ -106,11 +115,33 @@ class DashboardInstanceProviderDeploymentsAuthConfigsListOutputItems:
 class DashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class DashboardInstanceProviderDeploymentsAuthConfigsListOutput:
+    object: str
     items: List[DashboardInstanceProviderDeploymentsAuthConfigsListOutputItems]
     pagination: DashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination
 
+
+class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile:
+        return DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsDeployment:
     @staticmethod
@@ -145,6 +176,7 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsCredentia
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -327,6 +359,7 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItems:
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItemsAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,
@@ -348,7 +381,9 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination:
         return DashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -363,6 +398,7 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsListOutput:
         return DashboardInstanceProviderDeploymentsAuthConfigsListOutput(
+        object=data.get('object'),
         items=[mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapDashboardInstanceProviderDeploymentsAuthConfigsListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

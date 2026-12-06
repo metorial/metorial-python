@@ -18,6 +18,7 @@ class InstanceGetOutputProject:
 class InstanceGetOutput:
     object: str
     id: str
+    status: str
     slug: str
     name: str
     organization_id: str
@@ -57,6 +58,7 @@ class mapInstanceGetOutput:
         return InstanceGetOutput(
         object=data.get('object'),
         id=data.get('id'),
+        status=data.get('status'),
         slug=data.get('slug'),
         name=data.get('name'),
         organization_id=data.get('organization_id'),

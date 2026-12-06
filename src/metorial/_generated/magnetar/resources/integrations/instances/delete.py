@@ -4,6 +4,22 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class IntegrationsInstancesDeleteOutputCreatedByOrganizationMember:
+    id: str
+@dataclass
+class IntegrationsInstancesDeleteOutputCreatedByConsumer:
+    id: str
+    profile_id: str
+    portal_id: Optional[str] = None
+@dataclass
+class IntegrationsInstancesDeleteOutputCreatedBy:
+    type: str
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+    email: Optional[str] = None
+    organization_member: Optional[IntegrationsInstancesDeleteOutputCreatedByOrganizationMember] = None
+    consumer: Optional[IntegrationsInstancesDeleteOutputCreatedByConsumer] = None
+@dataclass
 class IntegrationsInstancesDeleteOutputAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -95,6 +111,13 @@ class IntegrationsInstancesDeleteOutputProvidersAuthConfig:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
 @dataclass
+class IntegrationsInstancesDeleteOutputProvidersProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class IntegrationsInstancesDeleteOutputProviders:
     object: str
     id: str
@@ -112,6 +135,7 @@ class IntegrationsInstancesDeleteOutputProviders:
     tool_filter: Optional[Dict[str, Any]] = None
     config: Optional[IntegrationsInstancesDeleteOutputProvidersConfig] = None
     auth_config: Optional[IntegrationsInstancesDeleteOutputProvidersAuthConfig] = None
+    profile: Optional[IntegrationsInstancesDeleteOutputProvidersProfile] = None
     callback_instance_id: Optional[str] = None
     archived_at: Optional[datetime] = None
 @dataclass
@@ -121,17 +145,73 @@ class IntegrationsInstancesDeleteOutput:
     status: str
     name: str
     integration_id: str
+    purpose: str
     access: IntegrationsInstancesDeleteOutputAccess
     providers: List[IntegrationsInstancesDeleteOutputProviders]
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    origin: Optional[str] = None
+    created_by: Optional[IntegrationsInstancesDeleteOutputCreatedBy] = None
     identity_actor_id: Optional[str] = None
     identity_id: Optional[str] = None
     implementation: Optional[IntegrationsInstancesDeleteOutputImplementation] = None
     archived_at: Optional[datetime] = None
+    last_used_at: Optional[datetime] = None
 
+
+class mapIntegrationsInstancesDeleteOutputCreatedByOrganizationMember:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesDeleteOutputCreatedByOrganizationMember:
+        return IntegrationsInstancesDeleteOutputCreatedByOrganizationMember(
+        id=data.get('id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsInstancesDeleteOutputCreatedByOrganizationMember, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapIntegrationsInstancesDeleteOutputCreatedByConsumer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesDeleteOutputCreatedByConsumer:
+        return IntegrationsInstancesDeleteOutputCreatedByConsumer(
+        id=data.get('id'),
+        profile_id=data.get('profile_id'),
+        portal_id=data.get('portal_id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsInstancesDeleteOutputCreatedByConsumer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapIntegrationsInstancesDeleteOutputCreatedBy:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesDeleteOutputCreatedBy:
+        return IntegrationsInstancesDeleteOutputCreatedBy(
+        type=data.get('type'),
+        name=data.get('name'),
+        image_url=data.get('image_url'),
+        email=data.get('email'),
+        organization_member=mapIntegrationsInstancesDeleteOutputCreatedByOrganizationMember.from_dict(data.get('organization_member')) if data.get('organization_member') else None,
+        consumer=mapIntegrationsInstancesDeleteOutputCreatedByConsumer.from_dict(data.get('consumer')) if data.get('consumer') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsInstancesDeleteOutputCreatedBy, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapIntegrationsInstancesDeleteOutputAccessOwnerOrganizationMember:
     @staticmethod
@@ -356,6 +436,25 @@ class mapIntegrationsInstancesDeleteOutputProvidersAuthConfig:
             return value
         return dataclasses.asdict(value)
 
+class mapIntegrationsInstancesDeleteOutputProvidersProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesDeleteOutputProvidersProfile:
+        return IntegrationsInstancesDeleteOutputProvidersProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsInstancesDeleteOutputProvidersProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapIntegrationsInstancesDeleteOutputProviders:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> IntegrationsInstancesDeleteOutputProviders:
@@ -374,6 +473,7 @@ class mapIntegrationsInstancesDeleteOutputProviders:
         integration_provider=mapIntegrationsInstancesDeleteOutputProvidersIntegrationProvider.from_dict(data.get('integration_provider')) if data.get('integration_provider') else None,
         config=mapIntegrationsInstancesDeleteOutputProvidersConfig.from_dict(data.get('config')) if data.get('config') else None,
         auth_config=mapIntegrationsInstancesDeleteOutputProvidersAuthConfig.from_dict(data.get('auth_config')) if data.get('auth_config') else None,
+        profile=mapIntegrationsInstancesDeleteOutputProvidersProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         callback_instance_id=data.get('callback_instance_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
@@ -399,6 +499,9 @@ class mapIntegrationsInstancesDeleteOutput:
         description=data.get('description'),
         metadata=data.get('metadata'),
         integration_id=data.get('integration_id'),
+        purpose=data.get('purpose'),
+        origin=data.get('origin'),
+        created_by=mapIntegrationsInstancesDeleteOutputCreatedBy.from_dict(data.get('created_by')) if data.get('created_by') else None,
         identity_actor_id=data.get('identity_actor_id'),
         identity_id=data.get('identity_id'),
         access=mapIntegrationsInstancesDeleteOutputAccess.from_dict(data.get('access')) if data.get('access') else None,
@@ -406,7 +509,8 @@ class mapIntegrationsInstancesDeleteOutput:
         providers=[mapIntegrationsInstancesDeleteOutputProviders.from_dict(item) for item in data.get('providers', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
-        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None
+        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None,
+        last_used_at=datetime.fromisoformat(data.get('last_used_at').replace('Z', '+00:00')) if data.get('last_used_at') else None
         )
 
     @staticmethod

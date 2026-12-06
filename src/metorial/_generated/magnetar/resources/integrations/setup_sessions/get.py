@@ -26,6 +26,22 @@ class IntegrationsSetupSessionsGetOutputAccess:
     source: Optional[str] = None
     owner: Optional[IntegrationsSetupSessionsGetOutputAccessOwner] = None
 @dataclass
+class IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember:
+    id: str
+@dataclass
+class IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer:
+    id: str
+    profile_id: str
+    portal_id: Optional[str] = None
+@dataclass
+class IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy:
+    type: str
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+    email: Optional[str] = None
+    organization_member: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember] = None
+    consumer: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer] = None
+@dataclass
 class IntegrationsSetupSessionsGetOutputIntegrationInstanceAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -117,6 +133,13 @@ class IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersAuthConfig:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
 @dataclass
+class IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
 class IntegrationsSetupSessionsGetOutputIntegrationInstanceProviders:
     object: str
     id: str
@@ -134,6 +157,7 @@ class IntegrationsSetupSessionsGetOutputIntegrationInstanceProviders:
     tool_filter: Optional[Dict[str, Any]] = None
     config: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersConfig] = None
     auth_config: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersAuthConfig] = None
+    profile: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile] = None
     callback_instance_id: Optional[str] = None
     archived_at: Optional[datetime] = None
 @dataclass
@@ -143,16 +167,20 @@ class IntegrationsSetupSessionsGetOutputIntegrationInstance:
     status: str
     name: str
     integration_id: str
+    purpose: str
     access: IntegrationsSetupSessionsGetOutputIntegrationInstanceAccess
     providers: List[IntegrationsSetupSessionsGetOutputIntegrationInstanceProviders]
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    origin: Optional[str] = None
+    created_by: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy] = None
     identity_actor_id: Optional[str] = None
     identity_id: Optional[str] = None
     implementation: Optional[IntegrationsSetupSessionsGetOutputIntegrationInstanceImplementation] = None
     archived_at: Optional[datetime] = None
+    last_used_at: Optional[datetime] = None
 @dataclass
 class IntegrationsSetupSessionsGetOutput:
     object: str
@@ -236,6 +264,58 @@ class mapIntegrationsSetupSessionsGetOutputAccess:
 
     @staticmethod
     def to_dict(value: Union[IntegrationsSetupSessionsGetOutputAccess, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember:
+        return IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember(
+        id=data.get('id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer:
+        return IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer(
+        id=data.get('id'),
+        profile_id=data.get('profile_id'),
+        portal_id=data.get('portal_id')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy:
+        return IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy(
+        type=data.get('type'),
+        name=data.get('name'),
+        image_url=data.get('image_url'),
+        email=data.get('email'),
+        organization_member=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByOrganizationMember.from_dict(data.get('organization_member')) if data.get('organization_member') else None,
+        consumer=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedByConsumer.from_dict(data.get('consumer')) if data.get('consumer') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -465,6 +545,25 @@ class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersAuthConfi
             return value
         return dataclasses.asdict(value)
 
+class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile:
+        return IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[IntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProviders:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> IntegrationsSetupSessionsGetOutputIntegrationInstanceProviders:
@@ -483,6 +582,7 @@ class mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProviders:
         integration_provider=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersIntegrationProvider.from_dict(data.get('integration_provider')) if data.get('integration_provider') else None,
         config=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersConfig.from_dict(data.get('config')) if data.get('config') else None,
         auth_config=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersAuthConfig.from_dict(data.get('auth_config')) if data.get('auth_config') else None,
+        profile=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProvidersProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         callback_instance_id=data.get('callback_instance_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
@@ -508,6 +608,9 @@ class mapIntegrationsSetupSessionsGetOutputIntegrationInstance:
         description=data.get('description'),
         metadata=data.get('metadata'),
         integration_id=data.get('integration_id'),
+        purpose=data.get('purpose'),
+        origin=data.get('origin'),
+        created_by=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceCreatedBy.from_dict(data.get('created_by')) if data.get('created_by') else None,
         identity_actor_id=data.get('identity_actor_id'),
         identity_id=data.get('identity_id'),
         access=mapIntegrationsSetupSessionsGetOutputIntegrationInstanceAccess.from_dict(data.get('access')) if data.get('access') else None,
@@ -515,7 +618,8 @@ class mapIntegrationsSetupSessionsGetOutputIntegrationInstance:
         providers=[mapIntegrationsSetupSessionsGetOutputIntegrationInstanceProviders.from_dict(item) for item in data.get('providers', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
-        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None
+        archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None,
+        last_used_at=datetime.fromisoformat(data.get('last_used_at').replace('Z', '+00:00')) if data.get('last_used_at') else None
         )
 
     @staticmethod

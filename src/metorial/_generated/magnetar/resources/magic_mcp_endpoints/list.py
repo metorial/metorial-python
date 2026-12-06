@@ -4,6 +4,20 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class MagicMcpEndpointsListOutputItemsMembersMagicMcpServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class MagicMcpEndpointsListOutputItemsMembers:
+    object: str
+    id: str
+    type: str
+    magic_mcp_server: MagicMcpEndpointsListOutputItemsMembersMagicMcpServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
 class MagicMcpEndpointsListOutputItemsAccessOwnerOrganizationMember:
     id: str
 @dataclass
@@ -32,6 +46,7 @@ class MagicMcpEndpointsListOutputItems:
     status: str
     slug: str
     url: str
+    members: List[MagicMcpEndpointsListOutputItemsMembers]
     servers: List[Dict[str, Any]]
     metadata: Dict[str, Any]
     enable_skill_editing: bool
@@ -46,11 +61,52 @@ class MagicMcpEndpointsListOutputItems:
 class MagicMcpEndpointsListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class MagicMcpEndpointsListOutput:
+    object: str
     items: List[MagicMcpEndpointsListOutputItems]
     pagination: MagicMcpEndpointsListOutputPagination
 
+
+class mapMagicMcpEndpointsListOutputItemsMembersMagicMcpServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsListOutputItemsMembersMagicMcpServer:
+        return MagicMcpEndpointsListOutputItemsMembersMagicMcpServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpEndpointsListOutputItemsMembersMagicMcpServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpEndpointsListOutputItemsMembers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsListOutputItemsMembers:
+        return MagicMcpEndpointsListOutputItemsMembers(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        magic_mcp_server=mapMagicMcpEndpointsListOutputItemsMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpEndpointsListOutputItemsMembers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapMagicMcpEndpointsListOutputItemsAccessOwnerOrganizationMember:
     @staticmethod
@@ -131,6 +187,7 @@ class mapMagicMcpEndpointsListOutputItems:
         status=data.get('status'),
         slug=data.get('slug'),
         url=data.get('url'),
+        members=[mapMagicMcpEndpointsListOutputItemsMembers.from_dict(item) for item in data.get('members', []) if item],
         servers=data.get('servers', []),
         name=data.get('name'),
         description=data.get('description'),
@@ -156,7 +213,9 @@ class mapMagicMcpEndpointsListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsListOutputPagination:
         return MagicMcpEndpointsListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -171,6 +230,7 @@ class mapMagicMcpEndpointsListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsListOutput:
         return MagicMcpEndpointsListOutput(
+        object=data.get('object'),
         items=[mapMagicMcpEndpointsListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapMagicMcpEndpointsListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )

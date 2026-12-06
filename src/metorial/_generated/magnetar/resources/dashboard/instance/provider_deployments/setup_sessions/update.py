@@ -83,10 +83,18 @@ class DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+@dataclass
+class DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
 @dataclass
 class DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigDeployment:
     object: str
@@ -109,6 +117,7 @@ class DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigCre
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -177,6 +186,7 @@ class DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfig:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile
     auth_method: DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethod
     access: DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAccess
     created_at: datetime
@@ -486,6 +496,7 @@ class mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputCredential
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -497,6 +508,25 @@ class mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputCredential
 
     @staticmethod
     def to_dict(value: Union[DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputCredentials, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile:
+        return DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -536,6 +566,7 @@ class mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfig
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -718,6 +749,7 @@ class mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfig
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapDashboardInstanceProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,

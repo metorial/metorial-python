@@ -83,10 +83,18 @@ class ProviderDeploymentsSetupSessionsListOutputItemsCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+@dataclass
+class ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile:
+    status: Optional[str] = None
+    uid: Optional[str] = None
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
 @dataclass
 class ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigDeployment:
     object: str
@@ -109,6 +117,7 @@ class ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigCredentials:
     provider_id: str
     created_at: datetime
     updated_at: datetime
+    managed_by: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -177,6 +186,7 @@ class ProviderDeploymentsSetupSessionsListOutputItemsAuthConfig:
     is_default: bool
     provider_id: str
     tool_filter: Dict[str, Any]
+    profile: ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile
     auth_method: ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigAuthMethod
     access: ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigAccess
     created_at: datetime
@@ -289,8 +299,11 @@ class ProviderDeploymentsSetupSessionsListOutputItems:
 class ProviderDeploymentsSetupSessionsListOutputPagination:
     has_more_before: bool
     has_more_after: bool
+    before: Optional[str] = None
+    after: Optional[str] = None
 @dataclass
 class ProviderDeploymentsSetupSessionsListOutput:
+    object: str
     items: List[ProviderDeploymentsSetupSessionsListOutputItems]
     pagination: ProviderDeploymentsSetupSessionsListOutputPagination
 
@@ -494,6 +507,7 @@ class mapProviderDeploymentsSetupSessionsListOutputItemsCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -505,6 +519,25 @@ class mapProviderDeploymentsSetupSessionsListOutputItemsCredentials:
 
     @staticmethod
     def to_dict(value: Union[ProviderDeploymentsSetupSessionsListOutputItemsCredentials, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile:
+        return ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile(
+        status=data.get('status'),
+        uid=data.get('uid'),
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -544,6 +577,7 @@ class mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigCredentials:
         status=data.get('status'),
         is_default=data.get('is_default'),
         is_managed=data.get('is_managed'),
+        managed_by=data.get('managed_by'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
@@ -726,6 +760,7 @@ class mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfig:
         description=data.get('description'),
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
+        profile=mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigProfile.from_dict(data.get('profile')) if data.get('profile') else None,
         deployment=mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         credentials=mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigCredentials.from_dict(data.get('credentials')) if data.get('credentials') else None,
         auth_method=mapProviderDeploymentsSetupSessionsListOutputItemsAuthConfigAuthMethod.from_dict(data.get('auth_method')) if data.get('auth_method') else None,
@@ -954,7 +989,9 @@ class mapProviderDeploymentsSetupSessionsListOutputPagination:
     def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsListOutputPagination:
         return ProviderDeploymentsSetupSessionsListOutputPagination(
         has_more_before=data.get('has_more_before'),
-        has_more_after=data.get('has_more_after')
+        has_more_after=data.get('has_more_after'),
+        before=data.get('before'),
+        after=data.get('after')
         )
 
     @staticmethod
@@ -969,6 +1006,7 @@ class mapProviderDeploymentsSetupSessionsListOutput:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsListOutput:
         return ProviderDeploymentsSetupSessionsListOutput(
+        object=data.get('object'),
         items=[mapProviderDeploymentsSetupSessionsListOutputItems.from_dict(item) for item in data.get('items', []) if item],
         pagination=mapProviderDeploymentsSetupSessionsListOutputPagination.from_dict(data.get('pagination')) if data.get('pagination') else None
         )
