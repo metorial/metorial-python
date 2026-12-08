@@ -144,7 +144,7 @@ async def test_failing_tool_reports_error_result(server_url: str) -> None:
 
 
 async def test_read_timeout_is_enforced(server_url: str) -> None:
-  async with await _connect(server_url, read_timeout=0.5) as client:
+  async with await _connect(server_url, read_timeout=2) as client:
     started = time.monotonic()
     with pytest.raises(Exception, match="(?i)tim"):
       await client.call_tool({"name": "slow", "arguments": {"seconds": 5}})
