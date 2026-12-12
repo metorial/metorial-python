@@ -1,3 +1,4 @@
+from .authorizations import *
 from .create import *
 from .create_member_session import *
 from .devices import *

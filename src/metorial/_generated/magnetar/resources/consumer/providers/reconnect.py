@@ -37,6 +37,19 @@ class ConsumerProvidersReconnectOutputProvidersAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class ConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance:
+    id: str
+    sources: List[ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources]
+@dataclass
 class ConsumerProvidersReconnectOutputProvidersAuthMethodScopes:
     object: str
     id: str
@@ -51,6 +64,7 @@ class ConsumerProvidersReconnectOutputProvidersAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -58,6 +72,7 @@ class ConsumerProvidersReconnectOutputProvidersAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[ConsumerProvidersReconnectOutputProvidersAuthMethodInputSchema] = None
     output_schema: Optional[ConsumerProvidersReconnectOutputProvidersAuthMethodOutputSchema] = None
+    credentials_schema: Optional[ConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema] = None
     scopes: Optional[List[ConsumerProvidersReconnectOutputProvidersAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -76,6 +91,9 @@ class ConsumerProvidersReconnectOutputProvidersAuthCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class ConsumerProvidersReconnectOutputProvidersConfig:
     object: str
@@ -154,6 +172,7 @@ class ConsumerProvidersReconnectOutput:
     created_at: datetime
     updated_at: datetime
     provider_template_id: Optional[str] = None
+    integration_id: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
 
@@ -251,6 +270,55 @@ class mapConsumerProvidersReconnectOutputProvidersAuthMethodOutputSchema:
             return value
         return dataclasses.asdict(value)
 
+class mapConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema:
+        return ConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources:
+        return ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance:
+        return ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapConsumerProvidersReconnectOutputProvidersAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ConsumerProvidersReconnectOutputProvidersAuthMethodScopes:
@@ -283,6 +351,8 @@ class mapConsumerProvidersReconnectOutputProvidersAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapConsumerProvidersReconnectOutputProvidersAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapConsumerProvidersReconnectOutputProvidersAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapConsumerProvidersReconnectOutputProvidersAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapConsumerProvidersReconnectOutputProvidersAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapConsumerProvidersReconnectOutputProvidersAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -315,6 +385,9 @@ class mapConsumerProvidersReconnectOutputProvidersAuthCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -486,6 +559,7 @@ class mapConsumerProvidersReconnectOutput:
         provider_management_mode=data.get('provider_management_mode'),
         endpoints=[mapConsumerProvidersReconnectOutputEndpoints.from_dict(item) for item in data.get('endpoints', []) if item],
         provider_template_id=data.get('provider_template_id'),
+        integration_id=data.get('integration_id'),
         providers=[mapConsumerProvidersReconnectOutputProviders.from_dict(item) for item in data.get('providers', []) if item],
         name=data.get('name'),
         description=data.get('description'),

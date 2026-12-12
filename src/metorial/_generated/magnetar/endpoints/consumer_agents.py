@@ -45,7 +45,7 @@ class MetorialConsumerAgentsEndpoint(BaseMetorialEndpoint):
     def get(self, agent_id: str) -> ConsumerAgentsGetOutput:
         """
     Get consumer runtime client
-    Retrieves one MCP client observed in an accessible Magic MCP session.
+    Retrieves one MCP client observed in an accessible Magic MCP session, with the authorizations it connects through.
 
     :param agent_id: str
     :return: ConsumerAgentsGetOutput

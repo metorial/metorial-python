@@ -31,6 +31,7 @@ class PortalsAccessCreateOutput:
     access_level: Optional[str] = None
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
     listing: Optional[PortalsAccessCreateOutputListing] = None
 
 
@@ -84,6 +85,7 @@ class mapPortalsAccessCreateOutput:
         name=data.get('name'),
         description=data.get('description'),
         readme=data.get('readme'),
+        integration_id=data.get('integration_id'),
         listing=mapPortalsAccessCreateOutputListing.from_dict(data.get('listing')) if data.get('listing') else None,
         access=data.get('access'),
         consumer_group=mapPortalsAccessCreateOutputConsumerGroup.from_dict(data.get('consumer_group')) if data.get('consumer_group') else None,

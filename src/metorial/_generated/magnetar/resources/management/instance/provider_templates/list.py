@@ -10,6 +10,7 @@ class ManagementInstanceProviderTemplatesListOutputItems:
     status: str
     name: str
     metadata: Dict[str, Any]
+    allow_personal_connections: bool
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
@@ -38,6 +39,7 @@ class mapManagementInstanceProviderTemplatesListOutputItems:
         description=data.get('description'),
         metadata=data.get('metadata'),
         integration_id=data.get('integration_id'),
+        allow_personal_connections=data.get('allow_personal_connections'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )

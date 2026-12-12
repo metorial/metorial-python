@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapConsumerProvidersListOutput, ConsumerProvidersListOutput, mapConsumerProvidersListQuery, ConsumerProvidersListQuery, mapConsumerProvidersGetOutput, ConsumerProvidersGetOutput, mapConsumerProvidersRequestAccessOutput, ConsumerProvidersRequestAccessOutput, mapConsumerProvidersRequestAccessBody, ConsumerProvidersRequestAccessBody, mapConsumerProvidersSetupOutput, ConsumerProvidersSetupOutput, mapConsumerProvidersSetupBody, ConsumerProvidersSetupBody, mapConsumerProvidersGetSetupOutput, ConsumerProvidersGetSetupOutput, mapConsumerProvidersDeployOutput, ConsumerProvidersDeployOutput, mapConsumerProvidersDeployBody, ConsumerProvidersDeployBody, mapConsumerProvidersReconnectOutput, ConsumerProvidersReconnectOutput, mapConsumerProvidersReconnectBody, ConsumerProvidersReconnectBody
+from ..resources import mapConsumerProvidersListOutput, ConsumerProvidersListOutput, mapConsumerProvidersListQuery, ConsumerProvidersListQuery, mapConsumerProvidersGetOutput, ConsumerProvidersGetOutput, mapConsumerProvidersRequestAccessOutput, ConsumerProvidersRequestAccessOutput, mapConsumerProvidersRequestAccessBody, ConsumerProvidersRequestAccessBody, mapConsumerProvidersSetupOutput, ConsumerProvidersSetupOutput, mapConsumerProvidersSetupBody, ConsumerProvidersSetupBody, mapConsumerProvidersGetSetupOutput, ConsumerProvidersGetSetupOutput, mapConsumerProvidersConnectOutput, ConsumerProvidersConnectOutput, mapConsumerProvidersConnectBody, ConsumerProvidersConnectBody, mapConsumerProvidersDeployOutput, ConsumerProvidersDeployOutput, mapConsumerProvidersDeployBody, ConsumerProvidersDeployBody, mapConsumerProvidersReconnectOutput, ConsumerProvidersReconnectOutput, mapConsumerProvidersReconnectBody, ConsumerProvidersReconnectBody
 
 class MetorialConsumerProvidersEndpoint(BaseMetorialEndpoint):
     """Browse and configure portal providers from the consumer side."""
@@ -81,19 +81,22 @@ class MetorialConsumerProvidersEndpoint(BaseMetorialEndpoint):
         )
         return self._post(request).transform(mapConsumerProvidersRequestAccessOutput.from_dict)
 
-    def setup(self, catalog_item_id: str, *, provider_auth_method_id: Optional[str] = None) -> ConsumerProvidersSetupOutput:
+    def setup(self, catalog_item_id: str, *, provider_auth_method_id: Optional[str] = None, intent: Optional[str] = None) -> ConsumerProvidersSetupOutput:
         """
     Start consumer provider setup
     Starts an integration setup flow for a portal provider template.
 
     :param catalog_item_id: str
     :param provider_auth_method_id: Optional[str] (optional)
+    :param intent: Optional[str] (optional)
     :return: ConsumerProvidersSetupOutput
     """
         # Build body parameters from keyword arguments
         body_dict = {}
         if provider_auth_method_id is not None:
             body_dict["provider_auth_method_id"] = provider_auth_method_id
+        if intent is not None:
+            body_dict["intent"] = intent
 
         request = MetorialRequest(
             path=['consumer', 'providers', catalog_item_id, 'setup'],
@@ -115,10 +118,35 @@ class MetorialConsumerProvidersEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapConsumerProvidersGetSetupOutput.from_dict)
 
+    def connect(self, catalog_item_id: str, *, integration_setup_session_id: str, intent: Optional[str] = None, magic_mcp_endpoint_id: Optional[str] = None) -> ConsumerProvidersConnectOutput:
+        """
+    Connect consumer provider
+    Adds the accounts from a completed setup to your connection for the provider template, creating the connection on first use. Signing in again with an account you already connected renews it instead of adding a duplicate.
+
+    :param catalog_item_id: str
+    :param integration_setup_session_id: str
+    :param intent: Optional[str] (optional)
+    :param magic_mcp_endpoint_id: Optional[str] (optional)
+    :return: ConsumerProvidersConnectOutput
+    """
+        # Build body parameters from keyword arguments
+        body_dict = {}
+        body_dict["integration_setup_session_id"] = integration_setup_session_id
+        if intent is not None:
+            body_dict["intent"] = intent
+        if magic_mcp_endpoint_id is not None:
+            body_dict["magic_mcp_endpoint_id"] = magic_mcp_endpoint_id
+
+        request = MetorialRequest(
+            path=['consumer', 'providers', catalog_item_id, 'connect'],
+            body=body_dict
+        )
+        return self._post(request).transform(mapConsumerProvidersConnectOutput.from_dict)
+
     def deploy(self, catalog_item_id: str, *, integration_setup_session_id: str, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> ConsumerProvidersDeployOutput:
         """
     Deploy consumer provider
-    Creates an owned Magic MCP server from a portal provider template.
+    Creates an owned Magic MCP server from a portal provider template. Fails with `consumer_magic_mcp_servers_disabled` when the project does not let portal users create their own MCP servers.
 
     :param catalog_item_id: str
     :param name: Optional[str] (optional)

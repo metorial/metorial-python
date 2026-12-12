@@ -663,13 +663,15 @@ class mapConsumerProvidersSetupOutput:
 @dataclass
 class ConsumerProvidersSetupBody:
     provider_auth_method_id: Optional[str] = None
+    intent: Optional[str] = None
 
 
 class mapConsumerProvidersSetupBody:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ConsumerProvidersSetupBody:
         return ConsumerProvidersSetupBody(
-        provider_auth_method_id=data.get('provider_auth_method_id')
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        intent=data.get('intent')
         )
 
     @staticmethod

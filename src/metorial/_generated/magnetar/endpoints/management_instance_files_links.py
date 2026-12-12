@@ -12,7 +12,7 @@ class MetorialManagementInstanceFilesLinksEndpoint(BaseMetorialEndpoint):
     def list(self, instance_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, file_id: Optional[str] = None) -> DashboardInstanceFilesLinksListOutput:
         """
     List file links
-    Returns a paginated list of file links.
+    Returns a paginated list of file links. Links to files written by exports are left out.
 
     :param instance_id: str
     :param limit: Optional[float] (optional)
@@ -47,7 +47,7 @@ class MetorialManagementInstanceFilesLinksEndpoint(BaseMetorialEndpoint):
     def get(self, instance_id: str, link_id: str) -> DashboardInstanceFilesLinksGetOutput:
         """
     Get file link
-    Retrieves a file link.
+    Retrieves a file link. Links to files written by exports are not found here.
 
     :param instance_id: str
     :param link_id: str
@@ -61,7 +61,7 @@ class MetorialManagementInstanceFilesLinksEndpoint(BaseMetorialEndpoint):
     def create(self, instance_id: str, *, file_id: str, expires_at: Optional[datetime] = None) -> DashboardInstanceFilesLinksCreateOutput:
         """
     Create file link
-    Creates a link for a file.
+    Creates a link for a file. Files written by exports cannot be linked here; create a download link through the export instead.
 
     :param instance_id: str
     :param file_id: str

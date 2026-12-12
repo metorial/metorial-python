@@ -100,13 +100,14 @@ class MetorialProviderDeploymentsConfigsEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsConfigsGetOutput.from_dict)
 
-    def create(self, *, provider_id: str, provider_deployment_id: Optional[str] = None, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, value: Dict[str, Any] = None, provider_config_vault_id: str = None) -> DashboardInstanceProviderDeploymentsConfigsCreateOutput:
+    def create(self, *, provider_id: str, provider_deployment_id: Optional[str] = None, provider_auth_credentials_id: Optional[str] = None, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, value: Dict[str, Any] = None, provider_config_vault_id: str = None) -> DashboardInstanceProviderDeploymentsConfigsCreateOutput:
         """
     Create provider config
     Creates a provider config.
 
     :param provider_id: str
     :param provider_deployment_id: Optional[str] (optional)
+    :param provider_auth_credentials_id: Optional[str] (optional)
     :param name: Optional[str] (optional)
     :param description: Optional[str] (optional)
     :param metadata: Optional[Dict[str, Any]] (optional)
@@ -120,6 +121,8 @@ class MetorialProviderDeploymentsConfigsEndpoint(BaseMetorialEndpoint):
         body_dict["provider_id"] = provider_id
         if provider_deployment_id is not None:
             body_dict["provider_deployment_id"] = provider_deployment_id
+        if provider_auth_credentials_id is not None:
+            body_dict["provider_auth_credentials_id"] = provider_auth_credentials_id
         if name is not None:
             body_dict["name"] = name
         if description is not None:
@@ -139,7 +142,7 @@ class MetorialProviderDeploymentsConfigsEndpoint(BaseMetorialEndpoint):
         )
         return self._post(request).transform(mapDashboardInstanceProviderDeploymentsConfigsCreateOutput.from_dict)
 
-    def update(self, provider_config_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None) -> DashboardInstanceProviderDeploymentsConfigsUpdateOutput:
+    def update(self, provider_config_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, value: Optional[Dict[str, Any]] = None, detach_inherited_fields: Optional[List[str]] = None) -> DashboardInstanceProviderDeploymentsConfigsUpdateOutput:
         """
     Update provider config
     Updates a specific provider config.
@@ -149,6 +152,8 @@ class MetorialProviderDeploymentsConfigsEndpoint(BaseMetorialEndpoint):
     :param description: Optional[str] (optional)
     :param metadata: Optional[Dict[str, Any]] (optional)
     :param tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] (optional)
+    :param value: Optional[Dict[str, Any]] (optional)
+    :param detach_inherited_fields: Optional[List[str]] (optional)
     :return: DashboardInstanceProviderDeploymentsConfigsUpdateOutput
     """
         # Build body parameters from keyword arguments
@@ -161,6 +166,10 @@ class MetorialProviderDeploymentsConfigsEndpoint(BaseMetorialEndpoint):
             body_dict["metadata"] = metadata
         if tool_filters is not None:
             body_dict["tool_filters"] = tool_filters
+        if value is not None:
+            body_dict["value"] = value
+        if detach_inherited_fields is not None:
+            body_dict["detach_inherited_fields"] = detach_inherited_fields
 
         request = MetorialRequest(
             path=['provider-configs', provider_config_id],

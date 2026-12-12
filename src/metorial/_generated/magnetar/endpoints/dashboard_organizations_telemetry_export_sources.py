@@ -35,7 +35,7 @@ class MetorialDashboardOrganizationsTelemetryExportSourcesEndpoint(BaseMetorialE
         )
         return self._get(request).transform(mapDashboardOrganizationsTelemetryExportSourcesGetOutput.from_dict)
 
-    def update(self, organization_id: str, source_kind: str, *, status: Optional[str] = None, filter: Optional[Dict[str, Any]] = None, destination_ids: Optional[List[str]] = None) -> DashboardOrganizationsTelemetryExportSourcesUpdateOutput:
+    def update(self, organization_id: str, source_kind: str, *, status: Optional[str] = None, filter: Optional[Dict[str, Any]] = None, options: Optional[Dict[str, Any]] = None, destination_ids: Optional[List[str]] = None) -> DashboardOrganizationsTelemetryExportSourcesUpdateOutput:
         """
     Update data export source
     Turns a source on or off, sets its filter and chooses its destinations. A newly added destination receives records from the moment it is added.
@@ -44,6 +44,7 @@ class MetorialDashboardOrganizationsTelemetryExportSourcesEndpoint(BaseMetorialE
     :param source_kind: str
     :param status: Optional[str] (optional)
     :param filter: Optional[Dict[str, Any]] (optional)
+    :param options: Optional[Dict[str, Any]] (optional)
     :param destination_ids: Optional[List[str]] (optional)
     :return: DashboardOrganizationsTelemetryExportSourcesUpdateOutput
     """
@@ -53,6 +54,8 @@ class MetorialDashboardOrganizationsTelemetryExportSourcesEndpoint(BaseMetorialE
             body_dict["status"] = status
         if filter is not None:
             body_dict["filter"] = filter
+        if options is not None:
+            body_dict["options"] = options
         if destination_ids is not None:
             body_dict["destination_ids"] = destination_ids
 

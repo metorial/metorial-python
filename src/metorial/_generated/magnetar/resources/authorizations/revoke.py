@@ -1,0 +1,374 @@
+from dataclasses import dataclass
+from typing import Any, Dict, List, Optional, Union
+from datetime import datetime
+import dataclasses
+
+@dataclass
+class AuthorizationsRevokeOutputApp:
+    id: str
+    name: str
+    logo_url: Optional[str] = None
+    client_uri: Optional[str] = None
+@dataclass
+class AuthorizationsRevokeOutputDevice:
+    id: str
+    name: str
+    os: str
+@dataclass
+class AuthorizationsRevokeOutputToken:
+    id: str
+    name: Optional[str] = None
+@dataclass
+class AuthorizationsRevokeOutputServer:
+    id: str
+    name: Optional[str] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessAccountsAccountProfile:
+    email: Optional[str] = None
+    name: Optional[str] = None
+    image_url: Optional[str] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessAccountsAccountServiceAccount:
+    id: str
+    name: str
+@dataclass
+class AuthorizationsRevokeOutputAccessAccountsAccount:
+    object: str
+    id: str
+    type: str
+    status: str
+    is_profile_pending: bool
+    is_identified: bool
+    provider_id: str
+    created_at: datetime
+    updated_at: datetime
+    label: Optional[str] = None
+    custom_label: Optional[str] = None
+    profile: Optional[AuthorizationsRevokeOutputAccessAccountsAccountProfile] = None
+    service_account: Optional[AuthorizationsRevokeOutputAccessAccountsAccountServiceAccount] = None
+    last_used_at: Optional[datetime] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessAccounts:
+    object: str
+    connection_id: str
+    account: AuthorizationsRevokeOutputAccessAccountsAccount
+    integration_id: Optional[str] = None
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessServersServer:
+    object: str
+    id: str
+    status: str
+    name: Optional[str] = None
+    description: Optional[str] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessServers:
+    object: str
+    server: AuthorizationsRevokeOutputAccessServersServer
+    tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+@dataclass
+class AuthorizationsRevokeOutputAccessSkills:
+    resources_enabled: bool
+    editing_enabled: bool
+    selection: Dict[str, Any]
+@dataclass
+class AuthorizationsRevokeOutputAccess:
+    object: str
+    is_editable: bool
+    accounts: List[AuthorizationsRevokeOutputAccessAccounts]
+    servers: List[AuthorizationsRevokeOutputAccessServers]
+    skills: AuthorizationsRevokeOutputAccessSkills
+@dataclass
+class AuthorizationsRevokeOutputAgentClient:
+    id: str
+    name: str
+@dataclass
+class AuthorizationsRevokeOutput:
+    object: str
+    id: str
+    kind: str
+    status: str
+    consumer_profile_id: str
+    authorized_at: datetime
+    created_at: datetime
+    updated_at: datetime
+    app: Optional[AuthorizationsRevokeOutputApp] = None
+    device: Optional[AuthorizationsRevokeOutputDevice] = None
+    token: Optional[AuthorizationsRevokeOutputToken] = None
+    server: Optional[AuthorizationsRevokeOutputServer] = None
+    access: Optional[AuthorizationsRevokeOutputAccess] = None
+    agent_client: Optional[AuthorizationsRevokeOutputAgentClient] = None
+    redirect_host: Optional[str] = None
+    last_refreshed_at: Optional[datetime] = None
+    last_used_at: Optional[datetime] = None
+    revoked_at: Optional[datetime] = None
+
+
+class mapAuthorizationsRevokeOutputApp:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputApp:
+        return AuthorizationsRevokeOutputApp(
+        id=data.get('id'),
+        name=data.get('name'),
+        logo_url=data.get('logo_url'),
+        client_uri=data.get('client_uri')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputApp, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputDevice:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputDevice:
+        return AuthorizationsRevokeOutputDevice(
+        id=data.get('id'),
+        name=data.get('name'),
+        os=data.get('os')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputDevice, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputToken:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputToken:
+        return AuthorizationsRevokeOutputToken(
+        id=data.get('id'),
+        name=data.get('name')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputToken, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputServer:
+        return AuthorizationsRevokeOutputServer(
+        id=data.get('id'),
+        name=data.get('name')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessAccountsAccountProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessAccountsAccountProfile:
+        return AuthorizationsRevokeOutputAccessAccountsAccountProfile(
+        email=data.get('email'),
+        name=data.get('name'),
+        image_url=data.get('image_url')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessAccountsAccountProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessAccountsAccountServiceAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessAccountsAccountServiceAccount:
+        return AuthorizationsRevokeOutputAccessAccountsAccountServiceAccount(
+        id=data.get('id'),
+        name=data.get('name')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessAccountsAccountServiceAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessAccountsAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessAccountsAccount:
+        return AuthorizationsRevokeOutputAccessAccountsAccount(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        status=data.get('status'),
+        label=data.get('label'),
+        custom_label=data.get('custom_label'),
+        profile=mapAuthorizationsRevokeOutputAccessAccountsAccountProfile.from_dict(data.get('profile')) if data.get('profile') else None,
+        is_profile_pending=data.get('is_profile_pending'),
+        is_identified=data.get('is_identified'),
+        service_account=mapAuthorizationsRevokeOutputAccessAccountsAccountServiceAccount.from_dict(data.get('service_account')) if data.get('service_account') else None,
+        provider_id=data.get('provider_id'),
+        last_used_at=datetime.fromisoformat(data.get('last_used_at').replace('Z', '+00:00')) if data.get('last_used_at') else None,
+        created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
+        updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessAccountsAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessAccounts:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessAccounts:
+        return AuthorizationsRevokeOutputAccessAccounts(
+        object=data.get('object'),
+        connection_id=data.get('connection_id'),
+        integration_id=data.get('integration_id'),
+        account=mapAuthorizationsRevokeOutputAccessAccountsAccount.from_dict(data.get('account')) if data.get('account') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessAccounts, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessServersServer:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessServersServer:
+        return AuthorizationsRevokeOutputAccessServersServer(
+        object=data.get('object'),
+        id=data.get('id'),
+        status=data.get('status'),
+        name=data.get('name'),
+        description=data.get('description')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessServersServer, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessServers:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessServers:
+        return AuthorizationsRevokeOutputAccessServers(
+        object=data.get('object'),
+        server=mapAuthorizationsRevokeOutputAccessServersServer.from_dict(data.get('server')) if data.get('server') else None,
+        tool_filters=data.get('tool_filters')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessServers, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccessSkills:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccessSkills:
+        return AuthorizationsRevokeOutputAccessSkills(
+        resources_enabled=data.get('resources_enabled'),
+        editing_enabled=data.get('editing_enabled'),
+        selection=data.get('selection')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccessSkills, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAccess:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAccess:
+        return AuthorizationsRevokeOutputAccess(
+        object=data.get('object'),
+        is_editable=data.get('is_editable'),
+        accounts=[mapAuthorizationsRevokeOutputAccessAccounts.from_dict(item) for item in data.get('accounts', []) if item],
+        servers=[mapAuthorizationsRevokeOutputAccessServers.from_dict(item) for item in data.get('servers', []) if item],
+        skills=mapAuthorizationsRevokeOutputAccessSkills.from_dict(data.get('skills')) if data.get('skills') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAccess, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutputAgentClient:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutputAgentClient:
+        return AuthorizationsRevokeOutputAgentClient(
+        id=data.get('id'),
+        name=data.get('name')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutputAgentClient, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAuthorizationsRevokeOutput:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AuthorizationsRevokeOutput:
+        return AuthorizationsRevokeOutput(
+        object=data.get('object'),
+        id=data.get('id'),
+        kind=data.get('kind'),
+        status=data.get('status'),
+        consumer_profile_id=data.get('consumer_profile_id'),
+        app=mapAuthorizationsRevokeOutputApp.from_dict(data.get('app')) if data.get('app') else None,
+        device=mapAuthorizationsRevokeOutputDevice.from_dict(data.get('device')) if data.get('device') else None,
+        token=mapAuthorizationsRevokeOutputToken.from_dict(data.get('token')) if data.get('token') else None,
+        server=mapAuthorizationsRevokeOutputServer.from_dict(data.get('server')) if data.get('server') else None,
+        access=mapAuthorizationsRevokeOutputAccess.from_dict(data.get('access')) if data.get('access') else None,
+        agent_client=mapAuthorizationsRevokeOutputAgentClient.from_dict(data.get('agent_client')) if data.get('agent_client') else None,
+        redirect_host=data.get('redirect_host'),
+        authorized_at=datetime.fromisoformat(data.get('authorized_at').replace('Z', '+00:00')) if data.get('authorized_at') else None,
+        last_refreshed_at=datetime.fromisoformat(data.get('last_refreshed_at').replace('Z', '+00:00')) if data.get('last_refreshed_at') else None,
+        last_used_at=datetime.fromisoformat(data.get('last_used_at').replace('Z', '+00:00')) if data.get('last_used_at') else None,
+        revoked_at=datetime.fromisoformat(data.get('revoked_at').replace('Z', '+00:00')) if data.get('revoked_at') else None,
+        created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
+        updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AuthorizationsRevokeOutput, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        # assume dataclass for generated models
+        return dataclasses.asdict(value)
+

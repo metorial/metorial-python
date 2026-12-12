@@ -1,3 +1,4 @@
+from .connect import *
 from .deploy import *
 from .get import *
 from .get_setup import *

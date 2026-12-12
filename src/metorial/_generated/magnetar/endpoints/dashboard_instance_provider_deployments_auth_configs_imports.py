@@ -78,7 +78,7 @@ class MetorialDashboardInstanceProviderDeploymentsAuthConfigsImportsEndpoint(Bas
     def create(self, instance_id: str, *, note: str, value: Dict[str, Any], provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, provider_auth_config_id: Optional[str] = None, provider_auth_method_id: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput:
         """
     Create provider auth import
-    Imports existing authentication credentials into Metorial.
+    Imports existing authentication credentials into Metorial. The project must explicitly enable auth config imports.
 
     :param instance_id: str
     :param provider_id: Optional[str] (optional)

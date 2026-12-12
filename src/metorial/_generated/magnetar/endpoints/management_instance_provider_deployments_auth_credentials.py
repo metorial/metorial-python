@@ -78,13 +78,14 @@ class MetorialManagementInstanceProviderDeploymentsAuthCredentialsEndpoint(BaseM
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsAuthCredentialsGetOutput.from_dict)
 
-    def create(self, instance_id: str, *, provider_id: str, config: Dict[str, Any], name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthCredentialsCreateOutput:
+    def create(self, instance_id: str, *, provider_id: str, config: Dict[str, Any], provider_auth_method_id: Optional[str] = None, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthCredentialsCreateOutput:
         """
     Create provider auth credentials
     Creates provider auth credentials.
 
     :param instance_id: str
     :param provider_id: str
+    :param provider_auth_method_id: Optional[str] (optional)
     :param name: Optional[str] (optional)
     :param description: Optional[str] (optional)
     :param metadata: Optional[Dict[str, Any]] (optional)
@@ -94,6 +95,8 @@ class MetorialManagementInstanceProviderDeploymentsAuthCredentialsEndpoint(BaseM
         # Build body parameters from keyword arguments
         body_dict = {}
         body_dict["provider_id"] = provider_id
+        if provider_auth_method_id is not None:
+            body_dict["provider_auth_method_id"] = provider_auth_method_id
         if name is not None:
             body_dict["name"] = name
         if description is not None:
@@ -108,7 +111,7 @@ class MetorialManagementInstanceProviderDeploymentsAuthCredentialsEndpoint(BaseM
         )
         return self._post(request).transform(mapDashboardInstanceProviderDeploymentsAuthCredentialsCreateOutput.from_dict)
 
-    def update(self, instance_id: str, provider_auth_credentials_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, client_id: Optional[str] = None, client_secret: Optional[str] = None, scopes: Optional[List[str]] = None) -> DashboardInstanceProviderDeploymentsAuthCredentialsUpdateOutput:
+    def update(self, instance_id: str, provider_auth_credentials_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, client_id: Optional[str] = None, client_secret: Optional[str] = None, scopes: Optional[List[str]] = None, credentials_config: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthCredentialsUpdateOutput:
         """
     Update provider auth credentials
     Updates provider auth credentials.
@@ -121,6 +124,7 @@ class MetorialManagementInstanceProviderDeploymentsAuthCredentialsEndpoint(BaseM
     :param client_id: Optional[str] (optional)
     :param client_secret: Optional[str] (optional)
     :param scopes: Optional[List[str]] (optional)
+    :param credentials_config: Optional[Dict[str, Any]] (optional)
     :return: DashboardInstanceProviderDeploymentsAuthCredentialsUpdateOutput
     """
         # Build body parameters from keyword arguments
@@ -137,6 +141,8 @@ class MetorialManagementInstanceProviderDeploymentsAuthCredentialsEndpoint(BaseM
             body_dict["client_secret"] = client_secret
         if scopes is not None:
             body_dict["scopes"] = scopes
+        if credentials_config is not None:
+            body_dict["credentials_config"] = credentials_config
 
         request = MetorialRequest(
             path=['instances', instance_id, 'provider-auth-credentials', provider_auth_credentials_id],

@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapConsumerConsumerInternalOauthAuthorizationsGetOutput, ConsumerConsumerInternalOauthAuthorizationsGetOutput, mapConsumerConsumerInternalOauthAuthorizationsAcceptOutput, ConsumerConsumerInternalOauthAuthorizationsAcceptOutput, mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput, ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput, mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointBody, ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointBody, mapConsumerConsumerInternalOauthAuthorizationsRejectOutput, ConsumerConsumerInternalOauthAuthorizationsRejectOutput
+from ..resources import mapConsumerConsumerInternalOauthAuthorizationsGetOutput, ConsumerConsumerInternalOauthAuthorizationsGetOutput, mapConsumerConsumerInternalOauthAuthorizationsAcceptOutput, ConsumerConsumerInternalOauthAuthorizationsAcceptOutput, mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput, ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput, mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointBody, ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointBody, mapConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput, ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput, mapConsumerConsumerInternalOauthAuthorizationsSelectAccessBody, ConsumerConsumerInternalOauthAuthorizationsSelectAccessBody, mapConsumerConsumerInternalOauthAuthorizationsRejectOutput, ConsumerConsumerInternalOauthAuthorizationsRejectOutput
 
 class MetorialConsumerConsumerInternalOauthAuthorizationsEndpoint(BaseMetorialEndpoint):
     """Browse and configure portal providers from the consumer side."""
@@ -52,6 +52,35 @@ class MetorialConsumerConsumerInternalOauthAuthorizationsEndpoint(BaseMetorialEn
             body=body_dict
         )
         return self._post(request).transform(mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutput.from_dict)
+
+    def select_access(self, portal_auth_attempt_id: str, *, accounts: Optional[List[Dict[str, Any]]] = None, service_accounts: Optional[List[Dict[str, Any]]] = None, servers: Optional[List[Dict[str, Any]]] = None, skills: Optional[Dict[str, Any]] = None) -> ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput:
+        """
+    Select portal OAuth authorization access
+    Sets the accounts, servers and skills the app will be able to use, before you accept the pending authorization request. Calling it again replaces the earlier selection. Only available once connections are enabled for the instance.
+
+    :param portal_auth_attempt_id: str
+    :param accounts: Optional[List[Dict[str, Any]]] (optional)
+    :param service_accounts: Optional[List[Dict[str, Any]]] (optional)
+    :param servers: Optional[List[Dict[str, Any]]] (optional)
+    :param skills: Optional[Dict[str, Any]] (optional)
+    :return: ConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput
+    """
+        # Build body parameters from keyword arguments
+        body_dict = {}
+        if accounts is not None:
+            body_dict["accounts"] = accounts
+        if service_accounts is not None:
+            body_dict["service_accounts"] = service_accounts
+        if servers is not None:
+            body_dict["servers"] = servers
+        if skills is not None:
+            body_dict["skills"] = skills
+
+        request = MetorialRequest(
+            path=['consumer', 'portal-oauth-attempts', portal_auth_attempt_id, 'select-access'],
+            body=body_dict
+        )
+        return self._post(request).transform(mapConsumerConsumerInternalOauthAuthorizationsSelectAccessOutput.from_dict)
 
     def reject(self, portal_auth_attempt_id: str) -> ConsumerConsumerInternalOauthAuthorizationsRejectOutput:
         """

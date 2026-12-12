@@ -8,7 +8,7 @@ class MetorialManagementInstancePortalsListingsEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, instance_id: str, portal_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None, consumer_surface_provider_group_id: Optional[Union[str, List[str]]] = None, provider_template_id: Optional[Union[str, List[str]]] = None, magic_mcp_server_id: Optional[Union[str, List[str]]] = None, skill_id: Optional[Union[str, List[str]]] = None, skill_template_id: Optional[Union[str, List[str]]] = None, skill_group_id: Optional[Union[str, List[str]]] = None, skill_marketplace_id: Optional[Union[str, List[str]]] = None, type: Optional[Union[str, List[str]]] = None, has_access: Optional[bool] = None) -> DashboardInstancePortalsListingsListOutput:
+    def list(self, instance_id: str, portal_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None, consumer_surface_provider_group_id: Optional[Union[str, List[str]]] = None, provider_template_id: Optional[Union[str, List[str]]] = None, integration_id: Optional[Union[str, List[str]]] = None, magic_mcp_server_id: Optional[Union[str, List[str]]] = None, skill_id: Optional[Union[str, List[str]]] = None, skill_template_id: Optional[Union[str, List[str]]] = None, skill_group_id: Optional[Union[str, List[str]]] = None, skill_marketplace_id: Optional[Union[str, List[str]]] = None, type: Optional[Union[str, List[str]]] = None, has_access: Optional[bool] = None) -> DashboardInstancePortalsListingsListOutput:
         """
     List portal listings
     Returns a paginated list of shared listings for a portal.
@@ -23,6 +23,7 @@ class MetorialManagementInstancePortalsListingsEndpoint(BaseMetorialEndpoint):
     :param search: Optional[str] (optional)
     :param consumer_surface_provider_group_id: Optional[Union[str, List[str]]] (optional)
     :param provider_template_id: Optional[Union[str, List[str]]] (optional)
+    :param integration_id: Optional[Union[str, List[str]]] (optional)
     :param magic_mcp_server_id: Optional[Union[str, List[str]]] (optional)
     :param skill_id: Optional[Union[str, List[str]]] (optional)
     :param skill_template_id: Optional[Union[str, List[str]]] (optional)
@@ -50,6 +51,8 @@ class MetorialManagementInstancePortalsListingsEndpoint(BaseMetorialEndpoint):
             query_dict["consumer_surface_provider_group_id"] = consumer_surface_provider_group_id
         if provider_template_id is not None:
             query_dict["provider_template_id"] = provider_template_id
+        if integration_id is not None:
+            query_dict["integration_id"] = integration_id
         if magic_mcp_server_id is not None:
             query_dict["magic_mcp_server_id"] = magic_mcp_server_id
         if skill_id is not None:
@@ -86,7 +89,7 @@ class MetorialManagementInstancePortalsListingsEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstancePortalsListingsGetOutput.from_dict)
 
-    def create(self, instance_id: str, portal_id: str, *, access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], name: Optional[str] = None, description: Optional[str] = None, readme: Optional[str] = None, is_discoverable: Optional[bool] = None) -> DashboardInstancePortalsListingsCreateOutput:
+    def create(self, instance_id: str, portal_id: str, *, access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], name: Optional[str] = None, description: Optional[str] = None, readme: Optional[str] = None, is_discoverable: Optional[bool] = None) -> DashboardInstancePortalsListingsCreateOutput:
         """
     Create portal listing
     Creates or updates the shared listing for one target on a portal. A portal has at most one listing per target.
@@ -97,7 +100,7 @@ class MetorialManagementInstancePortalsListingsEndpoint(BaseMetorialEndpoint):
     :param description: Optional[str] (optional)
     :param readme: Optional[str] (optional)
     :param is_discoverable: Optional[bool] (optional)
-    :param access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]
+    :param access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]
     :return: DashboardInstancePortalsListingsCreateOutput
     """
         # Build body parameters from keyword arguments
