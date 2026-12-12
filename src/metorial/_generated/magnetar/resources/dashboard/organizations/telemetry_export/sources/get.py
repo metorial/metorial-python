@@ -9,6 +9,18 @@ class DashboardOrganizationsTelemetryExportSourcesGetOutputFilter:
     instance_ids: List[str]
     types: List[str]
 @dataclass
+class DashboardOrganizationsTelemetryExportSourcesGetOutputOptions:
+    include_tool_name: bool
+    include_input: bool
+    include_output: bool
+    include_error_details: bool
+@dataclass
+class DashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees:
+    project_id: str
+    project_name: str
+    data_retention_level: str
+    delivery: str
+@dataclass
 class DashboardOrganizationsTelemetryExportSourcesGetOutputTargets:
     object: str
     source_kind: str
@@ -37,8 +49,10 @@ class DashboardOrganizationsTelemetryExportSourcesGetOutput:
     signals: List[str]
     status: str
     filter: DashboardOrganizationsTelemetryExportSourcesGetOutputFilter
+    delivery_guarantees: List[DashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees]
     destination_ids: List[str]
     targets: List[DashboardOrganizationsTelemetryExportSourcesGetOutputTargets]
+    options: Optional[DashboardOrganizationsTelemetryExportSourcesGetOutputOptions] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
@@ -54,6 +68,42 @@ class mapDashboardOrganizationsTelemetryExportSourcesGetOutputFilter:
 
     @staticmethod
     def to_dict(value: Union[DashboardOrganizationsTelemetryExportSourcesGetOutputFilter, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardOrganizationsTelemetryExportSourcesGetOutputOptions:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardOrganizationsTelemetryExportSourcesGetOutputOptions:
+        return DashboardOrganizationsTelemetryExportSourcesGetOutputOptions(
+        include_tool_name=data.get('include_tool_name'),
+        include_input=data.get('include_input'),
+        include_output=data.get('include_output'),
+        include_error_details=data.get('include_error_details')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardOrganizationsTelemetryExportSourcesGetOutputOptions, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees:
+        return DashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees(
+        project_id=data.get('project_id'),
+        project_name=data.get('project_name'),
+        data_retention_level=data.get('data_retention_level'),
+        delivery=data.get('delivery')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -103,6 +153,8 @@ class mapDashboardOrganizationsTelemetryExportSourcesGetOutput:
         signals=data.get('signals', []),
         status=data.get('status'),
         filter=mapDashboardOrganizationsTelemetryExportSourcesGetOutputFilter.from_dict(data.get('filter')) if data.get('filter') else None,
+        options=mapDashboardOrganizationsTelemetryExportSourcesGetOutputOptions.from_dict(data.get('options')) if data.get('options') else None,
+        delivery_guarantees=[mapDashboardOrganizationsTelemetryExportSourcesGetOutputDeliveryGuarantees.from_dict(item) for item in data.get('delivery_guarantees', []) if item],
         destination_ids=data.get('destination_ids', []),
         targets=[mapDashboardOrganizationsTelemetryExportSourcesGetOutputTargets.from_dict(item) for item in data.get('targets', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,

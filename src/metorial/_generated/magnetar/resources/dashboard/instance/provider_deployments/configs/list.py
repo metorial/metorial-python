@@ -74,6 +74,9 @@ class DashboardInstanceProviderDeploymentsConfigsListOutputItems:
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    values: Optional[Dict[str, Any]] = None
+    inherited_from_credentials_id: Optional[str] = None
+    inherited_fields: Optional[Dict[str, Dict[str, Any]]] = None
     deployment: Optional[DashboardInstanceProviderDeploymentsConfigsListOutputItemsDeployment] = None
     from_vault: Optional[DashboardInstanceProviderDeploymentsConfigsListOutputItemsFromVault] = None
 @dataclass
@@ -243,6 +246,9 @@ class mapDashboardInstanceProviderDeploymentsConfigsListOutputItems:
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
         specification_id=data.get('specification_id'),
+        values=data.get('values'),
+        inherited_from_credentials_id=data.get('inherited_from_credentials_id'),
+        inherited_fields=data.get('inherited_fields'),
         deployment=mapDashboardInstanceProviderDeploymentsConfigsListOutputItemsDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         from_vault=mapDashboardInstanceProviderDeploymentsConfigsListOutputItemsFromVault.from_dict(data.get('from_vault')) if data.get('from_vault') else None,
         access=mapDashboardInstanceProviderDeploymentsConfigsListOutputItemsAccess.from_dict(data.get('access')) if data.get('access') else None,

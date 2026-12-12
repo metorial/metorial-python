@@ -82,7 +82,7 @@ class MetorialProviderDeploymentsSetupSessionsEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsSetupSessionsGetOutput.from_dict)
 
-    def create(self, *, provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, provider_auth_method_id: Optional[str] = None, provider_auth_credentials_id: Optional[str] = None, identity_id: Optional[str] = None, consumer_id: Optional[str] = None, redirect_url: Optional[str] = None, type: Optional[str] = None, configuration: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput:
+    def create(self, *, provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, provider_auth_method_id: Optional[str] = None, provider_auth_credentials_id: Optional[str] = None, provider_config_id: Optional[str] = None, identity_id: Optional[str] = None, consumer_id: Optional[str] = None, redirect_url: Optional[str] = None, type: Optional[str] = None, configuration: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsSetupSessionsCreateOutput:
         """
     Create provider setup session
     Creates a provider setup session.
@@ -94,6 +94,7 @@ class MetorialProviderDeploymentsSetupSessionsEndpoint(BaseMetorialEndpoint):
     :param metadata: Optional[Dict[str, Any]] (optional)
     :param provider_auth_method_id: Optional[str] (optional)
     :param provider_auth_credentials_id: Optional[str] (optional)
+    :param provider_config_id: Optional[str] (optional)
     :param identity_id: Optional[str] (optional)
     :param consumer_id: Optional[str] (optional)
     :param redirect_url: Optional[str] (optional)
@@ -117,6 +118,8 @@ class MetorialProviderDeploymentsSetupSessionsEndpoint(BaseMetorialEndpoint):
             body_dict["provider_auth_method_id"] = provider_auth_method_id
         if provider_auth_credentials_id is not None:
             body_dict["provider_auth_credentials_id"] = provider_auth_credentials_id
+        if provider_config_id is not None:
+            body_dict["provider_config_id"] = provider_config_id
         if identity_id is not None:
             body_dict["identity_id"] = identity_id
         if consumer_id is not None:

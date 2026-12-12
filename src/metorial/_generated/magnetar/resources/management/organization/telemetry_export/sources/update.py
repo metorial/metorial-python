@@ -9,6 +9,18 @@ class ManagementOrganizationTelemetryExportSourcesUpdateOutputFilter:
     instance_ids: List[str]
     types: List[str]
 @dataclass
+class ManagementOrganizationTelemetryExportSourcesUpdateOutputOptions:
+    include_tool_name: bool
+    include_input: bool
+    include_output: bool
+    include_error_details: bool
+@dataclass
+class ManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees:
+    project_id: str
+    project_name: str
+    data_retention_level: str
+    delivery: str
+@dataclass
 class ManagementOrganizationTelemetryExportSourcesUpdateOutputTargets:
     object: str
     source_kind: str
@@ -37,8 +49,10 @@ class ManagementOrganizationTelemetryExportSourcesUpdateOutput:
     signals: List[str]
     status: str
     filter: ManagementOrganizationTelemetryExportSourcesUpdateOutputFilter
+    delivery_guarantees: List[ManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees]
     destination_ids: List[str]
     targets: List[ManagementOrganizationTelemetryExportSourcesUpdateOutputTargets]
+    options: Optional[ManagementOrganizationTelemetryExportSourcesUpdateOutputOptions] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
@@ -54,6 +68,42 @@ class mapManagementOrganizationTelemetryExportSourcesUpdateOutputFilter:
 
     @staticmethod
     def to_dict(value: Union[ManagementOrganizationTelemetryExportSourcesUpdateOutputFilter, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementOrganizationTelemetryExportSourcesUpdateOutputOptions:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementOrganizationTelemetryExportSourcesUpdateOutputOptions:
+        return ManagementOrganizationTelemetryExportSourcesUpdateOutputOptions(
+        include_tool_name=data.get('include_tool_name'),
+        include_input=data.get('include_input'),
+        include_output=data.get('include_output'),
+        include_error_details=data.get('include_error_details')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementOrganizationTelemetryExportSourcesUpdateOutputOptions, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees:
+        return ManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees(
+        project_id=data.get('project_id'),
+        project_name=data.get('project_name'),
+        data_retention_level=data.get('data_retention_level'),
+        delivery=data.get('delivery')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -103,6 +153,8 @@ class mapManagementOrganizationTelemetryExportSourcesUpdateOutput:
         signals=data.get('signals', []),
         status=data.get('status'),
         filter=mapManagementOrganizationTelemetryExportSourcesUpdateOutputFilter.from_dict(data.get('filter')) if data.get('filter') else None,
+        options=mapManagementOrganizationTelemetryExportSourcesUpdateOutputOptions.from_dict(data.get('options')) if data.get('options') else None,
+        delivery_guarantees=[mapManagementOrganizationTelemetryExportSourcesUpdateOutputDeliveryGuarantees.from_dict(item) for item in data.get('delivery_guarantees', []) if item],
         destination_ids=data.get('destination_ids', []),
         targets=[mapManagementOrganizationTelemetryExportSourcesUpdateOutputTargets.from_dict(item) for item in data.get('targets', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
@@ -124,9 +176,16 @@ class ManagementOrganizationTelemetryExportSourcesUpdateBodyFilter:
     instance_ids: Optional[List[str]] = None
     types: Optional[List[str]] = None
 @dataclass
+class ManagementOrganizationTelemetryExportSourcesUpdateBodyOptions:
+    include_tool_name: Optional[bool] = None
+    include_input: Optional[bool] = None
+    include_output: Optional[bool] = None
+    include_error_details: Optional[bool] = None
+@dataclass
 class ManagementOrganizationTelemetryExportSourcesUpdateBody:
     status: Optional[str] = None
     filter: Optional[ManagementOrganizationTelemetryExportSourcesUpdateBodyFilter] = None
+    options: Optional[ManagementOrganizationTelemetryExportSourcesUpdateBodyOptions] = None
     destination_ids: Optional[List[str]] = None
 
 
@@ -147,12 +206,31 @@ class mapManagementOrganizationTelemetryExportSourcesUpdateBodyFilter:
             return value
         return dataclasses.asdict(value)
 
+class mapManagementOrganizationTelemetryExportSourcesUpdateBodyOptions:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementOrganizationTelemetryExportSourcesUpdateBodyOptions:
+        return ManagementOrganizationTelemetryExportSourcesUpdateBodyOptions(
+        include_tool_name=data.get('include_tool_name'),
+        include_input=data.get('include_input'),
+        include_output=data.get('include_output'),
+        include_error_details=data.get('include_error_details')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementOrganizationTelemetryExportSourcesUpdateBodyOptions, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementOrganizationTelemetryExportSourcesUpdateBody:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementOrganizationTelemetryExportSourcesUpdateBody:
         return ManagementOrganizationTelemetryExportSourcesUpdateBody(
         status=data.get('status'),
         filter=mapManagementOrganizationTelemetryExportSourcesUpdateBodyFilter.from_dict(data.get('filter')) if data.get('filter') else None,
+        options=mapManagementOrganizationTelemetryExportSourcesUpdateBodyOptions.from_dict(data.get('options')) if data.get('options') else None,
         destination_ids=data.get('destination_ids', [])
         )
 

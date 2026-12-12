@@ -1,3 +1,4 @@
+from .connector import *
 from .create import *
 from .delete import *
 from .get import *
@@ -5,5 +6,6 @@ from .instance_groups import *
 from .instances import *
 from .list import *
 from .providers import *
+from .service_accounts import *
 from .setup_sessions import *
 from .update import *

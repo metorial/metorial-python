@@ -12,6 +12,19 @@ class DashboardInstanceProvidersAuthMethodsListOutputItemsOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class DashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance:
+    id: str
+    sources: List[DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources]
+@dataclass
 class DashboardInstanceProvidersAuthMethodsListOutputItemsScopes:
     object: str
     id: str
@@ -26,6 +39,7 @@ class DashboardInstanceProvidersAuthMethodsListOutputItems:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -33,6 +47,7 @@ class DashboardInstanceProvidersAuthMethodsListOutputItems:
     description: Optional[str] = None
     input_schema: Optional[DashboardInstanceProvidersAuthMethodsListOutputItemsInputSchema] = None
     output_schema: Optional[DashboardInstanceProvidersAuthMethodsListOutputItemsOutputSchema] = None
+    credentials_schema: Optional[DashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema] = None
     scopes: Optional[List[DashboardInstanceProvidersAuthMethodsListOutputItemsScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -80,6 +95,55 @@ class mapDashboardInstanceProvidersAuthMethodsListOutputItemsOutputSchema:
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema:
+        return DashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources:
+        return DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance:
+        return DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance(
+        id=data.get('id'),
+        sources=[mapDashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceProvidersAuthMethodsListOutputItemsScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceProvidersAuthMethodsListOutputItemsScopes:
@@ -112,6 +176,8 @@ class mapDashboardInstanceProvidersAuthMethodsListOutputItems:
         capabilities=data.get('capabilities'),
         input_schema=mapDashboardInstanceProvidersAuthMethodsListOutputItemsInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapDashboardInstanceProvidersAuthMethodsListOutputItemsOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapDashboardInstanceProvidersAuthMethodsListOutputItemsCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapDashboardInstanceProvidersAuthMethodsListOutputItemsInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapDashboardInstanceProvidersAuthMethodsListOutputItemsScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),

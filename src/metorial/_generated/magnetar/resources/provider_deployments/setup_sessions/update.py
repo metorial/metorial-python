@@ -38,6 +38,19 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance:
+    id: str
+    sources: List[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources]
+@dataclass
 class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodScopes:
     object: str
     id: str
@@ -52,6 +65,7 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -59,6 +73,7 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputSchema] = None
     output_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodOutputSchema] = None
+    credentials_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema] = None
     scopes: Optional[List[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -88,6 +103,9 @@ class ProviderDeploymentsSetupSessionsUpdateOutputCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigProfile:
     status: Optional[str] = None
@@ -122,6 +140,9 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputSchema:
     type: str
@@ -130,6 +151,19 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputSchem
 class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
+@dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance:
+    id: str
+    sources: List[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources]
 @dataclass
 class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodScopes:
     object: str
@@ -145,6 +179,7 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -152,6 +187,7 @@ class ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputSchema] = None
     output_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodOutputSchema] = None
+    credentials_schema: Optional[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema] = None
     scopes: Optional[List[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -267,6 +303,9 @@ class ProviderDeploymentsSetupSessionsUpdateOutputConfig:
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    values: Optional[Dict[str, Any]] = None
+    inherited_from_credentials_id: Optional[str] = None
+    inherited_fields: Optional[Dict[str, Dict[str, Any]]] = None
     deployment: Optional[ProviderDeploymentsSetupSessionsUpdateOutputConfigDeployment] = None
     from_vault: Optional[ProviderDeploymentsSetupSessionsUpdateOutputConfigFromVault] = None
 @dataclass
@@ -415,6 +454,55 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodOutputSchema:
             return value
         return dataclasses.asdict(value)
 
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthMethodScopes:
@@ -447,6 +535,8 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -502,6 +592,9 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -572,6 +665,9 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -616,6 +712,55 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodOutputS
             return value
         return dataclasses.asdict(value)
 
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance:
+        return ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodScopes:
@@ -648,6 +793,8 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapProviderDeploymentsSetupSessionsUpdateOutputAuthConfigAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -920,6 +1067,9 @@ class mapProviderDeploymentsSetupSessionsUpdateOutputConfig:
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
         specification_id=data.get('specification_id'),
+        values=data.get('values'),
+        inherited_from_credentials_id=data.get('inherited_from_credentials_id'),
+        inherited_fields=data.get('inherited_fields'),
         deployment=mapProviderDeploymentsSetupSessionsUpdateOutputConfigDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         from_vault=mapProviderDeploymentsSetupSessionsUpdateOutputConfigFromVault.from_dict(data.get('from_vault')) if data.get('from_vault') else None,
         access=mapProviderDeploymentsSetupSessionsUpdateOutputConfigAccess.from_dict(data.get('access')) if data.get('access') else None,

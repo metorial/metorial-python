@@ -37,6 +37,9 @@ class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputSchema:
     type: str
@@ -45,6 +48,19 @@ class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInput
 class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
+@dataclass
+class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance:
+    id: str
+    sources: List[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources]
 @dataclass
 class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodScopes:
     object: str
@@ -60,6 +76,7 @@ class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -67,6 +84,7 @@ class DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputSchema] = None
     output_schema: Optional[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodOutputSchema] = None
+    credentials_schema: Optional[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema] = None
     scopes: Optional[List[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -171,6 +189,9 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -215,6 +236,55 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodOu
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema:
+        return DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources:
+        return DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance:
+        return DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodScopes:
@@ -247,6 +317,8 @@ class mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapDashboardInstanceProviderDeploymentsAuthConfigsDeleteOutputAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),

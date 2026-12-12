@@ -74,6 +74,9 @@ class ProviderDeploymentsConfigsGetOutput:
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    values: Optional[Dict[str, Any]] = None
+    inherited_from_credentials_id: Optional[str] = None
+    inherited_fields: Optional[Dict[str, Dict[str, Any]]] = None
     deployment: Optional[ProviderDeploymentsConfigsGetOutputDeployment] = None
     from_vault: Optional[ProviderDeploymentsConfigsGetOutputFromVault] = None
 
@@ -232,6 +235,9 @@ class mapProviderDeploymentsConfigsGetOutput:
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
         specification_id=data.get('specification_id'),
+        values=data.get('values'),
+        inherited_from_credentials_id=data.get('inherited_from_credentials_id'),
+        inherited_fields=data.get('inherited_fields'),
         deployment=mapProviderDeploymentsConfigsGetOutputDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         from_vault=mapProviderDeploymentsConfigsGetOutputFromVault.from_dict(data.get('from_vault')) if data.get('from_vault') else None,
         access=mapProviderDeploymentsConfigsGetOutputAccess.from_dict(data.get('access')) if data.get('access') else None,

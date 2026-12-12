@@ -8,7 +8,7 @@ class MetorialManagementInstancePortalsAccessEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, instance_id: str, portal_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None, consumer_group_id: Optional[Union[str, List[str]]] = None, provider_template_id: Optional[Union[str, List[str]]] = None, magic_mcp_server_id: Optional[Union[str, List[str]]] = None, skill_id: Optional[Union[str, List[str]]] = None, skill_template_id: Optional[Union[str, List[str]]] = None, skill_group_id: Optional[Union[str, List[str]]] = None, skill_marketplace_id: Optional[Union[str, List[str]]] = None, skill_plugin_id: Optional[Union[str, List[str]]] = None, consumer_access_listing_id: Optional[Union[str, List[str]]] = None, type: Optional[Union[str, List[str]]] = None) -> DashboardInstancePortalsAccessListOutput:
+    def list(self, instance_id: str, portal_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None, consumer_group_id: Optional[Union[str, List[str]]] = None, provider_template_id: Optional[Union[str, List[str]]] = None, integration_id: Optional[Union[str, List[str]]] = None, magic_mcp_server_id: Optional[Union[str, List[str]]] = None, skill_id: Optional[Union[str, List[str]]] = None, skill_template_id: Optional[Union[str, List[str]]] = None, skill_group_id: Optional[Union[str, List[str]]] = None, skill_marketplace_id: Optional[Union[str, List[str]]] = None, skill_plugin_id: Optional[Union[str, List[str]]] = None, consumer_access_listing_id: Optional[Union[str, List[str]]] = None, type: Optional[Union[str, List[str]]] = None) -> DashboardInstancePortalsAccessListOutput:
         """
     List portal access
     Returns a paginated list of consumer access rules for a portal.
@@ -23,6 +23,7 @@ class MetorialManagementInstancePortalsAccessEndpoint(BaseMetorialEndpoint):
     :param search: Optional[str] (optional)
     :param consumer_group_id: Optional[Union[str, List[str]]] (optional)
     :param provider_template_id: Optional[Union[str, List[str]]] (optional)
+    :param integration_id: Optional[Union[str, List[str]]] (optional)
     :param magic_mcp_server_id: Optional[Union[str, List[str]]] (optional)
     :param skill_id: Optional[Union[str, List[str]]] (optional)
     :param skill_template_id: Optional[Union[str, List[str]]] (optional)
@@ -51,6 +52,8 @@ class MetorialManagementInstancePortalsAccessEndpoint(BaseMetorialEndpoint):
             query_dict["consumer_group_id"] = consumer_group_id
         if provider_template_id is not None:
             query_dict["provider_template_id"] = provider_template_id
+        if integration_id is not None:
+            query_dict["integration_id"] = integration_id
         if magic_mcp_server_id is not None:
             query_dict["magic_mcp_server_id"] = magic_mcp_server_id
         if skill_id is not None:
@@ -89,7 +92,7 @@ class MetorialManagementInstancePortalsAccessEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstancePortalsAccessGetOutput.from_dict)
 
-    def create(self, instance_id: str, portal_id: str, *, consumer_group_id: str, access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], name: Optional[str] = None, description: Optional[str] = None, readme: Optional[str] = None) -> DashboardInstancePortalsAccessCreateOutput:
+    def create(self, instance_id: str, portal_id: str, *, consumer_group_id: str, access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], name: Optional[str] = None, description: Optional[str] = None, readme: Optional[str] = None) -> DashboardInstancePortalsAccessCreateOutput:
         """
     Create portal access
     Creates a consumer access rule for a portal.
@@ -100,7 +103,7 @@ class MetorialManagementInstancePortalsAccessEndpoint(BaseMetorialEndpoint):
     :param name: Optional[str] (optional)
     :param description: Optional[str] (optional)
     :param readme: Optional[str] (optional)
-    :param access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]
+    :param access: Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]
     :return: DashboardInstancePortalsAccessCreateOutput
     """
         # Build body parameters from keyword arguments

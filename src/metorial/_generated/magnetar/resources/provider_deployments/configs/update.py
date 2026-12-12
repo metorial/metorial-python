@@ -74,6 +74,9 @@ class ProviderDeploymentsConfigsUpdateOutput:
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    values: Optional[Dict[str, Any]] = None
+    inherited_from_credentials_id: Optional[str] = None
+    inherited_fields: Optional[Dict[str, Dict[str, Any]]] = None
     deployment: Optional[ProviderDeploymentsConfigsUpdateOutputDeployment] = None
     from_vault: Optional[ProviderDeploymentsConfigsUpdateOutputFromVault] = None
 
@@ -232,6 +235,9 @@ class mapProviderDeploymentsConfigsUpdateOutput:
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
         specification_id=data.get('specification_id'),
+        values=data.get('values'),
+        inherited_from_credentials_id=data.get('inherited_from_credentials_id'),
+        inherited_fields=data.get('inherited_fields'),
         deployment=mapProviderDeploymentsConfigsUpdateOutputDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         from_vault=mapProviderDeploymentsConfigsUpdateOutputFromVault.from_dict(data.get('from_vault')) if data.get('from_vault') else None,
         access=mapProviderDeploymentsConfigsUpdateOutputAccess.from_dict(data.get('access')) if data.get('access') else None,
@@ -254,6 +260,8 @@ class ProviderDeploymentsConfigsUpdateBody:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
+    value: Optional[Dict[str, Any]] = None
+    detach_inherited_fields: Optional[List[str]] = None
 
 
 class mapProviderDeploymentsConfigsUpdateBody:
@@ -263,7 +271,9 @@ class mapProviderDeploymentsConfigsUpdateBody:
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),
-        tool_filters=data.get('tool_filters')
+        tool_filters=data.get('tool_filters'),
+        value=data.get('value'),
+        detach_inherited_fields=data.get('detach_inherited_fields', [])
         )
 
     @staticmethod

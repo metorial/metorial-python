@@ -74,6 +74,9 @@ class DashboardInstanceProviderDeploymentsConfigsCreateOutput:
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    values: Optional[Dict[str, Any]] = None
+    inherited_from_credentials_id: Optional[str] = None
+    inherited_fields: Optional[Dict[str, Dict[str, Any]]] = None
     deployment: Optional[DashboardInstanceProviderDeploymentsConfigsCreateOutputDeployment] = None
     from_vault: Optional[DashboardInstanceProviderDeploymentsConfigsCreateOutputFromVault] = None
 
@@ -232,6 +235,9 @@ class mapDashboardInstanceProviderDeploymentsConfigsCreateOutput:
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
         specification_id=data.get('specification_id'),
+        values=data.get('values'),
+        inherited_from_credentials_id=data.get('inherited_from_credentials_id'),
+        inherited_fields=data.get('inherited_fields'),
         deployment=mapDashboardInstanceProviderDeploymentsConfigsCreateOutputDeployment.from_dict(data.get('deployment')) if data.get('deployment') else None,
         from_vault=mapDashboardInstanceProviderDeploymentsConfigsCreateOutputFromVault.from_dict(data.get('from_vault')) if data.get('from_vault') else None,
         access=mapDashboardInstanceProviderDeploymentsConfigsCreateOutputAccess.from_dict(data.get('access')) if data.get('access') else None,
@@ -252,6 +258,7 @@ class mapDashboardInstanceProviderDeploymentsConfigsCreateOutput:
 class DashboardInstanceProviderDeploymentsConfigsCreateBody:
     provider_id: str
     provider_deployment_id: Optional[str] = None
+    provider_auth_credentials_id: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
@@ -266,6 +273,7 @@ class mapDashboardInstanceProviderDeploymentsConfigsCreateBody:
         return DashboardInstanceProviderDeploymentsConfigsCreateBody(
         provider_id=data.get('provider_id'),
         provider_deployment_id=data.get('provider_deployment_id'),
+        provider_auth_credentials_id=data.get('provider_auth_credentials_id'),
         name=data.get('name'),
         description=data.get('description'),
         metadata=data.get('metadata'),

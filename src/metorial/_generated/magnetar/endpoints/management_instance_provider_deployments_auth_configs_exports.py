@@ -1,9 +1,9 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput, DashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery, DashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput, DashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput, DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody, DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateBody
+from ..resources import mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput, DashboardInstanceProviderDeploymentsAuthConfigsExportsListOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery, DashboardInstanceProviderDeploymentsAuthConfigsExportsListQuery, mapDashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput, DashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput
 
 class MetorialManagementInstanceProviderDeploymentsAuthConfigsExportsEndpoint(BaseMetorialEndpoint):
-    """A provider auth export is a copy of authentication credentials taken out of Metorial for use in another system."""
+    """A provider auth export records a past export of authentication credentials."""
 
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
@@ -71,27 +71,3 @@ class MetorialManagementInstanceProviderDeploymentsAuthConfigsExportsEndpoint(Ba
             path=['instances', instance_id, 'provider-auth-config-exports', provider_auth_export_id]
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsExportsGetOutput.from_dict)
-
-    def create(self, instance_id: str, *, provider_auth_config_id: str, note: str, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput:
-        """
-    Create provider auth export
-    Exports the credentials of a provider auth config for use outside Metorial.
-
-    :param instance_id: str
-    :param provider_auth_config_id: str
-    :param note: str
-    :param metadata: Optional[Dict[str, Any]] (optional)
-    :return: DashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput
-    """
-        # Build body parameters from keyword arguments
-        body_dict = {}
-        body_dict["provider_auth_config_id"] = provider_auth_config_id
-        body_dict["note"] = note
-        if metadata is not None:
-            body_dict["metadata"] = metadata
-
-        request = MetorialRequest(
-            path=['instances', instance_id, 'provider-auth-config-exports'],
-            body=body_dict
-        )
-        return self._post(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsExportsCreateOutput.from_dict)

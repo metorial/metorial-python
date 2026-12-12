@@ -31,6 +31,7 @@ class DashboardInstancePortalsAccessListOutputItems:
     access_level: Optional[str] = None
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
     listing: Optional[DashboardInstancePortalsAccessListOutputItemsListing] = None
 @dataclass
 class DashboardInstancePortalsAccessListOutputPagination:
@@ -95,6 +96,7 @@ class mapDashboardInstancePortalsAccessListOutputItems:
         name=data.get('name'),
         description=data.get('description'),
         readme=data.get('readme'),
+        integration_id=data.get('integration_id'),
         listing=mapDashboardInstancePortalsAccessListOutputItemsListing.from_dict(data.get('listing')) if data.get('listing') else None,
         access=data.get('access'),
         consumer_group=mapDashboardInstancePortalsAccessListOutputItemsConsumerGroup.from_dict(data.get('consumer_group')) if data.get('consumer_group') else None,
@@ -156,6 +158,7 @@ class DashboardInstancePortalsAccessListQuery:
     search: Optional[str] = None
     consumer_group_id: Optional[Union[str, List[str]]] = None
     provider_template_id: Optional[Union[str, List[str]]] = None
+    integration_id: Optional[Union[str, List[str]]] = None
     magic_mcp_server_id: Optional[Union[str, List[str]]] = None
     skill_id: Optional[Union[str, List[str]]] = None
     skill_template_id: Optional[Union[str, List[str]]] = None
@@ -178,6 +181,7 @@ class mapDashboardInstancePortalsAccessListQuery:
         search=data.get('search'),
         consumer_group_id=data.get('consumer_group_id'),
         provider_template_id=data.get('provider_template_id'),
+        integration_id=data.get('integration_id'),
         magic_mcp_server_id=data.get('magic_mcp_server_id'),
         skill_id=data.get('skill_id'),
         skill_template_id=data.get('skill_template_id'),

@@ -11,11 +11,19 @@ class MagicMcpEndpointsAddMembersOutputMembersMagicMcpServer:
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class MagicMcpEndpointsAddMembersOutputMembersConnectionAccount:
+    object: str
+    id: str
+    type: str
+    status: str
+    label: Optional[str] = None
+@dataclass
 class MagicMcpEndpointsAddMembersOutputMembers:
     object: str
     id: str
     type: str
-    magic_mcp_server: MagicMcpEndpointsAddMembersOutputMembersMagicMcpServer
+    magic_mcp_server: Optional[MagicMcpEndpointsAddMembersOutputMembersMagicMcpServer] = None
+    connection_account: Optional[MagicMcpEndpointsAddMembersOutputMembersConnectionAccount] = None
     tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
 @dataclass
 class MagicMcpEndpointsAddMembersOutputAccessOwnerOrganizationMember:
@@ -78,6 +86,25 @@ class mapMagicMcpEndpointsAddMembersOutputMembersMagicMcpServer:
             return value
         return dataclasses.asdict(value)
 
+class mapMagicMcpEndpointsAddMembersOutputMembersConnectionAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsAddMembersOutputMembersConnectionAccount:
+        return MagicMcpEndpointsAddMembersOutputMembersConnectionAccount(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        status=data.get('status'),
+        label=data.get('label')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpEndpointsAddMembersOutputMembersConnectionAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapMagicMcpEndpointsAddMembersOutputMembers:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> MagicMcpEndpointsAddMembersOutputMembers:
@@ -86,6 +113,7 @@ class mapMagicMcpEndpointsAddMembersOutputMembers:
         id=data.get('id'),
         type=data.get('type'),
         magic_mcp_server=mapMagicMcpEndpointsAddMembersOutputMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        connection_account=mapMagicMcpEndpointsAddMembersOutputMembersConnectionAccount.from_dict(data.get('connection_account')) if data.get('connection_account') else None,
         tool_filters=data.get('tool_filters')
         )
 

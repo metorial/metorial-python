@@ -37,6 +37,19 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMeth
     type: str
     schema: Dict[str, Any]
 @dataclass
+class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance:
+    id: str
+    sources: List[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources]
+@dataclass
 class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodScopes:
     object: str
     id: str
@@ -51,6 +64,7 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMeth
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -58,6 +72,7 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMeth
     description: Optional[str] = None
     input_schema: Optional[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputSchema] = None
     output_schema: Optional[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodOutputSchema] = None
+    credentials_schema: Optional[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema] = None
     scopes: Optional[List[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -76,6 +91,9 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthCred
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersConfig:
     object: str
@@ -154,6 +172,7 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServer:
     created_at: datetime
     updated_at: datetime
     provider_template_id: Optional[str] = None
+    integration_id: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
@@ -164,11 +183,19 @@ class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcp
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount:
+    object: str
+    id: str
+    type: str
+    status: str
+    label: Optional[str] = None
+@dataclass
 class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
     object: str
     id: str
     type: str
-    magic_mcp_server: ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer
+    magic_mcp_server: Optional[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer] = None
+    connection_account: Optional[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount] = None
     tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
 @dataclass
 class ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointAccessOwnerOrganizationMember:
@@ -317,6 +344,55 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthM
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema:
+        return ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources:
+        return ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance:
+        return ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodScopes:
@@ -349,6 +425,8 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthM
         capabilities=data.get('capabilities'),
         input_schema=mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -381,6 +459,9 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProvidersAuthC
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -552,6 +633,7 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServer:
         provider_management_mode=data.get('provider_management_mode'),
         endpoints=[mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerEndpoints.from_dict(item) for item in data.get('endpoints', []) if item],
         provider_template_id=data.get('provider_template_id'),
+        integration_id=data.get('integration_id'),
         providers=[mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpServerProviders.from_dict(item) for item in data.get('providers', []) if item],
         name=data.get('name'),
         description=data.get('description'),
@@ -588,6 +670,25 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagic
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount:
+        return ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        status=data.get('status'),
+        label=data.get('label')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
@@ -596,6 +697,7 @@ class mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembers:
         id=data.get('id'),
         type=data.get('type'),
         magic_mcp_server=mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        connection_account=mapManagementInstanceMagicMcpSessionsGetOutputMagicMcpEndpointMembersConnectionAccount.from_dict(data.get('connection_account')) if data.get('connection_account') else None,
         tool_filters=data.get('tool_filters')
         )
 

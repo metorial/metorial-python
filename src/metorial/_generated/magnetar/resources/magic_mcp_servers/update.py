@@ -37,6 +37,19 @@ class MagicMcpServersUpdateOutputProvidersAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class MagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance:
+    id: str
+    sources: List[MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources]
+@dataclass
 class MagicMcpServersUpdateOutputProvidersAuthMethodScopes:
     object: str
     id: str
@@ -51,6 +64,7 @@ class MagicMcpServersUpdateOutputProvidersAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -58,6 +72,7 @@ class MagicMcpServersUpdateOutputProvidersAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[MagicMcpServersUpdateOutputProvidersAuthMethodInputSchema] = None
     output_schema: Optional[MagicMcpServersUpdateOutputProvidersAuthMethodOutputSchema] = None
+    credentials_schema: Optional[MagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema] = None
     scopes: Optional[List[MagicMcpServersUpdateOutputProvidersAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -76,6 +91,9 @@ class MagicMcpServersUpdateOutputProvidersAuthCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class MagicMcpServersUpdateOutputProvidersConfig:
     object: str
@@ -154,6 +172,7 @@ class MagicMcpServersUpdateOutput:
     created_at: datetime
     updated_at: datetime
     provider_template_id: Optional[str] = None
+    integration_id: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
 
@@ -251,6 +270,55 @@ class mapMagicMcpServersUpdateOutputProvidersAuthMethodOutputSchema:
             return value
         return dataclasses.asdict(value)
 
+class mapMagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema:
+        return MagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources:
+        return MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance:
+        return MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapMagicMcpServersUpdateOutputProvidersAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapMagicMcpServersUpdateOutputProvidersAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> MagicMcpServersUpdateOutputProvidersAuthMethodScopes:
@@ -283,6 +351,8 @@ class mapMagicMcpServersUpdateOutputProvidersAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapMagicMcpServersUpdateOutputProvidersAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapMagicMcpServersUpdateOutputProvidersAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapMagicMcpServersUpdateOutputProvidersAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapMagicMcpServersUpdateOutputProvidersAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapMagicMcpServersUpdateOutputProvidersAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -315,6 +385,9 @@ class mapMagicMcpServersUpdateOutputProvidersAuthCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )
@@ -486,6 +559,7 @@ class mapMagicMcpServersUpdateOutput:
         provider_management_mode=data.get('provider_management_mode'),
         endpoints=[mapMagicMcpServersUpdateOutputEndpoints.from_dict(item) for item in data.get('endpoints', []) if item],
         provider_template_id=data.get('provider_template_id'),
+        integration_id=data.get('integration_id'),
         providers=[mapMagicMcpServersUpdateOutputProviders.from_dict(item) for item in data.get('providers', []) if item],
         name=data.get('name'),
         description=data.get('description'),

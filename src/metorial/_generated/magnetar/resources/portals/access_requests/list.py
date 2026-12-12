@@ -20,6 +20,7 @@ class PortalsAccessRequestsListOutputItems:
     updated_at: datetime
     message: Optional[str] = None
     resolution_message: Optional[str] = None
+    integration_id: Optional[str] = None
     reviewed_at: Optional[datetime] = None
 @dataclass
 class PortalsAccessRequestsListOutputPagination:
@@ -62,6 +63,7 @@ class mapPortalsAccessRequestsListOutputItems:
         message=data.get('message'),
         resolution_message=data.get('resolution_message'),
         consumer_profile=mapPortalsAccessRequestsListOutputItemsConsumerProfile.from_dict(data.get('consumer_profile')) if data.get('consumer_profile') else None,
+        integration_id=data.get('integration_id'),
         target=data.get('target'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,

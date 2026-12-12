@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Optional, Union
 from datetime import datetime
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceAiGatewayExportsCreateOutput, DashboardInstanceAiGatewayExportsCreateOutput, mapDashboardInstanceAiGatewayExportsCreateBody, DashboardInstanceAiGatewayExportsCreateBody, mapDashboardInstanceAiGatewayExportsListOutput, DashboardInstanceAiGatewayExportsListOutput, mapDashboardInstanceAiGatewayExportsListQuery, DashboardInstanceAiGatewayExportsListQuery, mapDashboardInstanceAiGatewayExportsGetOutput, DashboardInstanceAiGatewayExportsGetOutput
+from ..resources import mapDashboardInstanceAiGatewayExportsCreateOutput, DashboardInstanceAiGatewayExportsCreateOutput, mapDashboardInstanceAiGatewayExportsCreateBody, DashboardInstanceAiGatewayExportsCreateBody, mapDashboardInstanceAiGatewayExportsListOutput, DashboardInstanceAiGatewayExportsListOutput, mapDashboardInstanceAiGatewayExportsListQuery, DashboardInstanceAiGatewayExportsListQuery, mapDashboardInstanceAiGatewayExportsGetOutput, DashboardInstanceAiGatewayExportsGetOutput, mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput, DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
 
 class MetorialDashboardInstanceAiGatewayExportsEndpoint(BaseMetorialEndpoint):
     """An AI gateway export is a CSV or JSONL file of inference logs or usage for a fixed time range. The file is written in the background and deleted with the export after 7 days."""
@@ -12,7 +12,7 @@ class MetorialDashboardInstanceAiGatewayExportsEndpoint(BaseMetorialEndpoint):
     def create(self, instance_id: str, *, kind: str, format: str, from_: Optional[datetime] = None, to: Optional[datetime] = None, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, group_by: Optional[str] = None, interval: Optional[str] = None, include_content: Optional[bool] = None) -> DashboardInstanceAiGatewayExportsCreateOutput:
         """
     Create AI gateway export
-    Creates an export and starts writing its file. Poll the export until it is `completed`, then create a file link for its file to download it. Log exports need access to inference logs. At most 3 exports per instance can be in progress.
+    Creates an export and starts writing its file. Poll the export until it is `completed`, then create a download link for it. Log exports need access to inference logs. At most 3 exports per instance can be in progress.
 
     :param instance_id: str
     :param kind: str
@@ -129,3 +129,17 @@ class MetorialDashboardInstanceAiGatewayExportsEndpoint(BaseMetorialEndpoint):
             path=['dashboard', 'instances', instance_id, 'ai-gateway', 'exports', export_id]
         )
         return self._get(request).transform(mapDashboardInstanceAiGatewayExportsGetOutput.from_dict)
+
+    def create_download_link(self, instance_id: str, export_id: str) -> DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput:
+        """
+    Create AI gateway export download link
+    Creates a file link that downloads a `completed` export and expires after 1 hour. Log exports need access to inference logs. Each call creates a new link.
+
+    :param instance_id: str
+    :param export_id: str
+    :return: DashboardInstanceAiGatewayExportsCreateDownloadLinkOutput
+    """
+        request = MetorialRequest(
+            path=['dashboard', 'instances', instance_id, 'ai-gateway', 'exports', export_id, 'download-link']
+        )
+        return self._post(request).transform(mapDashboardInstanceAiGatewayExportsCreateDownloadLinkOutput.from_dict)
