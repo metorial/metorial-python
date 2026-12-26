@@ -3,11 +3,14 @@ from .ai_gateway import *
 from .ai_tool_detections import *
 from .ai_tools import *
 from .assistants import *
+from .authorizations import *
 from .callback_events import *
 from .callback_instances import *
 from .callbacks import *
 from .chat import *
 from .chats import *
+from .connections import *
+from .connectors import *
 from .consumer_device_settings import *
 from .consumer_surfaces import *
 from .consumers import *
@@ -39,6 +42,7 @@ from .provider_categories import *
 from .provider_collections import *
 from .provider_deployments import *
 from .provider_groups import *
+from .provider_health_checks import *
 from .provider_issues import *
 from .provider_listings import *
 from .provider_runs import *

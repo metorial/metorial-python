@@ -11,11 +11,19 @@ class DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersMagicMcpServer
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount:
+    object: str
+    id: str
+    type: str
+    status: str
+    label: Optional[str] = None
+@dataclass
 class DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembers:
     object: str
     id: str
     type: str
-    magic_mcp_server: DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersMagicMcpServer
+    magic_mcp_server: Optional[DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersMagicMcpServer] = None
+    connection_account: Optional[DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount] = None
     tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
 @dataclass
 class DashboardInstanceMagicMcpEndpointsRemoveMembersOutputAccessOwnerOrganizationMember:
@@ -78,6 +86,25 @@ class mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersMagicMcpSer
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount:
+        return DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        status=data.get('status'),
+        label=data.get('label')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembers:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembers:
@@ -86,6 +113,7 @@ class mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembers:
         id=data.get('id'),
         type=data.get('type'),
         magic_mcp_server=mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        connection_account=mapDashboardInstanceMagicMcpEndpointsRemoveMembersOutputMembersConnectionAccount.from_dict(data.get('connection_account')) if data.get('connection_account') else None,
         tool_filters=data.get('tool_filters')
         )
 

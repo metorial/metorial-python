@@ -7,6 +7,8 @@ import dataclasses
 class DashboardInstanceSessionsConnectionsListOutputItemsUsage:
     total_productive_client_message_count: float
     total_productive_provider_message_count: float
+    flow_blocked_call_count: float
+    flow_flagged_call_count: float
 @dataclass
 class DashboardInstanceSessionsConnectionsListOutputItemsMcp:
     capabilities: Dict[str, Any]
@@ -67,7 +69,9 @@ class mapDashboardInstanceSessionsConnectionsListOutputItemsUsage:
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceSessionsConnectionsListOutputItemsUsage:
         return DashboardInstanceSessionsConnectionsListOutputItemsUsage(
         total_productive_client_message_count=data.get('total_productive_client_message_count'),
-        total_productive_provider_message_count=data.get('total_productive_provider_message_count')
+        total_productive_provider_message_count=data.get('total_productive_provider_message_count'),
+        flow_blocked_call_count=data.get('flow_blocked_call_count'),
+        flow_flagged_call_count=data.get('flow_flagged_call_count')
         )
 
     @staticmethod

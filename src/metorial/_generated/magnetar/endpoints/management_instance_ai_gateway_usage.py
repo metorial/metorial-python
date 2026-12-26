@@ -9,7 +9,7 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def breakdown(self, instance_id: str, *, from_: datetime, to: datetime, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, group_by: Optional[str] = None, order_by: Optional[str] = None, limit: Optional[float] = None, compare_to_previous: Optional[bool] = None) -> DashboardInstanceAiGatewayUsageBreakdownOutput:
+    def breakdown(self, instance_id: str, *, from_: datetime, to: datetime, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, session_id: Optional[Union[str, List[str]]] = None, conversation_id: Optional[Union[str, List[str]]] = None, request_class: Optional[Union[str, List[str]]] = None, unattributed_background: Optional[bool] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, group_by: Optional[str] = None, order_by: Optional[str] = None, limit: Optional[float] = None, compare_to_previous: Optional[bool] = None) -> DashboardInstanceAiGatewayUsageBreakdownOutput:
         """
     Get AI gateway usage breakdown
     Returns usage totals for a range, optionally grouped by a dimension such as model or token. Groups past the limit are summed into other.
@@ -19,6 +19,10 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
     :param to: datetime
     :param token_id: Optional[Union[str, List[str]]] (optional)
     :param consumer_id: Optional[Union[str, List[str]]] (optional)
+    :param session_id: Optional[Union[str, List[str]]] (optional)
+    :param conversation_id: Optional[Union[str, List[str]]] (optional)
+    :param request_class: Optional[Union[str, List[str]]] (optional)
+    :param unattributed_background: Optional[bool] (optional)
     :param model: Optional[Union[str, List[str]]] (optional)
     :param virtual_model_id: Optional[Union[str, List[str]]] (optional)
     :param rule_id: Optional[Union[str, List[str]]] (optional)
@@ -43,6 +47,14 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
             query_dict["token_id"] = token_id
         if consumer_id is not None:
             query_dict["consumer_id"] = consumer_id
+        if session_id is not None:
+            query_dict["session_id"] = session_id
+        if conversation_id is not None:
+            query_dict["conversation_id"] = conversation_id
+        if request_class is not None:
+            query_dict["request_class"] = request_class
+        if unattributed_background is not None:
+            query_dict["unattributed_background"] = unattributed_background
         if model is not None:
             query_dict["model"] = model
         if virtual_model_id is not None:
@@ -78,7 +90,7 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstanceAiGatewayUsageBreakdownOutput.from_dict)
 
-    def timeline(self, instance_id: str, *, from_: datetime, to: datetime, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, interval: Optional[str] = None, group_by: Optional[str] = None) -> DashboardInstanceAiGatewayUsageTimelineOutput:
+    def timeline(self, instance_id: str, *, from_: datetime, to: datetime, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, session_id: Optional[Union[str, List[str]]] = None, conversation_id: Optional[Union[str, List[str]]] = None, request_class: Optional[Union[str, List[str]]] = None, unattributed_background: Optional[bool] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, interval: Optional[str] = None, group_by: Optional[str] = None) -> DashboardInstanceAiGatewayUsageTimelineOutput:
         """
     Get AI gateway usage timeline
     Returns usage in fixed-width buckets aligned to UTC, oldest first, optionally split into series by a dimension. A range can span at most 1500 buckets.
@@ -88,6 +100,10 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
     :param to: datetime
     :param token_id: Optional[Union[str, List[str]]] (optional)
     :param consumer_id: Optional[Union[str, List[str]]] (optional)
+    :param session_id: Optional[Union[str, List[str]]] (optional)
+    :param conversation_id: Optional[Union[str, List[str]]] (optional)
+    :param request_class: Optional[Union[str, List[str]]] (optional)
+    :param unattributed_background: Optional[bool] (optional)
     :param model: Optional[Union[str, List[str]]] (optional)
     :param virtual_model_id: Optional[Union[str, List[str]]] (optional)
     :param rule_id: Optional[Union[str, List[str]]] (optional)
@@ -110,6 +126,14 @@ class MetorialManagementInstanceAiGatewayUsageEndpoint(BaseMetorialEndpoint):
             query_dict["token_id"] = token_id
         if consumer_id is not None:
             query_dict["consumer_id"] = consumer_id
+        if session_id is not None:
+            query_dict["session_id"] = session_id
+        if conversation_id is not None:
+            query_dict["conversation_id"] = conversation_id
+        if request_class is not None:
+            query_dict["request_class"] = request_class
+        if unattributed_background is not None:
+            query_dict["unattributed_background"] = unattributed_background
         if model is not None:
             query_dict["model"] = model
         if virtual_model_id is not None:

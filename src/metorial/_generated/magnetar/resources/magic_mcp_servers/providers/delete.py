@@ -32,6 +32,19 @@ class MagicMcpServersProvidersDeleteOutputAuthMethodOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class MagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance:
+    id: str
+    sources: List[MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources]
+@dataclass
 class MagicMcpServersProvidersDeleteOutputAuthMethodScopes:
     object: str
     id: str
@@ -46,6 +59,7 @@ class MagicMcpServersProvidersDeleteOutputAuthMethod:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -53,6 +67,7 @@ class MagicMcpServersProvidersDeleteOutputAuthMethod:
     description: Optional[str] = None
     input_schema: Optional[MagicMcpServersProvidersDeleteOutputAuthMethodInputSchema] = None
     output_schema: Optional[MagicMcpServersProvidersDeleteOutputAuthMethodOutputSchema] = None
+    credentials_schema: Optional[MagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema] = None
     scopes: Optional[List[MagicMcpServersProvidersDeleteOutputAuthMethodScopes]] = None
     adapters: Optional[List[str]] = None
 @dataclass
@@ -71,6 +86,9 @@ class MagicMcpServersProvidersDeleteOutputAuthCredentials:
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
     scopes: Optional[List[str]] = None
+    provider_auth_method_id: Optional[str] = None
+    auth_method_key: Optional[str] = None
+    config: Optional[Dict[str, Any]] = None
 @dataclass
 class MagicMcpServersProvidersDeleteOutputConfig:
     object: str
@@ -191,6 +209,55 @@ class mapMagicMcpServersProvidersDeleteOutputAuthMethodOutputSchema:
             return value
         return dataclasses.asdict(value)
 
+class mapMagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema:
+        return MagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources:
+        return MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapMagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance:
+        return MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance(
+        id=data.get('id'),
+        sources=[mapMagicMcpServersProvidersDeleteOutputAuthMethodInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[MagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapMagicMcpServersProvidersDeleteOutputAuthMethodScopes:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> MagicMcpServersProvidersDeleteOutputAuthMethodScopes:
@@ -223,6 +290,8 @@ class mapMagicMcpServersProvidersDeleteOutputAuthMethod:
         capabilities=data.get('capabilities'),
         input_schema=mapMagicMcpServersProvidersDeleteOutputAuthMethodInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapMagicMcpServersProvidersDeleteOutputAuthMethodOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapMagicMcpServersProvidersDeleteOutputAuthMethodCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapMagicMcpServersProvidersDeleteOutputAuthMethodInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapMagicMcpServersProvidersDeleteOutputAuthMethodScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),
@@ -255,6 +324,9 @@ class mapMagicMcpServersProvidersDeleteOutputAuthCredentials:
         metadata=data.get('metadata'),
         scopes=data.get('scopes', []),
         provider_id=data.get('provider_id'),
+        provider_auth_method_id=data.get('provider_auth_method_id'),
+        auth_method_key=data.get('auth_method_key'),
+        config=data.get('config'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None
         )

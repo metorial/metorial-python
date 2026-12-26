@@ -8,7 +8,7 @@ class MetorialDashboardOrganizationsAuditLogsEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, organization_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None) -> DashboardOrganizationsAuditLogsListOutput:
+    def list(self, organization_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, consumer_profile_id: Optional[Union[str, List[str]]] = None) -> DashboardOrganizationsAuditLogsListOutput:
         """
     List organization audit logs
     List audit logs recorded for the organization
@@ -19,6 +19,7 @@ class MetorialDashboardOrganizationsAuditLogsEndpoint(BaseMetorialEndpoint):
     :param before: Optional[str] (optional)
     :param cursor: Optional[str] (optional)
     :param order: Optional[str] (optional)
+    :param consumer_profile_id: Optional[Union[str, List[str]]] (optional)
     :return: DashboardOrganizationsAuditLogsListOutput
     """
         # Build query parameters from keyword arguments
@@ -33,6 +34,8 @@ class MetorialDashboardOrganizationsAuditLogsEndpoint(BaseMetorialEndpoint):
             query_dict["cursor"] = cursor
         if order is not None:
             query_dict["order"] = order
+        if consumer_profile_id is not None:
+            query_dict["consumer_profile_id"] = consumer_profile_id
 
         request = MetorialRequest(
             path=['dashboard', 'organizations', organization_id, 'audit-logs'],

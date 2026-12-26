@@ -30,6 +30,10 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelSkipped
     model: str
     reason: str
 @dataclass
+class ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection:
+    id: str
+    scope: str
+@dataclass
 class ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionError:
     code: str
     message: str
@@ -42,6 +46,7 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisio
     input_tokens: float
     cost_usd: float
     source: Optional[str] = None
+    connection: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection] = None
     signals: Optional[Dict[str, Any]] = None
     error: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionError] = None
 @dataclass
@@ -89,6 +94,28 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsError:
     http_status: Optional[float] = None
     provider_code: Optional[str] = None
 @dataclass
+class ManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls:
+    received: float
+    delivered: float
+    rejected: float
+    rejection_reasons: List[str]
+    patch_outcomes: List[str]
+@dataclass
+class ManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults:
+    reported: float
+    errors: float
+@dataclass
+class ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts:
+    tool_use_id: str
+    outcome: str
+@dataclass
+class ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview:
+    model: str
+    duration_ms: float
+    verdicts: List[ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts]
+    request_id: Optional[str] = None
+    cost_usd: Optional[float] = None
+@dataclass
 class ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageInputCacheWriteByTtl:
     tokens: float
     ttl: Optional[str] = None
@@ -109,6 +136,7 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageOutput:
     reasoning: float
 @dataclass
 class ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage:
+    web_search_calls: float
     input: ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageInput
     output: ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageOutput
 @dataclass
@@ -124,6 +152,7 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsBilledCostComponent
     cache_write: float
     output: float
     reasoning: float
+    web_search: float
 @dataclass
 class ManagementInstanceAiGatewayInferenceLogsListOutputItemsBilledCost:
     currency: str
@@ -153,6 +182,7 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsageOut
     reasoning: float
 @dataclass
 class ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsage:
+    web_search_calls: float
     input: ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsageInput
     output: ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsageOutput
 @dataclass
@@ -222,12 +252,28 @@ class ManagementInstanceAiGatewayInferenceLogsListOutputItems:
     consumer: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsConsumer] = None
     actor_id: Optional[str] = None
     request_id: Optional[str] = None
+    request_class: Optional[str] = None
+    session_id: Optional[str] = None
+    session_source: Optional[str] = None
+    conversation_id: Optional[str] = None
+    thread_id: Optional[str] = None
+    turn_id: Optional[str] = None
+    agent_id: Optional[str] = None
+    parent_agent_id: Optional[str] = None
+    parent_thread_id: Optional[str] = None
+    parent_turn_id: Optional[str] = None
+    root_turn_id: Optional[str] = None
     model: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsModel] = None
     virtual_model: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModel] = None
     route: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsRoute] = None
     finish_reason: Optional[str] = None
     error: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsError] = None
+    tool_calls: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls] = None
+    client_tool_results: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults] = None
+    safeguard_review: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview] = None
+    safeguard_parent_id: Optional[str] = None
     usage: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage] = None
+    token_charge_status: Optional[str] = None
     billed_cost: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsBilledCost] = None
     cache: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsCache] = None
     guardrails: Optional[ManagementInstanceAiGatewayInferenceLogsListOutputItemsGuardrails] = None
@@ -332,6 +378,22 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelSkip
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection:
+        return ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection(
+        id=data.get('id'),
+        scope=data.get('scope')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionError:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionError:
@@ -354,6 +416,7 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDeci
         return ManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecision(
         model=data.get('model'),
         source=data.get('source'),
+        connection=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModelDecisionConnection.from_dict(data.get('connection')) if data.get('connection') else None,
         cached=data.get('cached'),
         forced=data.get('forced', []),
         latency_ms=data.get('latency_ms'),
@@ -475,6 +538,76 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsError:
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls:
+        return ManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls(
+        received=data.get('received'),
+        delivered=data.get('delivered'),
+        rejected=data.get('rejected'),
+        rejection_reasons=data.get('rejection_reasons', []),
+        patch_outcomes=data.get('patch_outcomes', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults:
+        return ManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults(
+        reported=data.get('reported'),
+        errors=data.get('errors')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts:
+        return ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts(
+        tool_use_id=data.get('tool_use_id'),
+        outcome=data.get('outcome')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview:
+        return ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview(
+        model=data.get('model'),
+        request_id=data.get('request_id'),
+        duration_ms=data.get('duration_ms'),
+        cost_usd=data.get('cost_usd'),
+        verdicts=[mapManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReviewVerdicts.from_dict(item) for item in data.get('verdicts', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageInputCacheWriteByTtl:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageInputCacheWriteByTtl:
@@ -546,6 +679,7 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage:
         return ManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage(
+        web_search_calls=data.get('web_search_calls'),
         input=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageInput.from_dict(data.get('input')) if data.get('input') else None,
         output=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsUsageOutput.from_dict(data.get('output')) if data.get('output') else None
         )
@@ -584,7 +718,8 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsBilledCostCompon
         cache_read=data.get('cache_read'),
         cache_write=data.get('cache_write'),
         output=data.get('output'),
-        reasoning=data.get('reasoning')
+        reasoning=data.get('reasoning'),
+        web_search=data.get('web_search')
         )
 
     @staticmethod
@@ -686,6 +821,7 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsage
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsage:
         return ManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsage(
+        web_search_calls=data.get('web_search_calls'),
         input=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsageInput.from_dict(data.get('input')) if data.get('input') else None,
         output=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsCacheServedUsageOutput.from_dict(data.get('output')) if data.get('output') else None
         )
@@ -840,6 +976,17 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItems:
         dialect=data.get('dialect'),
         operation=data.get('operation'),
         request_id=data.get('request_id'),
+        request_class=data.get('request_class'),
+        session_id=data.get('session_id'),
+        session_source=data.get('session_source'),
+        conversation_id=data.get('conversation_id'),
+        thread_id=data.get('thread_id'),
+        turn_id=data.get('turn_id'),
+        agent_id=data.get('agent_id'),
+        parent_agent_id=data.get('parent_agent_id'),
+        parent_thread_id=data.get('parent_thread_id'),
+        parent_turn_id=data.get('parent_turn_id'),
+        root_turn_id=data.get('root_turn_id'),
         requested_model=data.get('requested_model'),
         model=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsModel.from_dict(data.get('model')) if data.get('model') else None,
         virtual_model=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsVirtualModel.from_dict(data.get('virtual_model')) if data.get('virtual_model') else None,
@@ -849,7 +996,12 @@ class mapManagementInstanceAiGatewayInferenceLogsListOutputItems:
         status=data.get('status'),
         finish_reason=data.get('finish_reason'),
         error=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsError.from_dict(data.get('error')) if data.get('error') else None,
+        tool_calls=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsToolCalls.from_dict(data.get('tool_calls')) if data.get('tool_calls') else None,
+        client_tool_results=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsClientToolResults.from_dict(data.get('client_tool_results')) if data.get('client_tool_results') else None,
+        safeguard_review=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsSafeguardReview.from_dict(data.get('safeguard_review')) if data.get('safeguard_review') else None,
+        safeguard_parent_id=data.get('safeguard_parent_id'),
         usage=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsUsage.from_dict(data.get('usage')) if data.get('usage') else None,
+        token_charge_status=data.get('token_charge_status'),
         cost=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsCost.from_dict(data.get('cost')) if data.get('cost') else None,
         billed_cost=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsBilledCost.from_dict(data.get('billed_cost')) if data.get('billed_cost') else None,
         cache=mapManagementInstanceAiGatewayInferenceLogsListOutputItemsCache.from_dict(data.get('cache')) if data.get('cache') else None,
@@ -917,6 +1069,10 @@ class ManagementInstanceAiGatewayInferenceLogsListQuery:
     order: Optional[str] = None
     token_id: Optional[Union[str, List[str]]] = None
     consumer_id: Optional[Union[str, List[str]]] = None
+    session_id: Optional[Union[str, List[str]]] = None
+    conversation_id: Optional[Union[str, List[str]]] = None
+    request_class: Optional[Union[str, List[str]]] = None
+    unattributed_background: Optional[bool] = None
     model: Optional[Union[str, List[str]]] = None
     virtual_model_id: Optional[Union[str, List[str]]] = None
     rule_id: Optional[Union[str, List[str]]] = None
@@ -944,6 +1100,10 @@ class mapManagementInstanceAiGatewayInferenceLogsListQuery:
         order=data.get('order'),
         token_id=data.get('token_id'),
         consumer_id=data.get('consumer_id'),
+        session_id=data.get('session_id'),
+        conversation_id=data.get('conversation_id'),
+        request_class=data.get('request_class'),
+        unattributed_background=data.get('unattributed_background'),
         model=data.get('model'),
         virtual_model_id=data.get('virtual_model_id'),
         rule_id=data.get('rule_id'),

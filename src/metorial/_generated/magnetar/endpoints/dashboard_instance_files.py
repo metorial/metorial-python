@@ -11,7 +11,7 @@ class MetorialDashboardInstanceFilesEndpoint(BaseMetorialEndpoint):
     def list(self, instance_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, id: Optional[Union[str, List[str]]] = None, purpose: Optional[Union[str, List[str]]] = None, store_id: Optional[Union[str, List[str]]] = None, document_id: Optional[Union[str, List[str]]] = None, file_link_id: Optional[Union[str, List[str]]] = None, created_at: Optional[Dict[str, Any]] = None, updated_at: Optional[Dict[str, Any]] = None) -> DashboardInstanceFilesListOutput:
         """
     List files
-    Returns a paginated list of files.
+    Returns a paginated list of files. Files written by exports are left out; download them through the export.
 
     :param instance_id: str
     :param limit: Optional[float] (optional)
@@ -64,7 +64,7 @@ class MetorialDashboardInstanceFilesEndpoint(BaseMetorialEndpoint):
     def get(self, instance_id: str, file_id: str) -> DashboardInstanceFilesGetOutput:
         """
     Get file
-    Retrieves a file.
+    Retrieves a file. Files written by exports are not found here; read them through the export.
 
     :param instance_id: str
     :param file_id: str
@@ -78,7 +78,7 @@ class MetorialDashboardInstanceFilesEndpoint(BaseMetorialEndpoint):
     def delete(self, instance_id: str, file_id: str) -> DashboardInstanceFilesDeleteOutput:
         """
     Delete file
-    Deletes a file.
+    Deletes a file. Files written by exports are not found here.
 
     :param instance_id: str
     :param file_id: str

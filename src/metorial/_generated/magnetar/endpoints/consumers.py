@@ -100,16 +100,19 @@ class MetorialConsumersEndpoint(BaseMetorialEndpoint):
         )
         return self._post(request).transform(mapDashboardInstanceConsumersGetMemberConsumerOutput.from_dict)
 
-    def create_member_session(self, *, integration_id: Optional[str] = None) -> DashboardInstanceConsumersCreateMemberSessionOutput:
+    def create_member_session(self, *, connector_id: Optional[str] = None, integration_id: Optional[str] = None) -> DashboardInstanceConsumersCreateMemberSessionOutput:
         """
     Create member consumer session
     Exchanges a CLI sign-in for a short-lived credential for the member’s own consumer profile.
 
+    :param connector_id: Optional[str] (optional)
     :param integration_id: Optional[str] (optional)
     :return: DashboardInstanceConsumersCreateMemberSessionOutput
     """
         # Build body parameters from keyword arguments
         body_dict = {}
+        if connector_id is not None:
+            body_dict["connector_id"] = connector_id
         if integration_id is not None:
             body_dict["integration_id"] = integration_id
 

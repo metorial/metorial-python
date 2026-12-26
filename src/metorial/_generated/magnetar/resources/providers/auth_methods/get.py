@@ -12,6 +12,19 @@ class ProvidersAuthMethodsGetOutputOutputSchema:
     type: str
     schema: Dict[str, Any]
 @dataclass
+class ProvidersAuthMethodsGetOutputCredentialsSchema:
+    type: str
+    schema: Dict[str, Any]
+@dataclass
+class ProvidersAuthMethodsGetOutputInputInheritanceSources:
+    from_: str
+    fields: Dict[str, str]
+    required_source_fields: List[str]
+@dataclass
+class ProvidersAuthMethodsGetOutputInputInheritance:
+    id: str
+    sources: List[ProvidersAuthMethodsGetOutputInputInheritanceSources]
+@dataclass
 class ProvidersAuthMethodsGetOutputScopes:
     object: str
     id: str
@@ -26,6 +39,7 @@ class ProvidersAuthMethodsGetOutput:
     key: str
     name: str
     capabilities: Dict[str, Any]
+    input_inheritance: List[ProvidersAuthMethodsGetOutputInputInheritance]
     provider_id: str
     provider_specification_id: str
     created_at: datetime
@@ -33,6 +47,7 @@ class ProvidersAuthMethodsGetOutput:
     description: Optional[str] = None
     input_schema: Optional[ProvidersAuthMethodsGetOutputInputSchema] = None
     output_schema: Optional[ProvidersAuthMethodsGetOutputOutputSchema] = None
+    credentials_schema: Optional[ProvidersAuthMethodsGetOutputCredentialsSchema] = None
     scopes: Optional[List[ProvidersAuthMethodsGetOutputScopes]] = None
     adapters: Optional[List[str]] = None
 
@@ -63,6 +78,55 @@ class mapProvidersAuthMethodsGetOutputOutputSchema:
 
     @staticmethod
     def to_dict(value: Union[ProvidersAuthMethodsGetOutputOutputSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProvidersAuthMethodsGetOutputCredentialsSchema:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProvidersAuthMethodsGetOutputCredentialsSchema:
+        return ProvidersAuthMethodsGetOutputCredentialsSchema(
+        type=data.get('type'),
+        schema=data.get('schema')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProvidersAuthMethodsGetOutputCredentialsSchema, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProvidersAuthMethodsGetOutputInputInheritanceSources:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProvidersAuthMethodsGetOutputInputInheritanceSources:
+        return ProvidersAuthMethodsGetOutputInputInheritanceSources(
+        from_=data.get('from'),
+        fields=data.get('fields'),
+        required_source_fields=data.get('required_source_fields', [])
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProvidersAuthMethodsGetOutputInputInheritanceSources, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapProvidersAuthMethodsGetOutputInputInheritance:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProvidersAuthMethodsGetOutputInputInheritance:
+        return ProvidersAuthMethodsGetOutputInputInheritance(
+        id=data.get('id'),
+        sources=[mapProvidersAuthMethodsGetOutputInputInheritanceSources.from_dict(item) for item in data.get('sources', []) if item]
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProvidersAuthMethodsGetOutputInputInheritance, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -101,6 +165,8 @@ class mapProvidersAuthMethodsGetOutput:
         capabilities=data.get('capabilities'),
         input_schema=mapProvidersAuthMethodsGetOutputInputSchema.from_dict(data.get('input_schema')) if data.get('input_schema') else None,
         output_schema=mapProvidersAuthMethodsGetOutputOutputSchema.from_dict(data.get('output_schema')) if data.get('output_schema') else None,
+        credentials_schema=mapProvidersAuthMethodsGetOutputCredentialsSchema.from_dict(data.get('credentials_schema')) if data.get('credentials_schema') else None,
+        input_inheritance=[mapProvidersAuthMethodsGetOutputInputInheritance.from_dict(item) for item in data.get('input_inheritance', []) if item],
         scopes=[mapProvidersAuthMethodsGetOutputScopes.from_dict(item) for item in data.get('scopes', []) if item],
         adapters=data.get('adapters', []),
         provider_id=data.get('provider_id'),

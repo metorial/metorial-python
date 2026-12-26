@@ -63,6 +63,7 @@ class ToolCallsGetOutputToolTags:
 class ToolCallsGetOutputTool:
     object: str
     id: str
+    type: str
     key: str
     name: str
     capabilities: Dict[str, Any]
@@ -261,6 +262,7 @@ class mapToolCallsGetOutputTool:
         return ToolCallsGetOutputTool(
         object=data.get('object'),
         id=data.get('id'),
+        type=data.get('type'),
         key=data.get('key'),
         name=data.get('name'),
         description=data.get('description'),

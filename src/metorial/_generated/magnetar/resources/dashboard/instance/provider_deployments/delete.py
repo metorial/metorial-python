@@ -4,6 +4,10 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class DashboardInstanceProviderDeploymentsDeleteOutputHealth:
+    status: str
+    checked_at: Optional[datetime] = None
+@dataclass
 class DashboardInstanceProviderDeploymentsDeleteOutputLockedVersion:
     object: str
     id: str
@@ -35,14 +39,32 @@ class DashboardInstanceProviderDeploymentsDeleteOutput:
     is_default: bool
     tool_filter: Dict[str, Any]
     provider_id: str
+    health_checks_enabled: bool
     created_at: datetime
     updated_at: datetime
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    health: Optional[DashboardInstanceProviderDeploymentsDeleteOutputHealth] = None
     locked_version: Optional[DashboardInstanceProviderDeploymentsDeleteOutputLockedVersion] = None
     default_config: Optional[DashboardInstanceProviderDeploymentsDeleteOutputDefaultConfig] = None
 
+
+class mapDashboardInstanceProviderDeploymentsDeleteOutputHealth:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceProviderDeploymentsDeleteOutputHealth:
+        return DashboardInstanceProviderDeploymentsDeleteOutputHealth(
+        status=data.get('status'),
+        checked_at=datetime.fromisoformat(data.get('checked_at').replace('Z', '+00:00')) if data.get('checked_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceProviderDeploymentsDeleteOutputHealth, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapDashboardInstanceProviderDeploymentsDeleteOutputLockedVersion:
     @staticmethod
@@ -105,6 +127,8 @@ class mapDashboardInstanceProviderDeploymentsDeleteOutput:
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
+        health_checks_enabled=data.get('health_checks_enabled'),
+        health=mapDashboardInstanceProviderDeploymentsDeleteOutputHealth.from_dict(data.get('health')) if data.get('health') else None,
         locked_version=mapDashboardInstanceProviderDeploymentsDeleteOutputLockedVersion.from_dict(data.get('locked_version')) if data.get('locked_version') else None,
         default_config=mapDashboardInstanceProviderDeploymentsDeleteOutputDefaultConfig.from_dict(data.get('default_config')) if data.get('default_config') else None,
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,

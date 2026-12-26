@@ -21,6 +21,7 @@ class DashboardInstancePortalsListingsUpdateOutput:
     updated_at: datetime
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
 
 
 class mapDashboardInstancePortalsListingsUpdateOutputGroups:
@@ -51,6 +52,7 @@ class mapDashboardInstancePortalsListingsUpdateOutput:
         description=data.get('description'),
         readme=data.get('readme'),
         is_discoverable=data.get('is_discoverable'),
+        integration_id=data.get('integration_id'),
         access=data.get('access'),
         groups=[mapDashboardInstancePortalsListingsUpdateOutputGroups.from_dict(item) for item in data.get('groups', []) if item],
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,

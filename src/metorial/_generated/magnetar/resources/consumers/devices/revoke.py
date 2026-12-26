@@ -4,6 +4,15 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class ConsumersDevicesRevokeOutputAssignedConsumerProfile:
+    id: str
+    name: str
+    email: str
+@dataclass
+class ConsumersDevicesRevokeOutputEnrollmentToken:
+    id: str
+    name: str
+@dataclass
 class ConsumersDevicesRevokeOutputClients:
     object: str
     key: str
@@ -32,7 +41,6 @@ class ConsumersDevicesRevokeOutput:
     object: str
     id: str
     status: str
-    consumer_profile_id: str
     name: str
     os: str
     arch: str
@@ -42,8 +50,46 @@ class ConsumersDevicesRevokeOutput:
     last_seen_at: datetime
     created_at: datetime
     updated_at: datetime
+    consumer_profile_id: Optional[str] = None
+    assigned_consumer_profile_id: Optional[str] = None
+    assigned_consumer_profile: Optional[ConsumersDevicesRevokeOutputAssignedConsumerProfile] = None
+    enrollment_token_id: Optional[str] = None
+    enrollment_token: Optional[ConsumersDevicesRevokeOutputEnrollmentToken] = None
     revoked_at: Optional[datetime] = None
 
+
+class mapConsumersDevicesRevokeOutputAssignedConsumerProfile:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumersDevicesRevokeOutputAssignedConsumerProfile:
+        return ConsumersDevicesRevokeOutputAssignedConsumerProfile(
+        id=data.get('id'),
+        name=data.get('name'),
+        email=data.get('email')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumersDevicesRevokeOutputAssignedConsumerProfile, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapConsumersDevicesRevokeOutputEnrollmentToken:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ConsumersDevicesRevokeOutputEnrollmentToken:
+        return ConsumersDevicesRevokeOutputEnrollmentToken(
+        id=data.get('id'),
+        name=data.get('name')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ConsumersDevicesRevokeOutputEnrollmentToken, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapConsumersDevicesRevokeOutputClients:
     @staticmethod
@@ -101,6 +147,10 @@ class mapConsumersDevicesRevokeOutput:
         id=data.get('id'),
         status=data.get('status'),
         consumer_profile_id=data.get('consumer_profile_id'),
+        assigned_consumer_profile_id=data.get('assigned_consumer_profile_id'),
+        assigned_consumer_profile=mapConsumersDevicesRevokeOutputAssignedConsumerProfile.from_dict(data.get('assigned_consumer_profile')) if data.get('assigned_consumer_profile') else None,
+        enrollment_token_id=data.get('enrollment_token_id'),
+        enrollment_token=mapConsumersDevicesRevokeOutputEnrollmentToken.from_dict(data.get('enrollment_token')) if data.get('enrollment_token') else None,
         name=data.get('name'),
         os=data.get('os'),
         arch=data.get('arch'),

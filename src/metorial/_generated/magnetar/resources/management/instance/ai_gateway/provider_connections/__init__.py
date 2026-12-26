@@ -4,5 +4,9 @@ from .delete import *
 from .disable import *
 from .enable import *
 from .get import *
+from .get_federation_setup import *
 from .list import *
+from .prepare_federation import *
+from .set_decision_default import *
+from .unset_decision_default import *
 from .update import *

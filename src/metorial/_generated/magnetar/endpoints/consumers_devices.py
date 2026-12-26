@@ -1,9 +1,9 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceConsumersDevicesListOutput, DashboardInstanceConsumersDevicesListOutput, mapDashboardInstanceConsumersDevicesListQuery, DashboardInstanceConsumersDevicesListQuery, mapDashboardInstanceConsumersDevicesGetOutput, DashboardInstanceConsumersDevicesGetOutput, mapDashboardInstanceConsumersDevicesRevokeOutput, DashboardInstanceConsumersDevicesRevokeOutput
+from ..resources import mapDashboardInstanceConsumersDevicesListOutput, DashboardInstanceConsumersDevicesListOutput, mapDashboardInstanceConsumersDevicesListQuery, DashboardInstanceConsumersDevicesListQuery, mapDashboardInstanceConsumersDevicesGetOutput, DashboardInstanceConsumersDevicesGetOutput, mapDashboardInstanceConsumersDevicesAssignOutput, DashboardInstanceConsumersDevicesAssignOutput, mapDashboardInstanceConsumersDevicesAssignBody, DashboardInstanceConsumersDevicesAssignBody, mapDashboardInstanceConsumersDevicesUnassignOutput, DashboardInstanceConsumersDevicesUnassignOutput, mapDashboardInstanceConsumersDevicesRevokeOutput, DashboardInstanceConsumersDevicesRevokeOutput
 
 class MetorialConsumersDevicesEndpoint(BaseMetorialEndpoint):
-    """A consumer device is a Metorial Desktop installation a consumer has enrolled. Revoking a device signs it out and removes its access."""
+    """A consumer device is a Metorial Desktop installation a consumer has enrolled, or one an enrollment token installed that waits as `pending` for a person to sign in. Revoking a device signs it out and removes its access."""
 
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
@@ -60,6 +60,38 @@ class MetorialConsumersDevicesEndpoint(BaseMetorialEndpoint):
             path=['consumer-devices', consumer_device_id]
         )
         return self._get(request).transform(mapDashboardInstanceConsumersDevicesGetOutput.from_dict)
+
+    def assign(self, consumer_device_id: str, *, consumer_profile_id: str) -> DashboardInstanceConsumersDevicesAssignOutput:
+        """
+    Assign consumer device
+    Assigns a `pending` device to a consumer profile. The device stays `pending` until a person signs in on it; only the assigned person can then take it over. Returns 412 for a device that is not `pending`.
+
+    :param consumer_device_id: str
+    :param consumer_profile_id: str
+    :return: DashboardInstanceConsumersDevicesAssignOutput
+    """
+        # Build body parameters from keyword arguments
+        body_dict = {}
+        body_dict["consumer_profile_id"] = consumer_profile_id
+
+        request = MetorialRequest(
+            path=['consumer-devices', consumer_device_id, 'assign'],
+            body=body_dict
+        )
+        return self._post(request).transform(mapDashboardInstanceConsumersDevicesAssignOutput.from_dict)
+
+    def unassign(self, consumer_device_id: str) -> DashboardInstanceConsumersDevicesUnassignOutput:
+        """
+    Unassign consumer device
+    Clears the person a `pending` device was assigned to, so anyone who signs in on it takes it over. Returns 412 for a device that is not `pending`.
+
+    :param consumer_device_id: str
+    :return: DashboardInstanceConsumersDevicesUnassignOutput
+    """
+        request = MetorialRequest(
+            path=['consumer-devices', consumer_device_id, 'unassign']
+        )
+        return self._post(request).transform(mapDashboardInstanceConsumersDevicesUnassignOutput.from_dict)
 
     def revoke(self, consumer_device_id: str) -> DashboardInstanceConsumersDevicesRevokeOutput:
         """

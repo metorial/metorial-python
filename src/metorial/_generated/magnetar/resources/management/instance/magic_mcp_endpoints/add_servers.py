@@ -11,11 +11,19 @@ class ManagementInstanceMagicMcpEndpointsAddServersOutputMembersMagicMcpServer:
     name: Optional[str] = None
     description: Optional[str] = None
 @dataclass
+class ManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount:
+    object: str
+    id: str
+    type: str
+    status: str
+    label: Optional[str] = None
+@dataclass
 class ManagementInstanceMagicMcpEndpointsAddServersOutputMembers:
     object: str
     id: str
     type: str
-    magic_mcp_server: ManagementInstanceMagicMcpEndpointsAddServersOutputMembersMagicMcpServer
+    magic_mcp_server: Optional[ManagementInstanceMagicMcpEndpointsAddServersOutputMembersMagicMcpServer] = None
+    connection_account: Optional[ManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount] = None
     tool_filters: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]] = None
 @dataclass
 class ManagementInstanceMagicMcpEndpointsAddServersOutputAccessOwnerOrganizationMember:
@@ -78,6 +86,25 @@ class mapManagementInstanceMagicMcpEndpointsAddServersOutputMembersMagicMcpServe
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount:
+        return ManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount(
+        object=data.get('object'),
+        id=data.get('id'),
+        type=data.get('type'),
+        status=data.get('status'),
+        label=data.get('label')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceMagicMcpEndpointsAddServersOutputMembers:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceMagicMcpEndpointsAddServersOutputMembers:
@@ -86,6 +113,7 @@ class mapManagementInstanceMagicMcpEndpointsAddServersOutputMembers:
         id=data.get('id'),
         type=data.get('type'),
         magic_mcp_server=mapManagementInstanceMagicMcpEndpointsAddServersOutputMembersMagicMcpServer.from_dict(data.get('magic_mcp_server')) if data.get('magic_mcp_server') else None,
+        connection_account=mapManagementInstanceMagicMcpEndpointsAddServersOutputMembersConnectionAccount.from_dict(data.get('connection_account')) if data.get('connection_account') else None,
         tool_filters=data.get('tool_filters')
         )
 

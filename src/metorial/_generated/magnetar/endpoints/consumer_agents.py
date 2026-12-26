@@ -8,7 +8,7 @@ class MetorialConsumerAgentsEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None) -> ConsumerAgentsListOutput:
+    def list(self, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, search: Optional[str] = None, sign_in_status: Optional[str] = None) -> ConsumerAgentsListOutput:
         """
     List consumer runtime clients
     Returns MCP clients observed in Magic MCP sessions accessible to the authenticated profile.
@@ -19,6 +19,7 @@ class MetorialConsumerAgentsEndpoint(BaseMetorialEndpoint):
     :param cursor: Optional[str] (optional)
     :param order: Optional[str] (optional)
     :param search: Optional[str] (optional)
+    :param sign_in_status: Optional[str] (optional)
     :return: ConsumerAgentsListOutput
     """
         # Build query parameters from keyword arguments
@@ -35,6 +36,8 @@ class MetorialConsumerAgentsEndpoint(BaseMetorialEndpoint):
             query_dict["order"] = order
         if search is not None:
             query_dict["search"] = search
+        if sign_in_status is not None:
+            query_dict["sign_in_status"] = sign_in_status
 
         request = MetorialRequest(
             path=['consumer', 'agents'],
@@ -45,7 +48,7 @@ class MetorialConsumerAgentsEndpoint(BaseMetorialEndpoint):
     def get(self, agent_id: str) -> ConsumerAgentsGetOutput:
         """
     Get consumer runtime client
-    Retrieves one MCP client observed in an accessible Magic MCP session.
+    Retrieves one MCP client observed in an accessible Magic MCP session, with the authorizations it connects through.
 
     :param agent_id: str
     :return: ConsumerAgentsGetOutput

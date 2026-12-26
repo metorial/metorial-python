@@ -61,6 +61,8 @@ class ConsumerProvidersListQuery:
     order: Optional[str] = None
     search: Optional[str] = None
     provider_group_id: Optional[Union[str, List[str]]] = None
+    category_id: Optional[Union[str, List[str]]] = None
+    connection_status: Optional[Union[str, List[str]]] = None
 
 
 class mapConsumerProvidersListQuery:
@@ -73,7 +75,9 @@ class mapConsumerProvidersListQuery:
         cursor=data.get('cursor'),
         order=data.get('order'),
         search=data.get('search'),
-        provider_group_id=data.get('provider_group_id')
+        provider_group_id=data.get('provider_group_id'),
+        category_id=data.get('category_id'),
+        connection_status=data.get('connection_status')
         )
 
     @staticmethod

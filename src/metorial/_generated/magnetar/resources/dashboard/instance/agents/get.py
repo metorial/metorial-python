@@ -16,6 +16,7 @@ class DashboardInstanceAgentsGetOutput:
     updated_at: datetime
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    last_connected_at: Optional[datetime] = None
     archived_at: Optional[datetime] = None
 
 
@@ -34,6 +35,7 @@ class mapDashboardInstanceAgentsGetOutput:
         actor_id=data.get('actor_id'),
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,
         updated_at=datetime.fromisoformat(data.get('updated_at').replace('Z', '+00:00')) if data.get('updated_at') else None,
+        last_connected_at=datetime.fromisoformat(data.get('last_connected_at').replace('Z', '+00:00')) if data.get('last_connected_at') else None,
         archived_at=datetime.fromisoformat(data.get('archived_at').replace('Z', '+00:00')) if data.get('archived_at') else None
         )
 

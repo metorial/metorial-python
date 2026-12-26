@@ -13,10 +13,15 @@ class AiGatewayConfigUpdateOutputSettingsMetorialModels:
 class AiGatewayConfigUpdateOutputSettingsFallbacks:
     enabled: bool
 @dataclass
+class AiGatewayConfigUpdateOutputSettingsClaude:
+    background_model: Optional[str] = None
+    safeguards_reviewer_model: Optional[str] = None
+@dataclass
 class AiGatewayConfigUpdateOutputSettings:
     content_logging: AiGatewayConfigUpdateOutputSettingsContentLogging
     metorial_models: AiGatewayConfigUpdateOutputSettingsMetorialModels
     fallbacks: AiGatewayConfigUpdateOutputSettingsFallbacks
+    claude: AiGatewayConfigUpdateOutputSettingsClaude
 @dataclass
 class AiGatewayConfigUpdateOutputPlanLimits:
     metric: str
@@ -90,13 +95,30 @@ class mapAiGatewayConfigUpdateOutputSettingsFallbacks:
             return value
         return dataclasses.asdict(value)
 
+class mapAiGatewayConfigUpdateOutputSettingsClaude:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AiGatewayConfigUpdateOutputSettingsClaude:
+        return AiGatewayConfigUpdateOutputSettingsClaude(
+        background_model=data.get('background_model'),
+        safeguards_reviewer_model=data.get('safeguards_reviewer_model')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AiGatewayConfigUpdateOutputSettingsClaude, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapAiGatewayConfigUpdateOutputSettings:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> AiGatewayConfigUpdateOutputSettings:
         return AiGatewayConfigUpdateOutputSettings(
         content_logging=mapAiGatewayConfigUpdateOutputSettingsContentLogging.from_dict(data.get('content_logging')) if data.get('content_logging') else None,
         metorial_models=mapAiGatewayConfigUpdateOutputSettingsMetorialModels.from_dict(data.get('metorial_models')) if data.get('metorial_models') else None,
-        fallbacks=mapAiGatewayConfigUpdateOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None
+        fallbacks=mapAiGatewayConfigUpdateOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None,
+        claude=mapAiGatewayConfigUpdateOutputSettingsClaude.from_dict(data.get('claude')) if data.get('claude') else None
         )
 
     @staticmethod
@@ -192,10 +214,15 @@ class AiGatewayConfigUpdateBodySettingsMetorialModels:
 class AiGatewayConfigUpdateBodySettingsFallbacks:
     enabled: Optional[bool] = None
 @dataclass
+class AiGatewayConfigUpdateBodySettingsClaude:
+    background_model: Optional[str] = None
+    safeguards_reviewer_model: Optional[str] = None
+@dataclass
 class AiGatewayConfigUpdateBodySettings:
     content_logging: Optional[AiGatewayConfigUpdateBodySettingsContentLogging] = None
     metorial_models: Optional[AiGatewayConfigUpdateBodySettingsMetorialModels] = None
     fallbacks: Optional[AiGatewayConfigUpdateBodySettingsFallbacks] = None
+    claude: Optional[AiGatewayConfigUpdateBodySettingsClaude] = None
 @dataclass
 class AiGatewayConfigUpdateBody:
     log_retention_days: Optional[float] = None
@@ -247,13 +274,30 @@ class mapAiGatewayConfigUpdateBodySettingsFallbacks:
             return value
         return dataclasses.asdict(value)
 
+class mapAiGatewayConfigUpdateBodySettingsClaude:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AiGatewayConfigUpdateBodySettingsClaude:
+        return AiGatewayConfigUpdateBodySettingsClaude(
+        background_model=data.get('background_model'),
+        safeguards_reviewer_model=data.get('safeguards_reviewer_model')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AiGatewayConfigUpdateBodySettingsClaude, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapAiGatewayConfigUpdateBodySettings:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> AiGatewayConfigUpdateBodySettings:
         return AiGatewayConfigUpdateBodySettings(
         content_logging=mapAiGatewayConfigUpdateBodySettingsContentLogging.from_dict(data.get('content_logging')) if data.get('content_logging') else None,
         metorial_models=mapAiGatewayConfigUpdateBodySettingsMetorialModels.from_dict(data.get('metorial_models')) if data.get('metorial_models') else None,
-        fallbacks=mapAiGatewayConfigUpdateBodySettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None
+        fallbacks=mapAiGatewayConfigUpdateBodySettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None,
+        claude=mapAiGatewayConfigUpdateBodySettingsClaude.from_dict(data.get('claude')) if data.get('claude') else None
         )
 
     @staticmethod

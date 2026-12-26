@@ -1,6 +1,7 @@
 from .alert_recipients import *
 from .cache import *
 from .config import *
+from .custom_providers import *
 from .custom_rules import *
 from .effective_rules import *
 from .exports import *
@@ -10,7 +11,6 @@ from .labs import *
 from .limit_alert_triggers import *
 from .limit_alerts import *
 from .limits import *
-from .log_drains import *
 from .model_access import *
 from .model_access_rules import *
 from .model_offerings import *

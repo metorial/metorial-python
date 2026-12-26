@@ -164,7 +164,7 @@ class MetorialDashboardInstanceMagicMcpTokensEndpoint(BaseMetorialEndpoint):
     def remove_groups(self, instance_id: str, magic_mcp_token_id: str, *, magic_mcp_group_ids: List[str]) -> DashboardInstanceMagicMcpTokensRemoveGroupsOutput:
         """
     Remove magic MCP groups from token
-    Removes groups from a magic MCP token.
+    Removes groups from a magic MCP token. The token must keep at least one group.
 
     :param instance_id: str
     :param magic_mcp_token_id: str

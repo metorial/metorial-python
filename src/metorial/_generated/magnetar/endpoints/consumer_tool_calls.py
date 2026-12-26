@@ -8,7 +8,7 @@ class MetorialConsumerToolCallsEndpoint(BaseMetorialEndpoint):
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, agent_id: Optional[str] = None, tool_id: Optional[str] = None, provider_ids: Optional[Union[str, List[str]]] = None, connection_id: Optional[str] = None, created_at: Optional[Dict[str, Any]] = None) -> ConsumerToolCallsListOutput:
+    def list(self, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, agent_id: Optional[str] = None, tool_id: Optional[str] = None, connector_id: Optional[Union[str, List[str]]] = None, provider_ids: Optional[Union[str, List[str]]] = None, connection_id: Optional[str] = None, status: Optional[Union[str, List[str]]] = None, created_at: Optional[Dict[str, Any]] = None) -> ConsumerToolCallsListOutput:
         """
     List consumer tool calls
     Returns read-only tool-call activity for identities owned by the authenticated profile actor.
@@ -20,8 +20,10 @@ class MetorialConsumerToolCallsEndpoint(BaseMetorialEndpoint):
     :param order: Optional[str] (optional)
     :param agent_id: Optional[str] (optional)
     :param tool_id: Optional[str] (optional)
+    :param connector_id: Optional[Union[str, List[str]]] (optional)
     :param provider_ids: Optional[Union[str, List[str]]] (optional)
     :param connection_id: Optional[str] (optional)
+    :param status: Optional[Union[str, List[str]]] (optional)
     :param created_at: Optional[Dict[str, Any]] (optional)
     :return: ConsumerToolCallsListOutput
     """
@@ -41,10 +43,14 @@ class MetorialConsumerToolCallsEndpoint(BaseMetorialEndpoint):
             query_dict["agent_id"] = agent_id
         if tool_id is not None:
             query_dict["tool_id"] = tool_id
+        if connector_id is not None:
+            query_dict["connector_id"] = connector_id
         if provider_ids is not None:
             query_dict["provider_ids"] = provider_ids
         if connection_id is not None:
             query_dict["connection_id"] = connection_id
+        if status is not None:
+            query_dict["status"] = status
         if created_at is not None:
             query_dict["created_at"] = created_at
 

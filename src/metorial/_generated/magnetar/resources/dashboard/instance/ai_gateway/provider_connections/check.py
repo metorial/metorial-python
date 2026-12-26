@@ -9,6 +9,11 @@ class DashboardInstanceAiGatewayProviderConnectionsCheckOutputProvider:
     slug: str
     name: str
 @dataclass
+class DashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider:
+    id: str
+    slug: str
+    dialect: str
+@dataclass
 class DashboardInstanceAiGatewayProviderConnectionsCheckOutputFeatures:
     zdr: bool
 @dataclass
@@ -123,13 +128,16 @@ class DashboardInstanceAiGatewayProviderConnectionsCheckOutput:
     config: Dict[str, Union[str, float, bool]]
     features: DashboardInstanceAiGatewayProviderConnectionsCheckOutputFeatures
     model_count: float
+    is_decision_default: bool
     status: str
     consecutive_failures: float
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
+    custom_provider: Optional[DashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider] = None
     pricing_override: Optional[DashboardInstanceAiGatewayProviderConnectionsCheckOutputPricingOverride] = None
     credential_hint: Optional[str] = None
+    credential_mode: Optional[str] = None
     last_check: Optional[DashboardInstanceAiGatewayProviderConnectionsCheckOutputLastCheck] = None
     last_valid_at: Optional[datetime] = None
     next_check_at: Optional[datetime] = None
@@ -147,6 +155,23 @@ class mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputProvider:
 
     @staticmethod
     def to_dict(value: Union[DashboardInstanceAiGatewayProviderConnectionsCheckOutputProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider:
+        return DashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider(
+        id=data.get('id'),
+        slug=data.get('slug'),
+        dialect=data.get('dialect')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -496,11 +521,14 @@ class mapDashboardInstanceAiGatewayProviderConnectionsCheckOutput:
         description=data.get('description'),
         priority=data.get('priority'),
         provider=mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputProvider.from_dict(data.get('provider')) if data.get('provider') else None,
+        custom_provider=mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputCustomProvider.from_dict(data.get('custom_provider')) if data.get('custom_provider') else None,
         config=data.get('config'),
         features=mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputFeatures.from_dict(data.get('features')) if data.get('features') else None,
         pricing_override=mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputPricingOverride.from_dict(data.get('pricing_override')) if data.get('pricing_override') else None,
         credential_hint=data.get('credential_hint'),
+        credential_mode=data.get('credential_mode'),
         model_count=data.get('model_count'),
+        is_decision_default=data.get('is_decision_default'),
         status=data.get('status'),
         consecutive_failures=data.get('consecutive_failures'),
         last_check=mapDashboardInstanceAiGatewayProviderConnectionsCheckOutputLastCheck.from_dict(data.get('last_check')) if data.get('last_check') else None,

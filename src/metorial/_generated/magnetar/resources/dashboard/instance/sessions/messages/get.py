@@ -85,6 +85,7 @@ class DashboardInstanceSessionsMessagesGetOutputToolCallToolTags:
 class DashboardInstanceSessionsMessagesGetOutputToolCallTool:
     object: str
     id: str
+    type: str
     key: str
     name: str
     capabilities: Dict[str, Any]
@@ -432,6 +433,7 @@ class mapDashboardInstanceSessionsMessagesGetOutputToolCallTool:
         return DashboardInstanceSessionsMessagesGetOutputToolCallTool(
         object=data.get('object'),
         id=data.get('id'),
+        type=data.get('type'),
         key=data.get('key'),
         name=data.get('name'),
         description=data.get('description'),

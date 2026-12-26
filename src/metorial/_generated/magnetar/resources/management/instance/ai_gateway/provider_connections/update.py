@@ -9,6 +9,11 @@ class ManagementInstanceAiGatewayProviderConnectionsUpdateOutputProvider:
     slug: str
     name: str
 @dataclass
+class ManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider:
+    id: str
+    slug: str
+    dialect: str
+@dataclass
 class ManagementInstanceAiGatewayProviderConnectionsUpdateOutputFeatures:
     zdr: bool
 @dataclass
@@ -123,13 +128,16 @@ class ManagementInstanceAiGatewayProviderConnectionsUpdateOutput:
     config: Dict[str, Union[str, float, bool]]
     features: ManagementInstanceAiGatewayProviderConnectionsUpdateOutputFeatures
     model_count: float
+    is_decision_default: bool
     status: str
     consecutive_failures: float
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
+    custom_provider: Optional[ManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider] = None
     pricing_override: Optional[ManagementInstanceAiGatewayProviderConnectionsUpdateOutputPricingOverride] = None
     credential_hint: Optional[str] = None
+    credential_mode: Optional[str] = None
     last_check: Optional[ManagementInstanceAiGatewayProviderConnectionsUpdateOutputLastCheck] = None
     last_valid_at: Optional[datetime] = None
     next_check_at: Optional[datetime] = None
@@ -147,6 +155,23 @@ class mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputProvider:
 
     @staticmethod
     def to_dict(value: Union[ManagementInstanceAiGatewayProviderConnectionsUpdateOutputProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider:
+        return ManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider(
+        id=data.get('id'),
+        slug=data.get('slug'),
+        dialect=data.get('dialect')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -496,11 +521,14 @@ class mapManagementInstanceAiGatewayProviderConnectionsUpdateOutput:
         description=data.get('description'),
         priority=data.get('priority'),
         provider=mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputProvider.from_dict(data.get('provider')) if data.get('provider') else None,
+        custom_provider=mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputCustomProvider.from_dict(data.get('custom_provider')) if data.get('custom_provider') else None,
         config=data.get('config'),
         features=mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputFeatures.from_dict(data.get('features')) if data.get('features') else None,
         pricing_override=mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputPricingOverride.from_dict(data.get('pricing_override')) if data.get('pricing_override') else None,
         credential_hint=data.get('credential_hint'),
+        credential_mode=data.get('credential_mode'),
         model_count=data.get('model_count'),
+        is_decision_default=data.get('is_decision_default'),
         status=data.get('status'),
         consecutive_failures=data.get('consecutive_failures'),
         last_check=mapManagementInstanceAiGatewayProviderConnectionsUpdateOutputLastCheck.from_dict(data.get('last_check')) if data.get('last_check') else None,
@@ -607,7 +635,7 @@ class ManagementInstanceAiGatewayProviderConnectionsUpdateBody:
     name: Optional[str] = None
     description: Optional[str] = None
     priority: Optional[float] = None
-    credentials: Optional[Dict[str, str]] = None
+    credentials: Optional[Dict[str, Union[str, Dict[str, str]]]] = None
     config: Optional[Dict[str, Union[str, float, bool]]] = None
     features: Optional[ManagementInstanceAiGatewayProviderConnectionsUpdateBodyFeatures] = None
     pricing_override: Optional[ManagementInstanceAiGatewayProviderConnectionsUpdateBodyPricingOverride] = None

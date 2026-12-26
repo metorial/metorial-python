@@ -1,5 +1,7 @@
+from .authorizations import *
 from .create import *
 from .create_member_session import *
+from .device_enrollment_tokens import *
 from .devices import *
 from .get import *
 from .get_member_consumer import *

@@ -11,7 +11,7 @@ class MetorialConsumerDevicesEndpoint(BaseMetorialEndpoint):
     def check_in(self, *, installation_id: str, name: str, os: str, arch: str, app_version: str, clients: List[Dict[str, Any]], magic_mcp_token_ids: Optional[List[str]] = None, skills: Optional[List[Dict[str, Any]]] = None) -> ConsumerDevicesCheckInOutput:
         """
     Check in device
-    Enrolls the signed-in Metorial Desktop device, or refreshes what it reports, and returns what each AI tool on it should receive.
+    Enrolls the signed-in Metorial Desktop device, or refreshes what it reports, and returns what each AI tool on it should receive. A device your device management tool installed sends its device credential in the `Metorial-Device-Credential` header, so the sign-in takes over that device; `linked` says whether it did.
 
     :param installation_id: str
     :param name: str

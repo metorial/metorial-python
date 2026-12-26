@@ -7,6 +7,8 @@ import dataclasses
 class SessionsEventsListOutputItemsConnectionUsage:
     total_productive_client_message_count: float
     total_productive_provider_message_count: float
+    flow_blocked_call_count: float
+    flow_flagged_call_count: float
 @dataclass
 class SessionsEventsListOutputItemsConnectionMcp:
     capabilities: Dict[str, Any]
@@ -143,6 +145,7 @@ class SessionsEventsListOutputItemsMessageToolCallToolTags:
 class SessionsEventsListOutputItemsMessageToolCallTool:
     object: str
     id: str
+    type: str
     key: str
     name: str
     capabilities: Dict[str, Any]
@@ -327,7 +330,9 @@ class mapSessionsEventsListOutputItemsConnectionUsage:
     def from_dict(data: Dict[str, Any]) -> SessionsEventsListOutputItemsConnectionUsage:
         return SessionsEventsListOutputItemsConnectionUsage(
         total_productive_client_message_count=data.get('total_productive_client_message_count'),
-        total_productive_provider_message_count=data.get('total_productive_provider_message_count')
+        total_productive_provider_message_count=data.get('total_productive_provider_message_count'),
+        flow_blocked_call_count=data.get('flow_blocked_call_count'),
+        flow_flagged_call_count=data.get('flow_flagged_call_count')
         )
 
     @staticmethod
@@ -668,6 +673,7 @@ class mapSessionsEventsListOutputItemsMessageToolCallTool:
         return SessionsEventsListOutputItemsMessageToolCallTool(
         object=data.get('object'),
         id=data.get('id'),
+        type=data.get('type'),
         key=data.get('key'),
         name=data.get('name'),
         description=data.get('description'),

@@ -63,6 +63,7 @@ class ConsumerToolCallsListOutputItemsToolTags:
 class ConsumerToolCallsListOutputItemsTool:
     object: str
     id: str
+    type: str
     key: str
     name: str
     capabilities: Dict[str, Any]
@@ -272,6 +273,7 @@ class mapConsumerToolCallsListOutputItemsTool:
         return ConsumerToolCallsListOutputItemsTool(
         object=data.get('object'),
         id=data.get('id'),
+        type=data.get('type'),
         key=data.get('key'),
         name=data.get('name'),
         description=data.get('description'),
@@ -405,8 +407,10 @@ class ConsumerToolCallsListQuery:
     order: Optional[str] = None
     agent_id: Optional[str] = None
     tool_id: Optional[str] = None
+    connector_id: Optional[Union[str, List[str]]] = None
     provider_ids: Optional[Union[str, List[str]]] = None
     connection_id: Optional[str] = None
+    status: Optional[Union[str, List[str]]] = None
     created_at: Optional[ConsumerToolCallsListQueryCreatedAt] = None
 
 
@@ -421,8 +425,10 @@ class mapConsumerToolCallsListQuery:
         order=data.get('order'),
         agent_id=data.get('agent_id'),
         tool_id=data.get('tool_id'),
+        connector_id=data.get('connector_id'),
         provider_ids=data.get('provider_ids'),
         connection_id=data.get('connection_id'),
+        status=data.get('status'),
         created_at=mapConsumerToolCallsListQueryCreatedAt.from_dict(data.get('created_at')) if data.get('created_at') else None
         )
 

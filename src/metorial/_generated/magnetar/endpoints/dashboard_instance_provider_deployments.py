@@ -87,7 +87,7 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsGetOutput.from_dict)
 
-    def create(self, instance_id: str, *, provider_id: str, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, locked_provider_version_id: Optional[str] = None, provider_config_id: Optional[str] = None, provider_config: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None) -> DashboardInstanceProviderDeploymentsCreateOutput:
+    def create(self, instance_id: str, *, provider_id: str, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, locked_provider_version_id: Optional[str] = None, health_checks_enabled: Optional[bool] = None, provider_config_id: Optional[str] = None, provider_config: Optional[Union[Dict[str, Any], Dict[str, Any]]] = None) -> DashboardInstanceProviderDeploymentsCreateOutput:
         """
     Create provider deployment
     Creates a provider deployment.
@@ -99,6 +99,7 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
     :param tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] (optional)
     :param provider_id: str
     :param locked_provider_version_id: Optional[str] (optional)
+    :param health_checks_enabled: Optional[bool] (optional)
     :param provider_config_id: Optional[str] (optional)
     :param provider_config: Optional[Union[Dict[str, Any], Dict[str, Any]]] (optional)
     :return: DashboardInstanceProviderDeploymentsCreateOutput
@@ -116,6 +117,8 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
         body_dict["provider_id"] = provider_id
         if locked_provider_version_id is not None:
             body_dict["locked_provider_version_id"] = locked_provider_version_id
+        if health_checks_enabled is not None:
+            body_dict["health_checks_enabled"] = health_checks_enabled
         if provider_config_id is not None:
             body_dict["provider_config_id"] = provider_config_id
         if provider_config is not None:
@@ -127,7 +130,7 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
         )
         return self._post(request).transform(mapDashboardInstanceProviderDeploymentsCreateOutput.from_dict)
 
-    def update(self, instance_id: str, provider_deployment_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, locked_provider_version_id: Optional[str] = None) -> DashboardInstanceProviderDeploymentsUpdateOutput:
+    def update(self, instance_id: str, provider_deployment_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] = None, locked_provider_version_id: Optional[str] = None, health_checks_enabled: Optional[bool] = None) -> DashboardInstanceProviderDeploymentsUpdateOutput:
         """
     Update provider deployment
     Updates a specific provider deployment.
@@ -139,6 +142,7 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
     :param metadata: Optional[Dict[str, Any]] (optional)
     :param tool_filters: Optional[Union[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]], List[Union[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]]]] (optional)
     :param locked_provider_version_id: Optional[str] (optional)
+    :param health_checks_enabled: Optional[bool] (optional)
     :return: DashboardInstanceProviderDeploymentsUpdateOutput
     """
         # Build body parameters from keyword arguments
@@ -153,6 +157,8 @@ class MetorialDashboardInstanceProviderDeploymentsEndpoint(BaseMetorialEndpoint)
             body_dict["tool_filters"] = tool_filters
         if locked_provider_version_id is not None:
             body_dict["locked_provider_version_id"] = locked_provider_version_id
+        if health_checks_enabled is not None:
+            body_dict["health_checks_enabled"] = health_checks_enabled
 
         request = MetorialRequest(
             path=['dashboard', 'instances', instance_id, 'provider-deployments', provider_deployment_id],
