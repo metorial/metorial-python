@@ -13,10 +13,15 @@ class AiGatewayConfigGetOutputSettingsMetorialModels:
 class AiGatewayConfigGetOutputSettingsFallbacks:
     enabled: bool
 @dataclass
+class AiGatewayConfigGetOutputSettingsClaude:
+    background_model: Optional[str] = None
+    safeguards_reviewer_model: Optional[str] = None
+@dataclass
 class AiGatewayConfigGetOutputSettings:
     content_logging: AiGatewayConfigGetOutputSettingsContentLogging
     metorial_models: AiGatewayConfigGetOutputSettingsMetorialModels
     fallbacks: AiGatewayConfigGetOutputSettingsFallbacks
+    claude: AiGatewayConfigGetOutputSettingsClaude
 @dataclass
 class AiGatewayConfigGetOutputPlanLimits:
     metric: str
@@ -90,13 +95,30 @@ class mapAiGatewayConfigGetOutputSettingsFallbacks:
             return value
         return dataclasses.asdict(value)
 
+class mapAiGatewayConfigGetOutputSettingsClaude:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AiGatewayConfigGetOutputSettingsClaude:
+        return AiGatewayConfigGetOutputSettingsClaude(
+        background_model=data.get('background_model'),
+        safeguards_reviewer_model=data.get('safeguards_reviewer_model')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AiGatewayConfigGetOutputSettingsClaude, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapAiGatewayConfigGetOutputSettings:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> AiGatewayConfigGetOutputSettings:
         return AiGatewayConfigGetOutputSettings(
         content_logging=mapAiGatewayConfigGetOutputSettingsContentLogging.from_dict(data.get('content_logging')) if data.get('content_logging') else None,
         metorial_models=mapAiGatewayConfigGetOutputSettingsMetorialModels.from_dict(data.get('metorial_models')) if data.get('metorial_models') else None,
-        fallbacks=mapAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None
+        fallbacks=mapAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None,
+        claude=mapAiGatewayConfigGetOutputSettingsClaude.from_dict(data.get('claude')) if data.get('claude') else None
         )
 
     @staticmethod

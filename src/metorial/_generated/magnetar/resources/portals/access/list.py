@@ -23,6 +23,7 @@ class PortalsAccessListOutputItemsConsumerGroup:
 class PortalsAccessListOutputItems:
     object: str
     id: str
+    origin: str
     name: str
     access: Dict[str, Any]
     consumer_group: PortalsAccessListOutputItemsConsumerGroup
@@ -31,6 +32,7 @@ class PortalsAccessListOutputItems:
     access_level: Optional[str] = None
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
     listing: Optional[PortalsAccessListOutputItemsListing] = None
 @dataclass
 class PortalsAccessListOutputPagination:
@@ -92,9 +94,11 @@ class mapPortalsAccessListOutputItems:
         object=data.get('object'),
         id=data.get('id'),
         access_level=data.get('access_level'),
+        origin=data.get('origin'),
         name=data.get('name'),
         description=data.get('description'),
         readme=data.get('readme'),
+        integration_id=data.get('integration_id'),
         listing=mapPortalsAccessListOutputItemsListing.from_dict(data.get('listing')) if data.get('listing') else None,
         access=data.get('access'),
         consumer_group=mapPortalsAccessListOutputItemsConsumerGroup.from_dict(data.get('consumer_group')) if data.get('consumer_group') else None,
@@ -155,7 +159,9 @@ class PortalsAccessListQuery:
     order: Optional[str] = None
     search: Optional[str] = None
     consumer_group_id: Optional[Union[str, List[str]]] = None
+    connector_id: Optional[Union[str, List[str]]] = None
     provider_template_id: Optional[Union[str, List[str]]] = None
+    integration_id: Optional[Union[str, List[str]]] = None
     magic_mcp_server_id: Optional[Union[str, List[str]]] = None
     skill_id: Optional[Union[str, List[str]]] = None
     skill_template_id: Optional[Union[str, List[str]]] = None
@@ -177,7 +183,9 @@ class mapPortalsAccessListQuery:
         order=data.get('order'),
         search=data.get('search'),
         consumer_group_id=data.get('consumer_group_id'),
+        connector_id=data.get('connector_id'),
         provider_template_id=data.get('provider_template_id'),
+        integration_id=data.get('integration_id'),
         magic_mcp_server_id=data.get('magic_mcp_server_id'),
         skill_id=data.get('skill_id'),
         skill_template_id=data.get('skill_template_id'),

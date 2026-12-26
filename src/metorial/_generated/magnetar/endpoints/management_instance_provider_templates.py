@@ -3,7 +3,7 @@ from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, Me
 from ..resources import mapDashboardInstanceProviderTemplatesListOutput, DashboardInstanceProviderTemplatesListOutput, mapDashboardInstanceProviderTemplatesListQuery, DashboardInstanceProviderTemplatesListQuery, mapDashboardInstanceProviderTemplatesGetOutput, DashboardInstanceProviderTemplatesGetOutput, mapDashboardInstanceProviderTemplatesCreateOutput, DashboardInstanceProviderTemplatesCreateOutput, mapDashboardInstanceProviderTemplatesCreateBody, DashboardInstanceProviderTemplatesCreateBody, mapDashboardInstanceProviderTemplatesUpdateOutput, DashboardInstanceProviderTemplatesUpdateOutput, mapDashboardInstanceProviderTemplatesUpdateBody, DashboardInstanceProviderTemplatesUpdateBody, mapDashboardInstanceProviderTemplatesDeleteOutput, DashboardInstanceProviderTemplatesDeleteOutput
 
 class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
-    """A provider template is a consumer-facing view of an integration. It is created from an existing integration."""
+    """Provider templates is the older name of connectors: the same records, with the fields they had before connectors could include several integrations. Use connectors for new code."""
 
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
@@ -66,13 +66,13 @@ class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
         )
         return self._get(request).transform(mapDashboardInstanceProviderTemplatesGetOutput.from_dict)
 
-    def create(self, instance_id: str, *, name: str, integration_id: str, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderTemplatesCreateOutput:
+    def create(self, instance_id: str, *, integration_id: str, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderTemplatesCreateOutput:
         """
     Create provider template
-    Creates a provider template from an existing integration.
+    Deprecated. Creates a connector that includes one integration. Its name, description and metadata come from the integration. Each call creates a new one.
 
     :param instance_id: str
-    :param name: str
+    :param name: Optional[str] (optional)
     :param description: Optional[str] (optional)
     :param metadata: Optional[Dict[str, Any]] (optional)
     :param integration_id: str
@@ -80,7 +80,8 @@ class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
     """
         # Build body parameters from keyword arguments
         body_dict = {}
-        body_dict["name"] = name
+        if name is not None:
+            body_dict["name"] = name
         if description is not None:
             body_dict["description"] = description
         if metadata is not None:
@@ -93,7 +94,7 @@ class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
         )
         return self._post(request).transform(mapDashboardInstanceProviderTemplatesCreateOutput.from_dict)
 
-    def update(self, instance_id: str, provider_template_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderTemplatesUpdateOutput:
+    def update(self, instance_id: str, provider_template_id: str, *, name: Optional[str] = None, description: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, allow_personal_connections: Optional[bool] = None) -> DashboardInstanceProviderTemplatesUpdateOutput:
         """
     Update provider template
     Updates a provider template. Omitted fields keep their current value.
@@ -103,6 +104,7 @@ class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
     :param name: Optional[str] (optional)
     :param description: Optional[str] (optional)
     :param metadata: Optional[Dict[str, Any]] (optional)
+    :param allow_personal_connections: Optional[bool] (optional)
     :return: DashboardInstanceProviderTemplatesUpdateOutput
     """
         # Build body parameters from keyword arguments
@@ -113,6 +115,8 @@ class MetorialManagementInstanceProviderTemplatesEndpoint(BaseMetorialEndpoint):
             body_dict["description"] = description
         if metadata is not None:
             body_dict["metadata"] = metadata
+        if allow_personal_connections is not None:
+            body_dict["allow_personal_connections"] = allow_personal_connections
 
         request = MetorialRequest(
             path=['instances', instance_id, 'provider-templates', provider_template_id],

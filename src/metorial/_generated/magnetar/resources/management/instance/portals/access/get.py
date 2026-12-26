@@ -23,6 +23,7 @@ class ManagementInstancePortalsAccessGetOutputConsumerGroup:
 class ManagementInstancePortalsAccessGetOutput:
     object: str
     id: str
+    origin: str
     name: str
     access: Dict[str, Any]
     consumer_group: ManagementInstancePortalsAccessGetOutputConsumerGroup
@@ -31,6 +32,7 @@ class ManagementInstancePortalsAccessGetOutput:
     access_level: Optional[str] = None
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
     listing: Optional[ManagementInstancePortalsAccessGetOutputListing] = None
 
 
@@ -81,9 +83,11 @@ class mapManagementInstancePortalsAccessGetOutput:
         object=data.get('object'),
         id=data.get('id'),
         access_level=data.get('access_level'),
+        origin=data.get('origin'),
         name=data.get('name'),
         description=data.get('description'),
         readme=data.get('readme'),
+        integration_id=data.get('integration_id'),
         listing=mapManagementInstancePortalsAccessGetOutputListing.from_dict(data.get('listing')) if data.get('listing') else None,
         access=data.get('access'),
         consumer_group=mapManagementInstancePortalsAccessGetOutputConsumerGroup.from_dict(data.get('consumer_group')) if data.get('consumer_group') else None,

@@ -1,6 +1,6 @@
 from typing import Any, Dict, List, Optional, Union
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceProviderDeploymentsAuthConfigsImportsListOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsListOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsListQuery, DashboardInstanceProviderDeploymentsAuthConfigsImportsListQuery, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody, DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaQuery, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaQuery
+from ..resources import mapDashboardInstanceProviderDeploymentsAuthConfigsImportsListOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsListOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsListQuery, DashboardInstanceProviderDeploymentsAuthConfigsImportsListQuery, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaQuery, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaQuery, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput, DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput, mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody, DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateBody
 
 class MetorialProviderDeploymentsAuthConfigsImportsEndpoint(BaseMetorialEndpoint):
     """A provider auth import is existing authentication credentials brought into Metorial from another system, so users skip re-authenticating."""
@@ -60,6 +60,34 @@ class MetorialProviderDeploymentsAuthConfigsImportsEndpoint(BaseMetorialEndpoint
         )
         return self._get(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsImportsListOutput.from_dict)
 
+    def get_schema(self, *, provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, provider_auth_config_id: Optional[str] = None, provider_auth_method_id: Optional[str] = None) -> DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput:
+        """
+    Get auth import schema
+    Retrieves the JSON Schema for importing authentication credentials.
+
+    :param provider_id: Optional[str] (optional)
+    :param provider_deployment_id: Optional[str] (optional)
+    :param provider_auth_config_id: Optional[str] (optional)
+    :param provider_auth_method_id: Optional[str] (optional)
+    :return: DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput
+    """
+        # Build query parameters from keyword arguments
+        query_dict = {}
+        if provider_id is not None:
+            query_dict["provider_id"] = provider_id
+        if provider_deployment_id is not None:
+            query_dict["provider_deployment_id"] = provider_deployment_id
+        if provider_auth_config_id is not None:
+            query_dict["provider_auth_config_id"] = provider_auth_config_id
+        if provider_auth_method_id is not None:
+            query_dict["provider_auth_method_id"] = provider_auth_method_id
+
+        request = MetorialRequest(
+            path=['provider-auth-config-imports', 'schema'],
+            query=query_dict
+        )
+        return self._get(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput.from_dict)
+
     def get(self, provider_auth_import_id: str) -> DashboardInstanceProviderDeploymentsAuthConfigsImportsGetOutput:
         """
     Get provider auth import
@@ -76,7 +104,7 @@ class MetorialProviderDeploymentsAuthConfigsImportsEndpoint(BaseMetorialEndpoint
     def create(self, *, note: str, value: Dict[str, Any], provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, provider_auth_config_id: Optional[str] = None, provider_auth_method_id: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None) -> DashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput:
         """
     Create provider auth import
-    Imports existing authentication credentials into Metorial.
+    Imports existing authentication credentials into Metorial. The project must explicitly enable auth config imports.
 
     :param provider_id: Optional[str] (optional)
     :param provider_deployment_id: Optional[str] (optional)
@@ -107,31 +135,3 @@ class MetorialProviderDeploymentsAuthConfigsImportsEndpoint(BaseMetorialEndpoint
             body=body_dict
         )
         return self._post(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsImportsCreateOutput.from_dict)
-
-    def get_schema(self, *, provider_id: Optional[str] = None, provider_deployment_id: Optional[str] = None, provider_auth_config_id: Optional[str] = None, provider_auth_method_id: Optional[str] = None) -> DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput:
-        """
-    Get auth import schema
-    Retrieves the JSON Schema for importing authentication credentials.
-
-    :param provider_id: Optional[str] (optional)
-    :param provider_deployment_id: Optional[str] (optional)
-    :param provider_auth_config_id: Optional[str] (optional)
-    :param provider_auth_method_id: Optional[str] (optional)
-    :return: DashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput
-    """
-        # Build query parameters from keyword arguments
-        query_dict = {}
-        if provider_id is not None:
-            query_dict["provider_id"] = provider_id
-        if provider_deployment_id is not None:
-            query_dict["provider_deployment_id"] = provider_deployment_id
-        if provider_auth_config_id is not None:
-            query_dict["provider_auth_config_id"] = provider_auth_config_id
-        if provider_auth_method_id is not None:
-            query_dict["provider_auth_method_id"] = provider_auth_method_id
-
-        request = MetorialRequest(
-            path=['provider-auth-config-imports', 'schema'],
-            query=query_dict
-        )
-        return self._get(request).transform(mapDashboardInstanceProviderDeploymentsAuthConfigsImportsGetSchemaOutput.from_dict)

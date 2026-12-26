@@ -7,6 +7,9 @@ import dataclasses
 class AiGatewayExportsListOutputItemsFilter:
     token_id: List[str]
     consumer_id: List[str]
+    session_id: List[str]
+    conversation_id: List[str]
+    request_class: List[str]
     model: List[str]
     virtual_model_id: List[str]
     rule_id: List[str]
@@ -14,6 +17,7 @@ class AiGatewayExportsListOutputItemsFilter:
     provider_connection_id: List[str]
     status: List[str]
     source: List[str]
+    unattributed_background: Optional[bool] = None
 @dataclass
 class AiGatewayExportsListOutputItemsFileCreatedByOrganizationActorMember:
     object: str
@@ -118,6 +122,10 @@ class mapAiGatewayExportsListOutputItemsFilter:
         return AiGatewayExportsListOutputItemsFilter(
         token_id=data.get('token_id', []),
         consumer_id=data.get('consumer_id', []),
+        session_id=data.get('session_id', []),
+        conversation_id=data.get('conversation_id', []),
+        request_class=data.get('request_class', []),
+        unattributed_background=data.get('unattributed_background'),
         model=data.get('model', []),
         virtual_model_id=data.get('virtual_model_id', []),
         rule_id=data.get('rule_id', []),

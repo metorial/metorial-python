@@ -13,10 +13,15 @@ class DashboardInstanceAiGatewayConfigGetOutputSettingsMetorialModels:
 class DashboardInstanceAiGatewayConfigGetOutputSettingsFallbacks:
     enabled: bool
 @dataclass
+class DashboardInstanceAiGatewayConfigGetOutputSettingsClaude:
+    background_model: Optional[str] = None
+    safeguards_reviewer_model: Optional[str] = None
+@dataclass
 class DashboardInstanceAiGatewayConfigGetOutputSettings:
     content_logging: DashboardInstanceAiGatewayConfigGetOutputSettingsContentLogging
     metorial_models: DashboardInstanceAiGatewayConfigGetOutputSettingsMetorialModels
     fallbacks: DashboardInstanceAiGatewayConfigGetOutputSettingsFallbacks
+    claude: DashboardInstanceAiGatewayConfigGetOutputSettingsClaude
 @dataclass
 class DashboardInstanceAiGatewayConfigGetOutputPlanLimits:
     metric: str
@@ -90,13 +95,30 @@ class mapDashboardInstanceAiGatewayConfigGetOutputSettingsFallbacks:
             return value
         return dataclasses.asdict(value)
 
+class mapDashboardInstanceAiGatewayConfigGetOutputSettingsClaude:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> DashboardInstanceAiGatewayConfigGetOutputSettingsClaude:
+        return DashboardInstanceAiGatewayConfigGetOutputSettingsClaude(
+        background_model=data.get('background_model'),
+        safeguards_reviewer_model=data.get('safeguards_reviewer_model')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[DashboardInstanceAiGatewayConfigGetOutputSettingsClaude, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapDashboardInstanceAiGatewayConfigGetOutputSettings:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> DashboardInstanceAiGatewayConfigGetOutputSettings:
         return DashboardInstanceAiGatewayConfigGetOutputSettings(
         content_logging=mapDashboardInstanceAiGatewayConfigGetOutputSettingsContentLogging.from_dict(data.get('content_logging')) if data.get('content_logging') else None,
         metorial_models=mapDashboardInstanceAiGatewayConfigGetOutputSettingsMetorialModels.from_dict(data.get('metorial_models')) if data.get('metorial_models') else None,
-        fallbacks=mapDashboardInstanceAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None
+        fallbacks=mapDashboardInstanceAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None,
+        claude=mapDashboardInstanceAiGatewayConfigGetOutputSettingsClaude.from_dict(data.get('claude')) if data.get('claude') else None
         )
 
     @staticmethod

@@ -45,7 +45,7 @@ class MetorialManagementInstanceSkillsFilesEndpoint(BaseMetorialEndpoint):
     def put(self, instance_id: str, skill_id: str, *, path: str, content: Optional[str] = None, file_id: Optional[str] = None, if_match: Optional[str] = None) -> DashboardInstanceSkillsFilesPutOutput:
         """
     Write skill file
-    Creates or replaces the file at a path. Parent directories are created automatically.
+    Creates or replaces the file at a path. Parent directories are created automatically. Consumers can only write files their portal's skill configuration allows.
 
     :param instance_id: str
     :param skill_id: str

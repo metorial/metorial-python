@@ -28,6 +28,7 @@ class mapConsumersCreateMemberSessionOutput:
 
 @dataclass
 class ConsumersCreateMemberSessionBody:
+    connector_id: Optional[str] = None
     integration_id: Optional[str] = None
 
 
@@ -35,6 +36,7 @@ class mapConsumersCreateMemberSessionBody:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ConsumersCreateMemberSessionBody:
         return ConsumersCreateMemberSessionBody(
+        connector_id=data.get('connector_id'),
         integration_id=data.get('integration_id')
         )
 

@@ -9,6 +9,11 @@ class AiGatewayProviderConnectionsCreateOutputProvider:
     slug: str
     name: str
 @dataclass
+class AiGatewayProviderConnectionsCreateOutputCustomProvider:
+    id: str
+    slug: str
+    dialect: str
+@dataclass
 class AiGatewayProviderConnectionsCreateOutputFeatures:
     zdr: bool
 @dataclass
@@ -123,13 +128,16 @@ class AiGatewayProviderConnectionsCreateOutput:
     config: Dict[str, Union[str, float, bool]]
     features: AiGatewayProviderConnectionsCreateOutputFeatures
     model_count: float
+    is_decision_default: bool
     status: str
     consecutive_failures: float
     created_at: datetime
     updated_at: datetime
     description: Optional[str] = None
+    custom_provider: Optional[AiGatewayProviderConnectionsCreateOutputCustomProvider] = None
     pricing_override: Optional[AiGatewayProviderConnectionsCreateOutputPricingOverride] = None
     credential_hint: Optional[str] = None
+    credential_mode: Optional[str] = None
     last_check: Optional[AiGatewayProviderConnectionsCreateOutputLastCheck] = None
     last_valid_at: Optional[datetime] = None
     next_check_at: Optional[datetime] = None
@@ -147,6 +155,23 @@ class mapAiGatewayProviderConnectionsCreateOutputProvider:
 
     @staticmethod
     def to_dict(value: Union[AiGatewayProviderConnectionsCreateOutputProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
+class mapAiGatewayProviderConnectionsCreateOutputCustomProvider:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> AiGatewayProviderConnectionsCreateOutputCustomProvider:
+        return AiGatewayProviderConnectionsCreateOutputCustomProvider(
+        id=data.get('id'),
+        slug=data.get('slug'),
+        dialect=data.get('dialect')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[AiGatewayProviderConnectionsCreateOutputCustomProvider, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
         if value is None:
             return None
         if isinstance(value, dict):
@@ -496,11 +521,14 @@ class mapAiGatewayProviderConnectionsCreateOutput:
         description=data.get('description'),
         priority=data.get('priority'),
         provider=mapAiGatewayProviderConnectionsCreateOutputProvider.from_dict(data.get('provider')) if data.get('provider') else None,
+        custom_provider=mapAiGatewayProviderConnectionsCreateOutputCustomProvider.from_dict(data.get('custom_provider')) if data.get('custom_provider') else None,
         config=data.get('config'),
         features=mapAiGatewayProviderConnectionsCreateOutputFeatures.from_dict(data.get('features')) if data.get('features') else None,
         pricing_override=mapAiGatewayProviderConnectionsCreateOutputPricingOverride.from_dict(data.get('pricing_override')) if data.get('pricing_override') else None,
         credential_hint=data.get('credential_hint'),
+        credential_mode=data.get('credential_mode'),
         model_count=data.get('model_count'),
+        is_decision_default=data.get('is_decision_default'),
         status=data.get('status'),
         consecutive_failures=data.get('consecutive_failures'),
         last_check=mapAiGatewayProviderConnectionsCreateOutputLastCheck.from_dict(data.get('last_check')) if data.get('last_check') else None,
@@ -605,7 +633,8 @@ class AiGatewayProviderConnectionsCreateBodyPricingOverride:
 @dataclass
 class AiGatewayProviderConnectionsCreateBody:
     provider: str
-    credentials: Dict[str, str]
+    credentials: Dict[str, Union[str, Dict[str, str]]]
+    connection_id: Optional[str] = None
     name: Optional[str] = None
     description: Optional[str] = None
     priority: Optional[float] = None
@@ -881,6 +910,7 @@ class mapAiGatewayProviderConnectionsCreateBody:
     def from_dict(data: Dict[str, Any]) -> AiGatewayProviderConnectionsCreateBody:
         return AiGatewayProviderConnectionsCreateBody(
         provider=data.get('provider'),
+        connection_id=data.get('connection_id'),
         name=data.get('name'),
         description=data.get('description'),
         priority=data.get('priority'),

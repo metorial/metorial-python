@@ -19,6 +19,7 @@ class ProvidersToolsGetOutputTags:
 class ProvidersToolsGetOutput:
     object: str
     id: str
+    type: str
     key: str
     name: str
     capabilities: Dict[str, Any]
@@ -89,6 +90,7 @@ class mapProvidersToolsGetOutput:
         return ProvidersToolsGetOutput(
         object=data.get('object'),
         id=data.get('id'),
+        type=data.get('type'),
         key=data.get('key'),
         name=data.get('name'),
         description=data.get('description'),

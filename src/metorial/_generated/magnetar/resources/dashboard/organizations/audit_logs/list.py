@@ -145,6 +145,7 @@ class DashboardOrganizationsAuditLogsListQuery:
     before: Optional[str] = None
     cursor: Optional[str] = None
     order: Optional[str] = None
+    consumer_profile_id: Optional[Union[str, List[str]]] = None
 
 
 class mapDashboardOrganizationsAuditLogsListQuery:
@@ -155,7 +156,8 @@ class mapDashboardOrganizationsAuditLogsListQuery:
         after=data.get('after'),
         before=data.get('before'),
         cursor=data.get('cursor'),
-        order=data.get('order')
+        order=data.get('order'),
+        consumer_profile_id=data.get('consumer_profile_id')
         )
 
     @staticmethod

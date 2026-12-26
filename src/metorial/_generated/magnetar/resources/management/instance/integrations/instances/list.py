@@ -587,6 +587,7 @@ class ManagementInstanceIntegrationsInstancesListQuery:
     search: Optional[str] = None
     status: Optional[Union[str, List[str]]] = None
     id: Optional[Union[str, List[str]]] = None
+    purpose: Optional[Union[str, List[str]]] = None
     integration_id: Optional[Union[str, List[str]]] = None
     provider_id: Optional[Union[str, List[str]]] = None
     integration_provider_id: Optional[Union[str, List[str]]] = None
@@ -614,6 +615,7 @@ class mapManagementInstanceIntegrationsInstancesListQuery:
         search=data.get('search'),
         status=data.get('status'),
         id=data.get('id'),
+        purpose=data.get('purpose'),
         integration_id=data.get('integration_id'),
         provider_id=data.get('provider_id'),
         integration_provider_id=data.get('integration_provider_id'),

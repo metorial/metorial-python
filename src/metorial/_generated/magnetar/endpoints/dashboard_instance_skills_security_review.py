@@ -1,5 +1,5 @@
 from metorial._endpoint import BaseMetorialEndpoint, MetorialEndpointManager, MetorialRequest
-from ..resources import mapDashboardInstanceSkillsSecurityReviewGetOutput, DashboardInstanceSkillsSecurityReviewGetOutput, mapDashboardInstanceSkillsSecurityReviewReassessOutput, DashboardInstanceSkillsSecurityReviewReassessOutput, mapDashboardInstanceSkillsSecurityReviewDismissOutput, DashboardInstanceSkillsSecurityReviewDismissOutput, mapDashboardInstanceSkillsSecurityReviewRestoreOutput, DashboardInstanceSkillsSecurityReviewRestoreOutput
+from ..resources import mapDashboardInstanceSkillsSecurityReviewGetOutput, DashboardInstanceSkillsSecurityReviewGetOutput, mapDashboardInstanceSkillsSecurityReviewRequestOutput, DashboardInstanceSkillsSecurityReviewRequestOutput, mapDashboardInstanceSkillsSecurityReviewReassessOutput, DashboardInstanceSkillsSecurityReviewReassessOutput, mapDashboardInstanceSkillsSecurityReviewDismissOutput, DashboardInstanceSkillsSecurityReviewDismissOutput, mapDashboardInstanceSkillsSecurityReviewRestoreOutput, DashboardInstanceSkillsSecurityReviewRestoreOutput
 
 class MetorialDashboardInstanceSkillsSecurityReviewEndpoint(BaseMetorialEndpoint):
     """A security review assesses what a skill makes an agent do and whether its files can be trusted. Everyone who can read a skill can read its review."""
@@ -10,7 +10,7 @@ class MetorialDashboardInstanceSkillsSecurityReviewEndpoint(BaseMetorialEndpoint
     def get(self, instance_id: str, skill_id: str) -> DashboardInstanceSkillsSecurityReviewGetOutput:
         """
     Get skill security review
-    Returns the security review of a skill's latest version. Requests a review if none exists yet.
+    Returns the security review of a skill's latest version. Reading it does not start a review; request one to do that.
 
     :param instance_id: str
     :param skill_id: str
@@ -20,6 +20,20 @@ class MetorialDashboardInstanceSkillsSecurityReviewEndpoint(BaseMetorialEndpoint
             path=['dashboard', 'instances', instance_id, 'skills', skill_id, 'security-review']
         )
         return self._get(request).transform(mapDashboardInstanceSkillsSecurityReviewGetOutput.from_dict)
+
+    def request(self, instance_id: str, skill_id: str) -> DashboardInstanceSkillsSecurityReviewRequestOutput:
+        """
+    Request skill security review
+    Requests a security review of a skill's latest version. Does nothing if a current review exists or is already on its way.
+
+    :param instance_id: str
+    :param skill_id: str
+    :return: DashboardInstanceSkillsSecurityReviewRequestOutput
+    """
+        request = MetorialRequest(
+            path=['dashboard', 'instances', instance_id, 'skills', skill_id, 'security-review', 'request']
+        )
+        return self._post(request).transform(mapDashboardInstanceSkillsSecurityReviewRequestOutput.from_dict)
 
     def reassess(self, instance_id: str, skill_id: str) -> DashboardInstanceSkillsSecurityReviewReassessOutput:
         """

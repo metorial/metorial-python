@@ -7,6 +7,9 @@ import dataclasses
 class AiGatewayExportsCreateOutputFilter:
     token_id: List[str]
     consumer_id: List[str]
+    session_id: List[str]
+    conversation_id: List[str]
+    request_class: List[str]
     model: List[str]
     virtual_model_id: List[str]
     rule_id: List[str]
@@ -14,6 +17,7 @@ class AiGatewayExportsCreateOutputFilter:
     provider_connection_id: List[str]
     status: List[str]
     source: List[str]
+    unattributed_background: Optional[bool] = None
 @dataclass
 class AiGatewayExportsCreateOutputFileCreatedByOrganizationActorMember:
     object: str
@@ -107,6 +111,10 @@ class mapAiGatewayExportsCreateOutputFilter:
         return AiGatewayExportsCreateOutputFilter(
         token_id=data.get('token_id', []),
         consumer_id=data.get('consumer_id', []),
+        session_id=data.get('session_id', []),
+        conversation_id=data.get('conversation_id', []),
+        request_class=data.get('request_class', []),
+        unattributed_background=data.get('unattributed_background'),
         model=data.get('model', []),
         virtual_model_id=data.get('virtual_model_id', []),
         rule_id=data.get('rule_id', []),
@@ -314,6 +322,10 @@ class AiGatewayExportsCreateBody:
     to: Optional[datetime] = None
     token_id: Optional[Union[str, List[str]]] = None
     consumer_id: Optional[Union[str, List[str]]] = None
+    session_id: Optional[Union[str, List[str]]] = None
+    conversation_id: Optional[Union[str, List[str]]] = None
+    request_class: Optional[Union[str, List[str]]] = None
+    unattributed_background: Optional[bool] = None
     model: Optional[Union[str, List[str]]] = None
     virtual_model_id: Optional[Union[str, List[str]]] = None
     rule_id: Optional[Union[str, List[str]]] = None
@@ -339,6 +351,10 @@ class mapAiGatewayExportsCreateBody:
         to=datetime.fromisoformat(data.get('to').replace('Z', '+00:00')) if data.get('to') else None,
         token_id=data.get('token_id'),
         consumer_id=data.get('consumer_id'),
+        session_id=data.get('session_id'),
+        conversation_id=data.get('conversation_id'),
+        request_class=data.get('request_class'),
+        unattributed_background=data.get('unattributed_background'),
         model=data.get('model'),
         virtual_model_id=data.get('virtual_model_id'),
         rule_id=data.get('rule_id'),

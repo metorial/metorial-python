@@ -23,6 +23,7 @@ class DashboardInstancePortalsAccessGetOutputConsumerGroup:
 class DashboardInstancePortalsAccessGetOutput:
     object: str
     id: str
+    origin: str
     name: str
     access: Dict[str, Any]
     consumer_group: DashboardInstancePortalsAccessGetOutputConsumerGroup
@@ -31,6 +32,7 @@ class DashboardInstancePortalsAccessGetOutput:
     access_level: Optional[str] = None
     description: Optional[str] = None
     readme: Optional[str] = None
+    integration_id: Optional[str] = None
     listing: Optional[DashboardInstancePortalsAccessGetOutputListing] = None
 
 
@@ -81,9 +83,11 @@ class mapDashboardInstancePortalsAccessGetOutput:
         object=data.get('object'),
         id=data.get('id'),
         access_level=data.get('access_level'),
+        origin=data.get('origin'),
         name=data.get('name'),
         description=data.get('description'),
         readme=data.get('readme'),
+        integration_id=data.get('integration_id'),
         listing=mapDashboardInstancePortalsAccessGetOutputListing.from_dict(data.get('listing')) if data.get('listing') else None,
         access=data.get('access'),
         consumer_group=mapDashboardInstancePortalsAccessGetOutputConsumerGroup.from_dict(data.get('consumer_group')) if data.get('consumer_group') else None,

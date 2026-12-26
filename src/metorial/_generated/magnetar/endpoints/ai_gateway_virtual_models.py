@@ -281,7 +281,7 @@ class MetorialAiGatewayVirtualModelsEndpoint(BaseMetorialEndpoint):
     def replay(self, virtual_model_id: str, *, definition: Optional[Dict[str, Any]] = None, limit: Optional[float] = None) -> DashboardInstanceAiGatewayVirtualModelsReplayOutput:
         """
     Replay AI gateway virtual model requests
-    Routes the virtual model's most recent logged requests again, through the current definition or a draft, and shows which would be routed differently. Only requests whose content was logged are replayed. Logged decision model answers are reused while the signals are unchanged; otherwise the decision model is called and billed.
+    Routes the virtual model's most recent logged requests again, through the current definition or a draft, and shows which would be routed differently. Only requests whose content was logged are replayed. Logged decision model answers are reused while the signals are unchanged; otherwise the decision model is called and billed. Requires access to inference logs.
 
     :param virtual_model_id: str
     :param definition: Optional[Dict[str, Any]] (optional)

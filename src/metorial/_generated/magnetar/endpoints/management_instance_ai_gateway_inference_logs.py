@@ -9,7 +9,7 @@ class MetorialManagementInstanceAiGatewayInferenceLogsEndpoint(BaseMetorialEndpo
     def __init__(self, config: MetorialEndpointManager):
         super().__init__(config)
 
-    def list(self, instance_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, id: Optional[Union[str, List[str]]] = None, from_: Optional[datetime] = None, to: Optional[datetime] = None, request_id: Optional[str] = None) -> DashboardInstanceAiGatewayInferenceLogsListOutput:
+    def list(self, instance_id: str, *, limit: Optional[float] = None, after: Optional[str] = None, before: Optional[str] = None, cursor: Optional[str] = None, order: Optional[str] = None, token_id: Optional[Union[str, List[str]]] = None, consumer_id: Optional[Union[str, List[str]]] = None, session_id: Optional[Union[str, List[str]]] = None, conversation_id: Optional[Union[str, List[str]]] = None, request_class: Optional[Union[str, List[str]]] = None, unattributed_background: Optional[bool] = None, model: Optional[Union[str, List[str]]] = None, virtual_model_id: Optional[Union[str, List[str]]] = None, rule_id: Optional[Union[str, List[str]]] = None, provider: Optional[Union[str, List[str]]] = None, provider_connection_id: Optional[Union[str, List[str]]] = None, status: Optional[Union[str, List[str]]] = None, source: Optional[Union[str, List[str]]] = None, cache_hit: Optional[bool] = None, guardrail_check: Optional[str] = None, guardrail_action: Optional[str] = None, id: Optional[Union[str, List[str]]] = None, from_: Optional[datetime] = None, to: Optional[datetime] = None, request_id: Optional[str] = None) -> DashboardInstanceAiGatewayInferenceLogsListOutput:
         """
     List AI gateway inference logs
     Returns inference logs, newest first, without request and response content. after pages towards older logs and before towards newer ones.
@@ -22,6 +22,10 @@ class MetorialManagementInstanceAiGatewayInferenceLogsEndpoint(BaseMetorialEndpo
     :param order: Optional[str] (optional)
     :param token_id: Optional[Union[str, List[str]]] (optional)
     :param consumer_id: Optional[Union[str, List[str]]] (optional)
+    :param session_id: Optional[Union[str, List[str]]] (optional)
+    :param conversation_id: Optional[Union[str, List[str]]] (optional)
+    :param request_class: Optional[Union[str, List[str]]] (optional)
+    :param unattributed_background: Optional[bool] (optional)
     :param model: Optional[Union[str, List[str]]] (optional)
     :param virtual_model_id: Optional[Union[str, List[str]]] (optional)
     :param rule_id: Optional[Union[str, List[str]]] (optional)
@@ -54,6 +58,14 @@ class MetorialManagementInstanceAiGatewayInferenceLogsEndpoint(BaseMetorialEndpo
             query_dict["token_id"] = token_id
         if consumer_id is not None:
             query_dict["consumer_id"] = consumer_id
+        if session_id is not None:
+            query_dict["session_id"] = session_id
+        if conversation_id is not None:
+            query_dict["conversation_id"] = conversation_id
+        if request_class is not None:
+            query_dict["request_class"] = request_class
+        if unattributed_background is not None:
+            query_dict["unattributed_background"] = unattributed_background
         if model is not None:
             query_dict["model"] = model
         if virtual_model_id is not None:

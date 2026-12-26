@@ -4,6 +4,10 @@ from datetime import datetime
 import dataclasses
 
 @dataclass
+class ProviderDeploymentsGetOutputHealth:
+    status: str
+    checked_at: Optional[datetime] = None
+@dataclass
 class ProviderDeploymentsGetOutputLockedVersion:
     object: str
     id: str
@@ -35,14 +39,32 @@ class ProviderDeploymentsGetOutput:
     is_default: bool
     tool_filter: Dict[str, Any]
     provider_id: str
+    health_checks_enabled: bool
     created_at: datetime
     updated_at: datetime
     name: Optional[str] = None
     description: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = None
+    health: Optional[ProviderDeploymentsGetOutputHealth] = None
     locked_version: Optional[ProviderDeploymentsGetOutputLockedVersion] = None
     default_config: Optional[ProviderDeploymentsGetOutputDefaultConfig] = None
 
+
+class mapProviderDeploymentsGetOutputHealth:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ProviderDeploymentsGetOutputHealth:
+        return ProviderDeploymentsGetOutputHealth(
+        status=data.get('status'),
+        checked_at=datetime.fromisoformat(data.get('checked_at').replace('Z', '+00:00')) if data.get('checked_at') else None
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ProviderDeploymentsGetOutputHealth, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
 
 class mapProviderDeploymentsGetOutputLockedVersion:
     @staticmethod
@@ -105,6 +127,8 @@ class mapProviderDeploymentsGetOutput:
         metadata=data.get('metadata'),
         tool_filter=data.get('tool_filter'),
         provider_id=data.get('provider_id'),
+        health_checks_enabled=data.get('health_checks_enabled'),
+        health=mapProviderDeploymentsGetOutputHealth.from_dict(data.get('health')) if data.get('health') else None,
         locked_version=mapProviderDeploymentsGetOutputLockedVersion.from_dict(data.get('locked_version')) if data.get('locked_version') else None,
         default_config=mapProviderDeploymentsGetOutputDefaultConfig.from_dict(data.get('default_config')) if data.get('default_config') else None,
         created_at=datetime.fromisoformat(data.get('created_at').replace('Z', '+00:00')) if data.get('created_at') else None,

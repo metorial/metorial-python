@@ -13,10 +13,15 @@ class ManagementInstanceAiGatewayConfigGetOutputSettingsMetorialModels:
 class ManagementInstanceAiGatewayConfigGetOutputSettingsFallbacks:
     enabled: bool
 @dataclass
+class ManagementInstanceAiGatewayConfigGetOutputSettingsClaude:
+    background_model: Optional[str] = None
+    safeguards_reviewer_model: Optional[str] = None
+@dataclass
 class ManagementInstanceAiGatewayConfigGetOutputSettings:
     content_logging: ManagementInstanceAiGatewayConfigGetOutputSettingsContentLogging
     metorial_models: ManagementInstanceAiGatewayConfigGetOutputSettingsMetorialModels
     fallbacks: ManagementInstanceAiGatewayConfigGetOutputSettingsFallbacks
+    claude: ManagementInstanceAiGatewayConfigGetOutputSettingsClaude
 @dataclass
 class ManagementInstanceAiGatewayConfigGetOutputPlanLimits:
     metric: str
@@ -90,13 +95,30 @@ class mapManagementInstanceAiGatewayConfigGetOutputSettingsFallbacks:
             return value
         return dataclasses.asdict(value)
 
+class mapManagementInstanceAiGatewayConfigGetOutputSettingsClaude:
+    @staticmethod
+    def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayConfigGetOutputSettingsClaude:
+        return ManagementInstanceAiGatewayConfigGetOutputSettingsClaude(
+        background_model=data.get('background_model'),
+        safeguards_reviewer_model=data.get('safeguards_reviewer_model')
+        )
+
+    @staticmethod
+    def to_dict(value: Union[ManagementInstanceAiGatewayConfigGetOutputSettingsClaude, Dict[str, Any], None]) -> Optional[Dict[str, Any]]:
+        if value is None:
+            return None
+        if isinstance(value, dict):
+            return value
+        return dataclasses.asdict(value)
+
 class mapManagementInstanceAiGatewayConfigGetOutputSettings:
     @staticmethod
     def from_dict(data: Dict[str, Any]) -> ManagementInstanceAiGatewayConfigGetOutputSettings:
         return ManagementInstanceAiGatewayConfigGetOutputSettings(
         content_logging=mapManagementInstanceAiGatewayConfigGetOutputSettingsContentLogging.from_dict(data.get('content_logging')) if data.get('content_logging') else None,
         metorial_models=mapManagementInstanceAiGatewayConfigGetOutputSettingsMetorialModels.from_dict(data.get('metorial_models')) if data.get('metorial_models') else None,
-        fallbacks=mapManagementInstanceAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None
+        fallbacks=mapManagementInstanceAiGatewayConfigGetOutputSettingsFallbacks.from_dict(data.get('fallbacks')) if data.get('fallbacks') else None,
+        claude=mapManagementInstanceAiGatewayConfigGetOutputSettingsClaude.from_dict(data.get('claude')) if data.get('claude') else None
         )
 
     @staticmethod

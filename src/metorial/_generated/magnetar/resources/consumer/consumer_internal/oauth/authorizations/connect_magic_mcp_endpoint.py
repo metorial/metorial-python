@@ -25,6 +25,7 @@ class ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutputOa
     expires_at: datetime
     portal_id: Optional[str] = None
     consumer_surface_id: Optional[str] = None
+    consumer_client_id: Optional[str] = None
     skill_plugin: Optional[ConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutputOauthClientSkillPlugin] = None
     magic_mcp_server_id: Optional[str] = None
     magic_mcp_endpoint_id: Optional[str] = None
@@ -93,6 +94,7 @@ class mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutpu
         token_endpoint_auth_method=data.get('token_endpoint_auth_method'),
         portal_id=data.get('portal_id'),
         consumer_surface_id=data.get('consumer_surface_id'),
+        consumer_client_id=data.get('consumer_client_id'),
         skill_plugin=mapConsumerConsumerInternalOauthAuthorizationsConnectMagicMcpEndpointOutputOauthClientSkillPlugin.from_dict(data.get('skill_plugin')) if data.get('skill_plugin') else None,
         magic_mcp_server_id=data.get('magic_mcp_server_id'),
         magic_mcp_endpoint_id=data.get('magic_mcp_endpoint_id'),
